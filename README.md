@@ -88,27 +88,42 @@ GitHub Pages：<https://sssshun664.github.io/science_trend_iplandscape/>
 ## リポジトリ構成
 
 ```
-docs/                     公開レポート（GitHub Pages）
-themes/<テーマ>/config.json  テーマごとの設定（検索式、分類辞書、名寄せ規則、本文）
-skill/SKILL.md            LLMに渡す作業手順書（Skill）
-skill/scripts/ipl.py      取得・集計・レポート生成のスクリプト（Python標準ライブラリのみ）
-skill/scripts/report_template.html  レポートのテンプレート
+docs/                              公開レポート（GitHub Pages）
+themes/<テーマ>/config.json          テーマごとの設定（検索式、分類辞書、名寄せ規則、本文）
+skill/ip-landscape-report/         Claude用のSkill一式
+  SKILL.md                         LLMに渡す作業手順書
+  scripts/ipl.py                   取得・集計・レポート生成（Python標準ライブラリのみ）
+  scripts/report_template.html     レポートのテンプレート
+  references/                      設定項目の説明、辞書の誤検出例、設定の完成例
+dist/ip-landscape-report.skill     Skillの配布用パッケージ（zip）
 ```
 
 取得した生データ（`data/`）はリポジトリに含めていません。
 
-## 再実行の方法
+## Skillとして使う
 
-BigQueryを使えるGoogle Cloudプロジェクト（`bq` コマンド）とPython 3.9以上が必要です。
+`skill/ip-landscape-report/` を、Claude Codeのプロジェクトの `.claude/skills/`（または `~/.claude/skills/`）にコピーします。その後は「〇〇の技術動向を論文と特許から調査してレポートにして」と依頼すると、Skillの手順に沿って調査が進みます。
+
+新しいテーマで書き換えが必要なのは `themes/<テーマ>/config.json` だけです。スクリプトとテンプレートは共通です。
+
+## 手動で再実行する
+
+BigQueryを使えるGoogle Cloudプロジェクト（`bq` コマンド）とPython 3.9以上が必要です。リポジトリのルートで実行します。
 
 ```bash
-python3 skill/scripts/ipl.py sql <slug> > data/population.sql
+IPL=skill/ip-landscape-report/scripts/ipl.py
+python3 $IPL init <slug> "〇〇に関する論文・特許調査分析"   # 設定の雛形を作る
+python3 $IPL sql <slug> > data/population.sql
 bq query --use_legacy_sql=false --dry_run < data/population.sql          # 容量の見積もり（約170GB）
 bq query --use_legacy_sql=false --maximum_bytes_billed=200000000000 --format=json --max_rows=400000 < data/population.sql > data/population.json
-python3 skill/scripts/ipl.py split data/population.json <slug>
-python3 skill/scripts/ipl.py papers <slug>
-python3 skill/scripts/ipl.py analyze <slug>
-python3 skill/scripts/ipl.py build <slug>
+python3 $IPL split data/population.json <slug>
+python3 $IPL papers <slug>
+python3 $IPL terms <slug>      # 頻出語（辞書設計用）
+python3 $IPL inspect <slug>    # 辞書のヒット例（点検用）
+python3 $IPL analyze <slug>    # 集計
+python3 $IPL check <slug>      # 設定の不備を検出
+python3 $IPL build <slug>      # レポート生成
+python3 $IPL index             # 一覧ページ更新
 ```
 
 複数テーマは `sql` と `split` にまとめて渡すと、BigQueryの走査は1回で済みます。

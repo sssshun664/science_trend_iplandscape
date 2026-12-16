@@ -7,9 +7,12 @@
   inspect  show sample hits for each dictionary item (to check false positives)
   analyze  aggregate everything into data/<slug>/result.json and print a summary
   build    render docs/<slug>/index.html
-Each theme is described by themes/<slug>/config.json."""
+  check    validate a config (regexes compile, required text is filled)
+  index    regenerate docs/index.html from all themes
+  init     create themes/<slug>/config.json skeleton: init <slug> "<title>"
+The workspace is the current directory (or $IPL_ROOT). Each theme is described by themes/<slug>/config.json."""
 import sys, os, re, json, time, collections, itertools, urllib.request, urllib.parse
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+ROOT = os.path.abspath(os.environ.get("IPL_ROOT") or os.getcwd())  # workspace: themes/, data/, docs/
 HERE = os.path.dirname(os.path.abspath(__file__))
 EU = set("DE GB IT FR ES NL SE CH AT BE DK FI NO PL PT IE GR CZ HU RO SK SI HR BG LT LV EE LU CY MT IS".split())
 OFF = ["CN", "US", "WO", "EP", "KR", "JP"]
@@ -201,7 +204,50 @@ def cmd_build(slug):
     h = open(f"{HERE}/report_template.html").read().replace("__TITLE__", c["title"]).replace("__DATA__", json.dumps(D, ensure_ascii=False)).replace("__ECHARTS__", open(f"{HERE}/vendor/echarts.min.js").read())
     os.makedirs(f"{ROOT}/docs/{slug}", exist_ok=True); open(f"{ROOT}/docs/{slug}/index.html", "w").write(h); print("built", slug, len(h))
 
+TEXT_KEYS = ["summary", "lead", "definition", "pat_cond", "paper_cond", "trend", "country", "app_table", "players", "inst", "ipc", "cmp", "net", "shift", "recent", "map", "conclusions"]
+def cmd_init(slug, title):
+    p = f"{ROOT}/themes/{slug}"; os.makedirs(p, exist_ok=True)
+    if os.path.exists(f"{p}/config.json"): sys.exit("config already exists")
+    y = time.localtime().tm_year
+    c = {"slug": slug, "title": title, "patent_regex": "", "paper_search": "", "pat_years": [y - 12, y - 3], "paper_years": [y - 12, y - 1],
+         "dict": {"課題": {}, "用途": {}, "要素技術": {}}, "norm": [], "ja": {}, "shift": None, "made": time.strftime("%Y年%m月"), "text": {k: "" for k in TEXT_KEYS}}
+    json.dump(c, open(f"{p}/config.json", "w"), ensure_ascii=False, indent=1); print("created", f"{p}/config.json")
+def cmd_check(slug):
+    c = cfg(slug); bad = []
+    for k in ["patent_regex", "paper_search"]:
+        if not c.get(k): bad.append(f"{k} is empty")
+    for cat, dd in c["dict"].items():
+        if not dd: bad.append(f"dict[{cat}] is empty")
+        for n, rx in dd.items():
+            try: re.compile(rx)
+            except re.error as e: bad.append(f"regex {cat}/{n}: {e}")
+    for a, b in c.get("norm", []):
+        try: re.compile(a)
+        except re.error as e: bad.append(f"norm {a}: {e}")
+    if len(c["dict"]) != 3: bad.append("dict must have exactly 3 categories")
+    for k in TEXT_KEYS:
+        if not c.get("text", {}).get(k): bad.append(f"text.{k} is empty")
+    names = {n for dd in c["dict"].values() for n in dd}
+    for n in c.get("shift") or []:
+        if n not in names: bad.append(f"shift item not in dict: {n}")
+    for f in ["patents.json", "oa_year.json", "oa_s01.json", "result.json"]:
+        if not os.path.exists(f"{ddir(slug)}/{f}"): bad.append(f"missing data/{slug}/{f}")
+    print("\n".join(bad) if bad else "OK"); sys.exit(1 if bad else 0)
+def cmd_index():
+    import glob, html
+    items = []
+    for p in sorted(glob.glob(f"{ROOT}/themes/*/config.json")):
+        c = json.load(open(p)); r = f"{ROOT}/data/{c['slug']}/result.json"
+        if not os.path.exists(f"{ROOT}/docs/{c['slug']}/index.html") or not os.path.exists(r): continue
+        k = json.load(open(r))["kpi"]; items.append([c["slug"], c["title"].replace("に関する論文・特許調査分析", ""), k["fam"], k["paper"], c["text"].get("summary", "")])
+    ex = f"{ROOT}/themes/_extra.json"
+    if os.path.exists(ex): items += json.load(open(ex))
+    rows = "".join(f'<div class="item"><a href="{s}/">{html.escape(t)}</a><span>特許 {f:,}ファミリー<br>論文 {a:,}件</span><p>{html.escape(d)}</p></div>' for s, t, f, a, d in items)
+    h = open(f"{HERE}/index_template.html").read().replace("__ITEMS__", rows); os.makedirs(f"{ROOT}/docs", exist_ok=True)
+    open(f"{ROOT}/docs/index.html", "w").write(h); open(f"{ROOT}/docs/.nojekyll", "a").close(); print("index:", [i[0] for i in items])
+
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
     {"sql": lambda: cmd_sql(a), "split": lambda: cmd_split(a[0], a[1:]), "papers": lambda: cmd_papers(a[0], *(int(x) for x in a[1:])), "terms": lambda: cmd_terms(*a),
-     "inspect": lambda: cmd_inspect(*a), "analyze": lambda: cmd_analyze(a[0]), "build": lambda: cmd_build(a[0])}[cmd]()
+     "inspect": lambda: cmd_inspect(*a), "analyze": lambda: cmd_analyze(a[0]), "build": lambda: cmd_build(a[0]),
+     "check": lambda: cmd_check(a[0]), "index": cmd_index, "init": lambda: cmd_init(a[0], a[1])}[cmd]()
