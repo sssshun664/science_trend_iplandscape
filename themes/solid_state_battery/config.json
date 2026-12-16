@@ -1,0 +1,359 @@
+{
+ "slug": "solid_state_battery",
+ "title": "全固体電池に関する論文・特許調査分析",
+ "patent_regex": "all[- ]solid([- ]state)? (\\w+[- ]){0,3}(batter|cell)|solid[- ]state (\\w+[- ]){0,2}batter|\\bsolid (lithium[- ]?(ion )?|secondary )?batter",
+ "paper_search": "\"all-solid-state battery\" OR \"all-solid-state batteries\" OR \"solid-state battery\" OR \"solid-state batteries\"",
+ "pat_years": [
+  2014,
+  2023
+ ],
+ "paper_years": [
+  2014,
+  2025
+ ],
+ "dict": {
+  "課題": {
+   "イオン伝導度": "ionic conductiv|ion conductiv|conductivity",
+   "界面抵抗・界面安定性": "interfac(e|ial)",
+   "デンドライト・短絡": "dendrite|short[- ]circuit",
+   "エネルギー密度": "energy density",
+   "サイクル寿命": "cycle (life|characteristic|performance|stability)|cycling|capacity retention|durab",
+   "安全性": "safety|flammab|thermal runaway",
+   "出力・急速充電": "fast charg|rapid charg|rate (capab|performance|characteristic)|output (characteristic|power)|high[- ]rate",
+   "体積変化・割れ": "volume (change|expansion)|crack|expansion and contraction|delamina|peel",
+   "耐湿性・硫化水素": "hydrogen sulfide|h2s|moisture|air stab",
+   "量産性・コスト": "mass production|productiv|low cost|manufacturing cost|scalab",
+   "温度特性": "low temperature|room temperature|temperature (characteristic|range)",
+   "拘束圧": "stack pressure|restrain|confining|pressuriz|external pressure"
+  },
+  "用途": {
+   "電気自動車": "electric vehicle|vehicle|automobile|automotive",
+   "ウェアラブル・小型機器": "wearable|flexible|micro-?batter|\\biot\\b|implant",
+   "定置用蓄電": "energy storage (system|device)|\\bgrid\\b|stationary",
+   "電子機器": "electronic (device|apparatus|equipment)|portable|smartphone",
+   "航空・ドローン": "aircraft|drone|aviation|aerospace|unmanned"
+  },
+  "要素技術": {
+   "硫化物系電解質": "sulfide|argyrodite|li6ps5|thiophosphate|\\blgps\\b|li2s",
+   "酸化物系電解質": "oxide[- ](solid|based)|oxide electrolyte|garnet|\\bllzo\\b|nasicon|\\blatp\\b|\\blipon\\b",
+   "ポリマー・複合電解質": "polymer (solid )?electrolyte|\\bpeo\\b|polyethylene oxide|gel|composite (solid )?electrolyte",
+   "ハロゲン化物電解質": "halide|li3ycl6|li3incl6|chloride solid",
+   "リチウム金属負極": "lithium metal(?! (composite )?oxide)|li metal|metallic lithium|anode-?(free|less)",
+   "シリコン負極": "silicon",
+   "高ニッケル層状正極": "nickel|\\bncm\\d*\\b|\\bnmc\\d*\\b|\\bnca\\b|layered oxide|lithium cobalt",
+   "硫黄正極": "sulfur (cathode|positive|batter)|lithium[- ]sulfur|li-s\\b",
+   "ナトリウム系": "sodium",
+   "被覆・界面層": "coating|coated|buffer layer|protective layer|interlayer|linbo3",
+   "バインダ・スラリー": "binder|slurry",
+   "プレス・焼結": "\\bpress(ing|ed)?\\b|press[- ]mold|sinter|calcin",
+   "積層・セル構造": "(?<!de)laminat|stack|bipolar|exterior",
+   "薄膜・蒸着": "sputter|vapor deposition|thin film|atomic layer",
+   "計算・シミュレーション": "first-principles|density functional|\\bdft\\b|molecular dynamics|machine learning|simulation"
+  }
+ },
+ "norm": [
+  [
+   "^IBM|INT BUSINESS MACHINES",
+   "IBM"
+  ],
+  [
+   "SAMSUNG ELECTRONICS",
+   "Samsung Electronics"
+  ],
+  [
+   "SAMSUNG SDI",
+   "Samsung SDI"
+  ],
+  [
+   "SAMSUNG ELECTRO",
+   "Samsung Electro-Mechanics"
+  ],
+  [
+   "SK HYNIX",
+   "SK hynix"
+  ],
+  [
+   "TOYOTA MOTOR",
+   "トヨタ自動車"
+  ],
+  [
+   "HYUNDAI MOTOR|^KIA ",
+   "現代自動車・起亜"
+  ],
+  [
+   "LG ENERGY SOLUTION|LG CHEM",
+   "LG（化学・エナジーソリューション）"
+  ],
+  [
+   "PANASONIC",
+   "パナソニック"
+  ],
+  [
+   "BOE TECH|BEIJING BOE",
+   "BOE"
+  ],
+  [
+   "MAITALANSI|METALENX|SHENZHEN METALAS",
+   "MetaLenX（深圳邁塔蘭斯）"
+  ],
+  [
+   "ELECTRONICS & TELECOMMUNICATIONS RES INST|KOREA ELECTRONICS TELECOMM",
+   "ETRI"
+  ],
+  [
+   "HUAWEI",
+   "Huawei"
+  ],
+  [
+   "INTEL CORP",
+   "Intel"
+  ],
+  [
+   "HARVARD",
+   "Harvard University"
+  ]
+ ],
+ "ja": {
+  "UNIV ZHEJIANG": "浙江大学",
+  "UNIV BEIJING": "北京大学",
+  "UNIV TSINGHUA": "清華大学",
+  "UNIV FUDAN": "復旦大学",
+  "SEOUL NAT UNIV R&DB FOUNDATION": "ソウル大学校",
+  "TDK CORP": "TDK",
+  "HRL LAB LLC": "HRL Laboratories",
+  "UNIV ELECTRONIC SCI & TECH CHINA": "電子科技大学",
+  "Zhejiang Lab": "之江実験室",
+  "SHENZHEN SHISHI TECH CO LTD": "SynSense（深圳時識科技）",
+  "KOREA ADVANCED INST SCI & TECH": "KAIST",
+  "MICRON TECHNOLOGY INC": "Micron",
+  "UNIV XIDIAN": "西安電子科技大学",
+  "KOREA INST SCI & TECH": "KIST",
+  "UNIV HUAZHONG SCIENCE TECH": "華中科技大学",
+  "POSTECH RES & BUSINESS DEV FOUND": "POSTECH",
+  "COMMISSARIAT ENERGIE ATOMIQUE": "CEA（仏）",
+  "UNIV CALIFORNIA": "カリフォルニア大学",
+  "CENTRE NAT RECH SCIENT": "CNRS（仏）",
+  "SUZHOU SHANHE OPTOELECTRONICS TECH CO LTD": "蘇州山河光電",
+  "HANGZHOU NAJING TECH CO LTD": "杭州納境科技",
+  "UNIV HUNAN": "湖南大学",
+  "CHANGCHUN INST OPTICS FINE MECH & PHYSICS CAS": "中国科学院 長春光機所",
+  "BEIJING INSTITUTE TECH": "北京理工大学",
+  "UNIV SOUTH CHINA NORMAL": "華南師範大学",
+  "Shphotonics Ltd": "SHphotonics",
+  "NIL TECHNOLOGY APS": "NIL Technology（デンマーク）",
+  "CALIFORNIA INST OF TECHN": "Caltech",
+  "BEIJING XIAOMI MOBILE SOFTWARE CO LTD": "Xiaomi",
+  "QUALCOMM INC": "Qualcomm",
+  "HAMAMATSU PHOTONICS KK": "浜松ホトニクス",
+  "HARBIN INST TECHNOLOGY": "ハルビン工業大学",
+  "FUJIFILM CORP": "富士フイルム",
+  "MURATA MANUFACTURING CO": "村田製作所",
+  "HONDA MOTOR CO LTD": "本田技研工業",
+  "NISSAN MOTOR": "日産自動車",
+  "GM GLOBAL TECH OPERATIONS LLC": "GM",
+  "TAIYO YUDEN KK": "太陽誘電",
+  "RENAULT SAS": "ルノー",
+  "MAXELL LTD": "マクセル",
+  "FDK CORP": "FDK",
+  "KOREA INST IND TECH": "韓国生産技術研究院",
+  "KOREA ELECTRONICS TECHNOLOGY": "KETI",
+  "UNIV CENTRAL SOUTH": "中南大学",
+  "SVOLT ENERGY TECH CO LTD": "SVOLT（蜂巣能源）",
+  "JX NIPPON MINING & METALS CORP": "JX金属",
+  "IDEMITSU KOSAN CO": "出光興産",
+  "IDEMITSU KOSAN CO LTD": "出光興産",
+  "QUANTUMSCAPE CORP": "QuantumScape",
+  "BOSCH GMBH ROBERT": "Bosch",
+  "SOLID POWER INC": "Solid Power",
+  "UNIV NANJING": "南京大学",
+  "IUCF HYU": "漢陽大学校",
+  "UNIV KOREA RES & BUS FOUND": "高麗大学校",
+  "UNIV GUANGDONG TECHNOLOGY": "広東工業大学",
+  "NANJING UNIVERSITY OF TECHNOLOGY": "南京工業大学",
+  "INST AUTOMATION CAS": "中国科学院 自動化研究所",
+  "UNIV TIANJIN": "天津大学",
+  "Chinese Academy of Sciences": "中国科学院",
+  "Tsinghua University": "清華大学",
+  "Peking University": "北京大学",
+  "Zhejiang University": "浙江大学",
+  "University of Chinese Academy of Sciences": "中国科学院大学",
+  "Centre National de la Recherche Scientifique": "CNRS（仏）",
+  "Seoul National University": "ソウル大学校",
+  "Nanjing University": "南京大学",
+  "Fudan University": "復旦大学",
+  "Huazhong University of Science and Technology": "華中科技大学",
+  "Harvard University": "Harvard University",
+  "The University of Tokyo": "東京大学",
+  "Tohoku University": "東北大学",
+  "National Institute for Materials Science": "NIMS",
+  "Tokyo Institute of Technology": "東京工業大学",
+  "Kyoto University": "京都大学",
+  "Osaka University": "大阪大学",
+  "National Institute of Advanced Industrial Science and Technology": "産総研",
+  "IBM": "IBM",
+  "ETRI": "ETRI",
+  "Justus-Liebig-Universität Gießen": "ギーセン大学（独）",
+  "Forschungszentrum Jülich": "ユーリッヒ研究センター（独）",
+  "Karlsruhe Institute of Technology": "カールスルーエ工科大学（独）",
+  "Helmholtz Association of German Research Centres": "ヘルムホルツ協会（独）",
+  "University of Science and Technology of China": "中国科学技術大学",
+  "Shanghai Jiao Tong University": "上海交通大学",
+  "National University of Singapore": "シンガポール国立大学",
+  "Harbin Institute of Technology": "ハルビン工業大学",
+  "Board of the Swiss Federal Institutes of Technology": "スイス連邦工科大学（ETH・EPFL）",
+  "Sun Yat-sen University": "中山大学",
+  "City University of Hong Kong": "香港城市大学",
+  "Southeast University": "東南大学",
+  "National Laboratory of Solid State Microstructures": "南京大学 固体微構造国家重点実験室",
+  "INST MICROELECTRONICS CAS": "中国科学院 微電子研究所"
+ },
+ "text": {
+  "lead": "全固体電池は、特許ファミリーが10年で約8倍、論文が約33倍に増えた。特許ではトヨタ自動車が899ファミリーで突出し、日本・韓国の企業が上位を占める。論文は中国が40%で最多である。論文はイオン伝導度や界面など材料の基礎特性、特許は積層構造やスラリーなど製造・セル化に重心がある。",
+  "definition": "全固体電池は、電解質に液体ではなく固体（硫化物、酸化物、ポリマーなど）を用いた二次電池である。可燃性の電解液を使わないため安全性が高く、高エネルギー密度化が期待される。電気自動車向けの大型電池と、電子機器向けの小型電池の双方を対象とした。",
+  "pat_cond": "タイトル・要約に all-solid-state battery、solid-state battery、all-solid battery など。集計は特許庁×ファミリー単位",
+  "paper_cond": "タイトル・抄録に \"all-solid-state battery\" OR \"solid-state battery\"（複数形を含む）。原著論文・レビュー。本文分析は無作為抽出2,000件",
+  "trend": [
+   "特許ファミリーは2014年の279件から2023年の2,152件へ増えた。毎年増加が続いている。",
+   "論文は2014年の59件から2025年の1,931件へ増えた。2018年以降の伸びが大きい。",
+   "特許ファミリーの件数は論文を上回り続けており、企業主導の開発が進んでいる分野である。"
+  ],
+  "country": [
+   "特許は中国35%、日本17%、米国14%、韓国12%、PCT 11%、欧州6%である。日本特許庁の比率が高い。",
+   "論文は中国が40%で、欧州18%、米国13%、韓国9%、日本8%が続く。欧州の約半分はドイツである。",
+   "特許は日本・韓国の企業、論文は中国・ドイツの研究機関と、担い手が分かれている。"
+  ],
+  "app_table": [
+   [
+    "トヨタ自動車（日）",
+    "硫化物系電解質、拘束圧、体積変化・割れ、短絡抑制。中国・米国・日本の各特許庁で首位"
+   ],
+   [
+    "Samsung SDI（韓）",
+    "硫化物系電解質、高ニッケル正極、被覆層。韓国特許庁で首位"
+   ],
+   [
+    "LG（韓）",
+    "硫化物系電解質、バインダ・スラリー、被覆層。欧州特許庁で首位"
+   ],
+   [
+    "現代自動車・起亜（韓）",
+    "被覆・界面層、バインダ・スラリー、エネルギー密度"
+   ],
+   [
+    "富士フイルム（日）",
+    "バインダ・スラリー（固体電解質組成物）、イオン伝導度"
+   ],
+   [
+    "村田製作所（日）",
+    "酸化物系電解質の積層型小型電池、電子機器向け"
+   ],
+   [
+    "TDK（日）",
+    "積層型電池、ハロゲン化物電解質"
+   ],
+   [
+    "本田技研工業（日）",
+    "積層・セル構造、拘束圧"
+   ],
+   [
+    "日産自動車（日）",
+    "リチウム金属負極、拘束圧、短絡抑制"
+   ]
+  ],
+  "players": [
+   "トヨタ自動車が899ファミリーで全体の9%を占め、2位のSamsung SDI（337）の2.7倍である。",
+   "上位15者のうち8者が日本企業、4者が韓国企業である。自動車メーカー（トヨタ、現代・起亜、本田、日産、ルノー、GM）が並ぶ。",
+   "電子部品メーカー（村田製作所、TDK、太陽誘電）は酸化物系の積層型小型電池で出願しており、車載向けとは別の系統を作っている。"
+  ],
+  "inst": [
+   "論文は中国科学院が最多で、ドイツのヘルムホルツ協会、ギーセン大学、ユーリッヒ研究センター、カールスルーエ工科大学が上位に入る。",
+   "特許上位の企業は論文の上位には現れず、基礎研究は大学・公的研究機関が担っている。"
+  ],
+  "ipc": "電気素子・電池（H01）が97%を占め、技術分野は電池に集中している。無機化学（C01）が9%、高分子（C08）が3%で、電解質材料そのものの出願が一定数ある。",
+  "cmp": "特許は積層・セル構造（特許16%／論文5%）、バインダ・スラリー（13%／4%）、被覆・界面層など、製造とセル化の技術が多い。論文はイオン伝導度（19%／50%）、界面（11%／48%）、リチウム金属負極（7%／25%）、計算・シミュレーションなど、材料の基礎特性と機構解明が中心である。",
+  "net": [
+   "論文では、拘束圧と積層・セル構造、体積変化・割れとシリコン負極が強く結びつく。実セルでの機械的な課題が一つのまとまりを作っている。",
+   "耐湿性・硫化水素は量産性・コストと結びつき、硫化物系電解質の製造上の課題として扱われている。",
+   "ウェアラブル・小型機器は薄膜・蒸着と結びつき、車載向けとは別の技術系統である。"
+  ],
+  "shift": "論文ではサイクル寿命（26%→41%）、エネルギー密度（14%→27%）、安全性（20%→32%）が伸び、イオン伝導度は57%から49%へ下がった。特許でもイオン伝導度が23%から17%へ下がり、被覆・界面層が13%から18%へ伸びた。電解質材料の探索から、界面制御と電池としての性能確保へ重心が移っている。ハロゲン化物電解質は論文・特許とも3倍以上に伸びた。",
+  "recent": "論文ではシリコン負極、拘束圧、積層・セル構造、量産性・コスト、ハロゲン化物電解質が平均を大きく上回る。キーワード単位では電池リサイクル、ハロゲン化物電解質、シリコン負極、急速充電、パウチセルが急増している。一方、初期の代表的な硫化物材料（Li10GeP2S12）やリチウムイオン伝導体の探索は比率が低い。研究の関心が実用セルの設計と量産課題へ移っている。",
+  "kw": {
+   "battery recycling": "電池リサイクル",
+   "halide solid electrolytes": "ハロゲン化物固体電解質",
+   "Li3InCl6": "Li3InCl6（ハロゲン化物）",
+   "LiNi0.8Co0.1Mn0.1O2 cathode": "NCM811正極",
+   "silicon anodes": "シリコン負極",
+   "electrochemical-mechanical coupling": "電気化学・機械連成",
+   "fast charging": "急速充電",
+   "interfacial degradation": "界面劣化",
+   "LiFePO4 full cell": "LiFePO4フルセル",
+   "pouch cells": "パウチセル",
+   "Li6PS5Cl solid electrolyte": "Li6PS5Cl（アルジロダイト）",
+   "interfacial side reactions": "界面副反応",
+   "battery management systems": "電池管理システム",
+   "composite anode": "複合負極"
+  },
+  "map": [
+   [
+    "1 電解質材料",
+    "硫化物系、酸化物系、ポリマー・複合、ハロゲン化物",
+    "イオン伝導度、耐湿性",
+    "論文"
+   ],
+   [
+    "2 電極材料",
+    "リチウム金属負極、シリコン負極、高ニッケル正極",
+    "エネルギー密度、体積変化・割れ",
+    "論文"
+   ],
+   [
+    "3 界面制御",
+    "被覆・界面層",
+    "界面抵抗、デンドライト・短絡",
+    "同水準"
+   ],
+   [
+    "4 電極・電解質層の製造",
+    "バインダ・スラリー、プレス・焼結、薄膜・蒸着",
+    "量産性・コスト",
+    "特許"
+   ],
+   [
+    "5 セル化",
+    "積層・セル構造、拘束機構",
+    "拘束圧、サイクル寿命",
+    "特許"
+   ],
+   [
+    "6 応用",
+    "電気自動車、電子機器向け小型電池、定置用",
+    "安全性、急速充電",
+    "同水準"
+   ]
+  ],
+  "conclusions": [
+   [
+    "企業主導で拡大が続く。",
+    "特許ファミリーは10年で約8倍になり、件数は論文を上回り続けている。"
+   ],
+   [
+    "特許は日本・韓国企業が主導。",
+    "トヨタ自動車が全体の9%を占め、上位15者のうち12者が日本・韓国企業である。"
+   ],
+   [
+    "論文は中国とドイツ。",
+    "中国が40%、ドイツの研究機関が上位に並ぶ。"
+   ],
+   [
+    "特許は製造・セル化、論文は材料特性。",
+    "特許は積層構造やスラリー、論文はイオン伝導度や界面が中心である。"
+   ],
+   [
+    "重心は実用セルへ。",
+    "シリコン負極、拘束圧、ハロゲン化物電解質、量産性が急増している。"
+   ]
+  ]
+ },
+ "made": "2026年12月"
+}

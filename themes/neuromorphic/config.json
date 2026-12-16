@@ -1,0 +1,354 @@
+{
+ "slug": "neuromorphic",
+ "title": "ニューロモルフィック技術に関する論文・特許調査分析",
+ "patent_regex": "neuromorphic|spiking neural network|(im)?pulse neural network|artificial synapse|synaptic device|brain[- ](like|inspired) (chip|comput|processor)",
+ "paper_search": "\"neuromorphic\" OR \"spiking neural network\" OR \"artificial synapse\"",
+ "pat_years": [
+  2014,
+  2023
+ ],
+ "paper_years": [
+  2014,
+  2025
+ ],
+ "dict": {
+  "課題": {
+   "低消費電力": "power consumption|energy consumption|energy[- ]efficien|low[- ]power",
+   "認識精度": "accuracy",
+   "学習・可塑性": "plasticity|\\bstdp\\b|learning rule|on-?chip learning|online learning",
+   "集積度・スケーラビリティ": "scalab|integration density|high[- ]density|large[- ]scale",
+   "ばらつき・信頼性": "variab|reliab|endurance|retention|non-?ideal",
+   "多値・線形性": "(?<!non)linearity|multi-?level|multilevel|analog (state|conductance)|conductance state",
+   "高速・低遅延": "latency|high[- ]speed|real[- ]time",
+   "ノイマン型の限界": "von neumann|memory wall"
+  },
+  "用途": {
+   "画像・パターン認識": "image recognition|pattern recognition|image classification|object (detection|recognition)|handwritten|mnist",
+   "ビジョンセンサ": "vision sensor|event[- ]based|event camera|dynamic vision|\\bdvs\\b|artificial (retina|visual)|neuromorphic vision|optoelectronic synap",
+   "触覚・人工神経": "tactile|artificial (skin|nerve)|nocicept|e-skin|sensory",
+   "音声・聴覚": "speech|audio|keyword spotting|auditory",
+   "ロボット・自律制御": "robot|motor control|locomotion|autonomous",
+   "エッジ・IoT": "edge (comput|device|ai)|internet of things|\\biot\\b|wearable",
+   "医療・脳インタフェース": "brain[- ]machine|brain[- ]computer|\\beeg\\b|biomedical|neural (recording|interface)|prosthe|implantable"
+  },
+  "要素技術": {
+   "メモリスタ・抵抗変化": "memrist|resistive (switching|random|memory)|\\brram\\b|\\breram\\b",
+   "相変化メモリ": "phase[- ]change",
+   "強誘電体": "ferroelectric",
+   "スピントロニクス": "spintronic|magnetic tunnel|\\bmtj\\b|spin[- ]orbit|skyrmion|domain wall",
+   "シナプストランジスタ": "synaptic transistor|electrolyte[- ]gated|electrochemical transistor|floating[- ]gate|ion[- ]gated",
+   "2次元材料": "two-dimensional|\\b2d\\b|graphene|mos2|van der waals",
+   "有機・高分子材料": "\\borganic|polymer",
+   "金属酸化物": "oxide|hfo2|tio2|igzo",
+   "フォトニクス": "photonic|optical (neural|synap|comput)|optoelectronic",
+   "SNNアルゴリズム": "spiking neural|\\bsnns?\\b|pulse neural",
+   "深層学習": "deep learning|convolutional|deep neural|backpropagation",
+   "インメモリ計算": "in-memory comput|compute-in-memory|crossbar|processing[- ]in[- ]memory|cross-?point",
+   "リザーバ計算": "reservoir comput",
+   "CMOSニューロン回路": "cmos|neuron circuit|integrate[- ]and[- ]fire|analog circuit|vlsi",
+   "専用チップ・FPGA": "fpga|neuromorphic (chip|processor|hardware)|loihi|truenorth|asic"
+  }
+ },
+ "norm": [
+  [
+   "^IBM|INT BUSINESS MACHINES",
+   "IBM"
+  ],
+  [
+   "SAMSUNG ELECTRONICS",
+   "Samsung Electronics"
+  ],
+  [
+   "SAMSUNG SDI",
+   "Samsung SDI"
+  ],
+  [
+   "SAMSUNG ELECTRO",
+   "Samsung Electro-Mechanics"
+  ],
+  [
+   "SK HYNIX",
+   "SK hynix"
+  ],
+  [
+   "TOYOTA MOTOR",
+   "トヨタ自動車"
+  ],
+  [
+   "HYUNDAI MOTOR|^KIA ",
+   "現代自動車・起亜"
+  ],
+  [
+   "LG ENERGY SOLUTION|LG CHEM",
+   "LG（化学・エナジーソリューション）"
+  ],
+  [
+   "PANASONIC",
+   "パナソニック"
+  ],
+  [
+   "BOE TECH|BEIJING BOE",
+   "BOE"
+  ],
+  [
+   "MAITALANSI|METALENX|SHENZHEN METALAS",
+   "MetaLenX（深圳邁塔蘭斯）"
+  ],
+  [
+   "ELECTRONICS & TELECOMMUNICATIONS RES INST|KOREA ELECTRONICS TELECOMM",
+   "ETRI"
+  ],
+  [
+   "HUAWEI",
+   "Huawei"
+  ],
+  [
+   "INTEL CORP",
+   "Intel"
+  ],
+  [
+   "HARVARD",
+   "Harvard University"
+  ]
+ ],
+ "ja": {
+  "UNIV ZHEJIANG": "浙江大学",
+  "UNIV BEIJING": "北京大学",
+  "UNIV TSINGHUA": "清華大学",
+  "UNIV FUDAN": "復旦大学",
+  "SEOUL NAT UNIV R&DB FOUNDATION": "ソウル大学校",
+  "TDK CORP": "TDK",
+  "HRL LAB LLC": "HRL Laboratories",
+  "UNIV ELECTRONIC SCI & TECH CHINA": "電子科技大学",
+  "Zhejiang Lab": "之江実験室",
+  "SHENZHEN SHISHI TECH CO LTD": "SynSense（深圳時識科技）",
+  "KOREA ADVANCED INST SCI & TECH": "KAIST",
+  "MICRON TECHNOLOGY INC": "Micron",
+  "UNIV XIDIAN": "西安電子科技大学",
+  "KOREA INST SCI & TECH": "KIST",
+  "UNIV HUAZHONG SCIENCE TECH": "華中科技大学",
+  "POSTECH RES & BUSINESS DEV FOUND": "POSTECH",
+  "COMMISSARIAT ENERGIE ATOMIQUE": "CEA（仏）",
+  "UNIV CALIFORNIA": "カリフォルニア大学",
+  "CENTRE NAT RECH SCIENT": "CNRS（仏）",
+  "SUZHOU SHANHE OPTOELECTRONICS TECH CO LTD": "蘇州山河光電",
+  "HANGZHOU NAJING TECH CO LTD": "杭州納境科技",
+  "UNIV HUNAN": "湖南大学",
+  "CHANGCHUN INST OPTICS FINE MECH & PHYSICS CAS": "中国科学院 長春光機所",
+  "BEIJING INSTITUTE TECH": "北京理工大学",
+  "UNIV SOUTH CHINA NORMAL": "華南師範大学",
+  "Shphotonics Ltd": "SHphotonics",
+  "NIL TECHNOLOGY APS": "NIL Technology（デンマーク）",
+  "CALIFORNIA INST OF TECHN": "Caltech",
+  "BEIJING XIAOMI MOBILE SOFTWARE CO LTD": "Xiaomi",
+  "QUALCOMM INC": "Qualcomm",
+  "HAMAMATSU PHOTONICS KK": "浜松ホトニクス",
+  "HARBIN INST TECHNOLOGY": "ハルビン工業大学",
+  "FUJIFILM CORP": "富士フイルム",
+  "MURATA MANUFACTURING CO": "村田製作所",
+  "HONDA MOTOR CO LTD": "本田技研工業",
+  "NISSAN MOTOR": "日産自動車",
+  "GM GLOBAL TECH OPERATIONS LLC": "GM",
+  "TAIYO YUDEN KK": "太陽誘電",
+  "RENAULT SAS": "ルノー",
+  "MAXELL LTD": "マクセル",
+  "FDK CORP": "FDK",
+  "KOREA INST IND TECH": "韓国生産技術研究院",
+  "KOREA ELECTRONICS TECHNOLOGY": "KETI",
+  "UNIV CENTRAL SOUTH": "中南大学",
+  "SVOLT ENERGY TECH CO LTD": "SVOLT（蜂巣能源）",
+  "JX NIPPON MINING & METALS CORP": "JX金属",
+  "IDEMITSU KOSAN CO": "出光興産",
+  "IDEMITSU KOSAN CO LTD": "出光興産",
+  "QUANTUMSCAPE CORP": "QuantumScape",
+  "BOSCH GMBH ROBERT": "Bosch",
+  "SOLID POWER INC": "Solid Power",
+  "UNIV NANJING": "南京大学",
+  "IUCF HYU": "漢陽大学校",
+  "UNIV KOREA RES & BUS FOUND": "高麗大学校",
+  "UNIV GUANGDONG TECHNOLOGY": "広東工業大学",
+  "NANJING UNIVERSITY OF TECHNOLOGY": "南京工業大学",
+  "INST AUTOMATION CAS": "中国科学院 自動化研究所",
+  "UNIV TIANJIN": "天津大学",
+  "Chinese Academy of Sciences": "中国科学院",
+  "Tsinghua University": "清華大学",
+  "Peking University": "北京大学",
+  "Zhejiang University": "浙江大学",
+  "University of Chinese Academy of Sciences": "中国科学院大学",
+  "Centre National de la Recherche Scientifique": "CNRS（仏）",
+  "Seoul National University": "ソウル大学校",
+  "Nanjing University": "南京大学",
+  "Fudan University": "復旦大学",
+  "Huazhong University of Science and Technology": "華中科技大学",
+  "Harvard University": "Harvard University",
+  "The University of Tokyo": "東京大学",
+  "Tohoku University": "東北大学",
+  "National Institute for Materials Science": "NIMS",
+  "Tokyo Institute of Technology": "東京工業大学",
+  "Kyoto University": "京都大学",
+  "Osaka University": "大阪大学",
+  "National Institute of Advanced Industrial Science and Technology": "産総研",
+  "IBM": "IBM",
+  "ETRI": "ETRI",
+  "Justus-Liebig-Universität Gießen": "ギーセン大学（独）",
+  "Forschungszentrum Jülich": "ユーリッヒ研究センター（独）",
+  "Karlsruhe Institute of Technology": "カールスルーエ工科大学（独）",
+  "Helmholtz Association of German Research Centres": "ヘルムホルツ協会（独）",
+  "University of Science and Technology of China": "中国科学技術大学",
+  "Shanghai Jiao Tong University": "上海交通大学",
+  "National University of Singapore": "シンガポール国立大学",
+  "Harbin Institute of Technology": "ハルビン工業大学",
+  "Board of the Swiss Federal Institutes of Technology": "スイス連邦工科大学（ETH・EPFL）",
+  "Sun Yat-sen University": "中山大学",
+  "City University of Hong Kong": "香港城市大学",
+  "Southeast University": "東南大学",
+  "National Laboratory of Solid State Microstructures": "南京大学 固体微構造国家重点実験室",
+  "INST MICROELECTRONICS CAS": "中国科学院 微電子研究所"
+ },
+ "text": {
+  "lead": "ニューロモルフィック技術は、論文が年4,000件超まで急拡大し、特許も10年で約12倍に増えた。特許・論文とも中国が最大勢力で、米国の出願は2019年を境に減少している。特許はスパイキングニューラルネットワーク（SNN）の方式・回路、論文はメモリスタなどのデバイス材料に重心がある。",
+  "definition": "ニューロモルフィック技術は、脳の神経細胞（ニューロン）と結合部（シナプス）の動作を模倣した計算方式・回路・デバイスの総称である。信号をスパイク（パルス）で扱うSNN、シナプスの役割を担うメモリスタなどの不揮発性素子、それらを集積した専用チップを対象とした。",
+  "pat_cond": "タイトル・要約に neuromorphic、spiking neural network、artificial synapse など（中国語公報の英訳で使われる pulse neural network、brain-like chip を含む）。集計は特許庁×ファミリー単位",
+  "paper_cond": "タイトル・抄録に \"neuromorphic\" OR \"spiking neural network\" OR \"artificial synapse\"。原著論文・レビュー。本文分析は無作為抽出2,000件",
+  "trend": [
+   "論文は2014年の231件から2025年の4,324件へ、約19倍に増えた。2018年以降は毎年2〜4割のペースで伸びている。",
+   "特許ファミリーは2014年の45件から2023年の551件へ増えた。論文ほど急ではないが、増加が続いている。"
+  ],
+  "country": [
+   "特許は中国が40%で最多、米国22%、韓国13%が続く。2019年まで米国と中国はほぼ同数で、2020年に中国が大きく上回った。",
+   "米国特許庁への出願は2019年の119件をピークに減り、2023年は75件である。",
+   "論文は中国が37%で、比率は16%（2014〜16年）から43%（2023〜25年）へ上昇した。欧州は30%から17%、米国は17%から8%へ低下した。",
+   "韓国は特許13%、論文10%と、いずれでも存在感が大きい。"
+  ],
+  "app_table": [
+   [
+    "IBM（米）",
+    "相変化メモリやインメモリ計算を用いたシナプス素子と回路。全体の首位"
+   ],
+   [
+    "北京大学（中）",
+    "強誘電体・シナプストランジスタによる高集積デバイス、ニューロン回路"
+   ],
+   [
+    "浙江大学（中）",
+    "SNNのアルゴリズムと脳型チップ、脳インタフェース応用"
+   ],
+   [
+    "清華大学（中）",
+    "イベント型ビジョンセンサと専用チップ"
+   ],
+   [
+    "Samsung Electronics（韓）",
+    "抵抗変化メモリによるインメモリ計算、ニューロン回路"
+   ],
+   [
+    "SK hynix（韓）",
+    "強誘電体などを用いたシナプス素子と信頼性改善"
+   ],
+   [
+    "復旦大学（中）",
+    "2次元材料・強誘電体・有機材料を用いたデバイス"
+   ],
+   [
+    "SynSense（中）",
+    "低消費電力のビジョン処理チップとエッジ応用"
+   ]
+  ],
+  "players": [
+   "全体首位はIBM（126ファミリー）だが、上位15者のうち6者を中国の大学・企業が占める。",
+   "米国はIBM・Intel・HRLなど企業が中心、中国は大学が中心、韓国はSamsung・SK hynixとソウル大学校・KAISTが並ぶ。",
+   "半導体メモリ企業（Samsung、SK hynix、Micron）が上位に入り、メモリ技術の応用先として位置づけられている。",
+   "SynSenseのような専業スタートアップが上位に現れている。"
+  ],
+  "inst": [
+   "論文は中国科学院が突出し、浙江大学、復旦大学、清華大学、北京大学が続く。",
+   "中国以外ではCNRS（仏）、ソウル大学校、スイス連邦工科大学、シンガポール国立大学が上位である。"
+  ],
+  "ipc": "計算・データ処理（G06）が81%を占める。電気素子（H01）と半導体デバイス（H10）が各14%、情報記憶（G11）が11%で、計算方式とメモリ素子の両面から出願されている。",
+  "cmp": "特許はSNNアルゴリズム（特許37%／論文25%）に集中する。論文はメモリスタ・抵抗変化（特許11%／論文32%）、金属酸化物、2次元材料、フォトニクスなどデバイス材料の研究が厚い。課題では低消費電力が双方で最多である。",
+  "net": [
+   "論文では、シナプストランジスタと有機材料、多値・線形性と強誘電体、相変化メモリとインメモリ計算が強く結びつく。材料ごとに狙う特性が分かれている。",
+   "用途では、触覚・人工神経、医療・脳インタフェース、ロボットが一つのまとまりを作る。ビジョンセンサはフォトニクスと結びつく。",
+   "特許でもシナプストランジスタと有機材料、強誘電体と2次元材料の結びつきが強く、低消費電力はエッジ・IoTと結びつく。"
+  ],
+  "shift": "特許ではSNNアルゴリズムが27%から44%へ、低消費電力が7%から15%へ伸びた。論文ではエッジ・IoT（1%→9%）、フォトニクス（5%→14%）、2次元材料（6%→13%）が伸び、学習・可塑性やCMOSニューロン回路は比率を下げた。関心が原理実証から応用と新材料へ移っている。",
+  "recent": "論文ではリザーバ計算、エッジ・IoT、2次元材料、フォトニクスが平均を大きく上回る。特許では医療・脳インタフェース、エッジ・IoT、有機材料、ビジョンセンサが高い。キーワード単位ではエッジAI、インセンサ計算、人工視覚、光電子シナプスが急増しており、センサと演算を一体化する方向が鮮明である。",
+  "kw": {
+   "edge AI": "エッジAI",
+   "in-sensor computing": "インセンサ計算",
+   "artificial vision": "人工視覚",
+   "optoelectronic synapses": "光電子シナプス",
+   "energy-efficient neural networks": "省電力ニューラルネットワーク",
+   "carrier mobility": "キャリア移動度",
+   "image recognition": "画像認識",
+   "persistent photoconductivity": "持続性光伝導",
+   "edge computing": "エッジコンピューティング",
+   "optoelectronic synaptic devices": "光電子シナプス素子",
+   "neuromorphic vision": "ニューロモルフィックビジョン",
+   "photodetectors": "光検出器",
+   "bioelectronics": "バイオエレクトロニクス",
+   "organic electrochemical transistors": "有機電気化学トランジスタ"
+  },
+  "map": [
+   [
+    "1 材料・素子",
+    "メモリスタ、強誘電体、相変化、2次元材料、有機材料",
+    "ばらつき・信頼性、多値・線形性",
+    "論文"
+   ],
+   [
+    "2 回路・集積",
+    "ニューロン回路、クロスバーアレイ、インメモリ計算",
+    "集積度、低消費電力",
+    "同水準"
+   ],
+   [
+    "3 方式・アルゴリズム",
+    "SNN、学習則（STDP）、リザーバ計算",
+    "認識精度、学習",
+    "特許"
+   ],
+   [
+    "4 チップ・システム",
+    "専用チップ、FPGA実装",
+    "高速・低遅延",
+    "同水準"
+   ],
+   [
+    "5 センサ融合",
+    "イベント型ビジョン、光電子シナプス、触覚",
+    "低消費電力",
+    "論文"
+   ],
+   [
+    "6 応用",
+    "エッジAI、ロボット、脳インタフェース",
+    "実環境での精度",
+    "論文"
+   ]
+  ],
+  "conclusions": [
+   [
+    "論文・特許とも拡大が続く。",
+    "論文は年4,000件を超え、特許ファミリーは10年で約12倍になった。"
+   ],
+   [
+    "中国が最大勢力になった。",
+    "特許の40%、論文の37%を占め、論文比率は直近で43%に達した。米国の出願は減少している。"
+   ],
+   [
+    "特許は方式、論文は材料。",
+    "特許はSNNの方式・回路、論文はメモリスタなどのデバイス材料に重心がある。"
+   ],
+   [
+    "メモリ企業と大学が主役。",
+    "IBM、Samsung、SK hynixと中国・韓国の大学が上位を占める。"
+   ],
+   [
+    "センサと演算の一体化が次の焦点。",
+    "エッジAI、インセンサ計算、人工視覚が急増している。"
+   ]
+  ]
+ },
+ "made": "2026年12月"
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--ink:#1c2330;--sub:#5b6575;--line:#e4e7ec;--bg:#fff;--soft:#f6f7f9;--a:#2456a6;--b:#d9822b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:920px;margin:0 auto;padding:72px 28px 96px}
+h1{font-size:30px;line-height:1.4;margin:0 0 12px;letter-spacing:.01em}h2{font-size:21px;margin:72px 0 8px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:40px 0 6px}p{margin:10px 0}.meta{color:var(--sub);font-size:13.5px}
+.lead{font-size:17px;margin:28px 0}.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
+.kpi div{background:var(--bg);padding:18px 16px}.kpi b{display:block;font-size:26px;line-height:1.2;font-weight:600}.kpi span{font-size:12.5px;color:var(--sub)}
+.chart{width:100%;height:360px;margin:14px 0 4px}.tall{height:520px}.net{height:560px}.cap{font-size:12.5px;color:var(--sub);margin:0 0 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.two,.kpi{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--sub);font-size:12.5px;border-bottom:1px solid var(--ink)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{padding-left:1.2em;margin:10px 0}li{margin:4px 0}.key{background:var(--soft);border-left:3px solid var(--a);padding:14px 18px;margin:20px 0;font-size:15px}
+.map{display:grid;grid-template-columns:150px 1fr 1fr 110px;font-size:13.5px;border-top:1px solid var(--ink);margin:16px 0}.map>div{padding:10px;border-bottom:1px solid var(--line)}
+.map .h{font-weight:600;color:var(--sub);font-size:12.5px;border-bottom:1px solid var(--ink)}.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;color:#fff}.tp{background:var(--a)}.tr{background:var(--b)}.tn{background:#8a93a3}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}</style></head><body><main>
+<p class="meta"><a href="../">← レポート一覧</a> ｜ 技術動向調査レポート ｜ <span id="made"></span>作成</p>
+<h1>__TITLE__</h1>
+<p class="meta" id="src"></p><p class="lead" id="lead"></p><div class="kpi" id="kpi"></div>
+<h2>1. 調査概要</h2><p id="definition"></p><div id="t_pop"></div>
+<h2>2. 全体動向・国別動向・主要プレイヤー</h2>
+<h3>2.1 年次推移</h3><div id="c_trend" class="chart"></div><p class="cap">特許は最先優先年のファミリー数、論文は発行年の件数。</p><ul id="trend"></ul>
+<h3>2.2 国別動向</h3>
+<div class="two"><div><div id="c_oshare" class="chart"></div><p class="cap">特許：特許庁別の比率</p></div><div><div id="c_pshare" class="chart"></div><p class="cap">論文：第一著者の所属国・地域別の比率</p></div></div>
+<div id="c_office" class="chart"></div><p class="cap">特許庁別の件数推移（最先優先年）。</p>
+<div id="c_region" class="chart"></div><p class="cap">論文の第一著者所属地域の比率推移（%）。</p><ul id="country"></ul>
+<h3>2.3 主要プレイヤー（特許）</h3><div id="c_app" class="chart tall"></div><p class="cap">出願人別の特許ファミリー数（全特許庁、グループ会社を名寄せ）。</p>
+<div id="t_app"></div><div id="t_desc"></div><ul id="players"></ul>
+<h3>2.4 主要プレイヤー（論文）</h3><div id="c_inst" class="chart tall"></div><p class="cap">機関別の論文数（上位機関、系列単位）。</p><ul id="inst"></ul>
+<h2>3. 技術分野の構成</h2><div id="c_ipc" class="chart"></div><p class="cap">特許のIPC（3桁）別の比率（%、重複あり）。</p><p id="ipc"></p>
+<h2>4. 課題・用途・要素技術の分析</h2><p>特許の要約と論文の抄録を同一の分類辞書で分類し、出現率を比較した。</p>
+<div id="cmpbox"></div><div class="key" id="cmp"></div>
+<h3>4.1 共起ネットワーク</h3><p>同じ文書に同時に現れやすい項目同士を線で結んだ。円の大きさは出現件数、線の太さは結びつきの強さを表す。</p>
+<div id="c_net1" class="chart net"></div><p class="cap">論文の共起ネットワーク。</p><div id="c_net2" class="chart net"></div><p class="cap">特許の共起ネットワーク。</p><ul id="net"></ul>
+<h3>4.2 時系列変化</h3><div id="c_shift" class="chart tall"></div><p class="cap">前半期と後半期の出現率（%）。</p><p id="shift"></p>
+<h2>5. 近年急増しているテーマ</h2>
+<div class="two"><div><div id="c_recent" class="chart tall"></div><p class="cap" id="cap_r1"></p></div><div><div id="c_recentp" class="chart tall"></div><p class="cap" id="cap_r2"></p></div></div>
+<div id="t_kw"></div><p id="recent"></p>
+<h2>6. 総括</h2><h3>技術俯瞰</h3><div class="map" id="map"></div><h3>結論</h3><ul id="conclusions"></ul>
+<p class="meta" style="margin-top:64px">データ：Google Patents Public Data（BigQuery）、OpenAlex。集計・図表はスクリプトで生成し、検索式・分類辞書の設計と考察はLLMが行った。</p>
+</main><script>__ECHARTS__</script><script>
+const D=__DATA__,T=D.text,$=i=>document.getElementById(i),A='#2456a6',B='#d9822b',PAL=[A,B,'#4a9d8f','#8a6bbf','#c25b6e','#8a93a3','#c9ced6'],ax={axisLine:{lineStyle:{color:'#c9ced6'}},axisTick:{show:false},axisLabel:{color:'#5b6575'},splitLine:{lineStyle:{color:'#eef0f3'}}};
+const base={color:PAL,textStyle:{fontFamily:'inherit'},grid:{left:8,right:24,top:36,bottom:8,containLabel:true},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},legend:{top:0,left:0,icon:'roundRect',itemWidth:12,itemHeight:8,textStyle:{color:'#5b6575'}}};
+const mk=(id,o)=>{const c=echarts.init($(id));c.setOption(Object.assign({},base,o));addEventListener('resize',()=>c.resize())};
+const li=(id,a)=>$(id).innerHTML=(a||[]).map(x=>'<li>'+(Array.isArray(x)?'<b>'+x[0]+'</b>'+x[1]:x)+'</li>').join(''),tx=(id,s)=>$(id).innerHTML=s||'',n=x=>x.toLocaleString();
+const tbl=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</table>';
+tx('made',D.meta.made);tx('src','データ：Google Patents Public Data（特許、最先優先日'+D.meta.pat+'）／OpenAlex（論文、'+D.meta.pap+'）');tx('lead',T.lead);tx('definition',T.definition);
+$('kpi').innerHTML=[[n(D.kpi.fam),'特許ファミリー（'+n(D.kpi.pub)+'公報）'],[n(D.kpi.paper),'論文'],[D.kpi.top_office_pct+'%','特許に占める'+D.kpi.top_office+'特許庁の比率'],[D.kpi.top_region_pct+'%','論文に占める'+D.kpi.top_region+'（第一著者）の比率']].map(k=>'<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+$('t_pop').innerHTML=tbl(['区分','検索条件','件数'],[['特許',T.pat_cond,n(D.kpi.pub)+'公報／'+n(D.kpi.fam)+'ファミリー'],['論文',T.paper_cond,n(D.kpi.paper)+'件']]);
+['trend','country','players','inst','net','conclusions'].forEach(k=>li(k,T[k]));['ipc','cmp','shift','recent'].forEach(k=>tx(k,T[k]));
+mk('c_trend',{xAxis:{type:'category',data:D.trend.years,...ax},yAxis:{type:'value',...ax},series:[{name:'論文',type:'line',data:D.trend.paper,symbolSize:6,lineStyle:{width:2.5},color:B},{name:'特許ファミリー',type:'bar',data:D.trend.patent,barWidth:'45%',color:A}]});
+const pie=(id,d)=>mk(id,{tooltip:{trigger:'item',formatter:'{b} {d}%'},legend:{show:false},series:[{type:'pie',radius:['42%','68%'],data:d,label:{formatter:'{b}\n{d}%',color:'#1c2330'},itemStyle:{borderColor:'#fff',borderWidth:2}}]});
+pie('c_oshare',D.officeShare);pie('c_pshare',D.paperShare);
+mk('c_office',{xAxis:{type:'category',data:D.office.years,...ax},yAxis:{type:'value',...ax},series:D.office.series.map(s=>({...s,type:'bar',stack:'a'}))});
+mk('c_region',{xAxis:{type:'category',data:D.paperRegion.periods,...ax},yAxis:{type:'value',...ax},series:D.paperRegion.series.map(s=>({...s,type:'line',symbolSize:6,lineStyle:{width:2.5}}))});
+const hbar=(id,rows,names,cols)=>mk(id,{grid:{left:8,right:32,top:names.length>1?36:8,bottom:8,containLabel:true},legend:{...base.legend,show:names.length>1},xAxis:{type:'value',...ax},yAxis:{type:'category',inverse:true,data:rows.map(r=>r[0]),...ax,axisLabel:{color:'#1c2330'}},series:names.map((m,i)=>({name:m,type:'bar',data:rows.map(r=>r[i+1]),color:cols[i],barMaxWidth:14,label:{show:names.length==1,position:'right',color:'#5b6575'}}))});
+hbar('c_app',D.appAll,['ファミリー数'],[A]);hbar('c_inst',D.inst,['論文数'],[B]);hbar('c_ipc',D.ipc,['比率'],[A]);
+$('cmpbox').innerHTML=D.cats.map((k,i)=>'<div id="c_cmp'+i+'" class="chart" style="height:'+(90+D.cmp[k].length*30)+'px"></div><p class="cap">'+k+'の出現率（%）。</p>').join('');
+D.cats.forEach((k,i)=>hbar('c_cmp'+i,D.cmp[k],['特許','論文'],[A,B]));
+hbar('c_shift',D.shift,D.shiftLabels,['#a9bfe3',A,'#f0c9a0',B]);
+const rc=(id,rows,b)=>mk(id,{grid:{left:8,right:32,top:8,bottom:8,containLabel:true},legend:{show:false},xAxis:{type:'value',min:Math.max(0,b-30),max:100,...ax},yAxis:{type:'category',inverse:true,data:rows.map(r=>r[0]),...ax,axisLabel:{color:'#1c2330'}},series:[{type:'bar',barMaxWidth:14,data:rows.map(r=>({value:r[2],itemStyle:{color:PAL[D.cats.indexOf(r[1])]}})),label:{show:true,position:'right',color:'#5b6575'},markLine:{silent:true,symbol:'none',lineStyle:{color:'#5b6575',type:'dashed'},label:{show:false},data:[{xAxis:b}]}}]});
+rc('c_recent',D.recent.slice(0,14),D.recentBase);rc('c_recentp',D.recentPat.slice(0,14),D.recentPatBase);
+tx('cap_r1','論文：直近3年比率（%）。破線は全体平均'+D.recentBase+'%。');tx('cap_r2','特許：直近3年比率（%）。破線は全体平均'+D.recentPatBase+'%。');
+$('t_kw').innerHTML=tbl(['論文キーワード（直近3年比率が高い順）','件数','直近3年比率'],D.kwUp.map(k=>[T.kw&&T.kw[k[0]]||k[0],n(k[1]),k[2]+'%']))+'<p class="cap">OpenAlexが付与したキーワード単位の集計。全体平均は'+D.kwBase+'%。</p>';
+const net=(id,g)=>mk(id,{tooltip:{trigger:'item'},legend:{top:0,left:0,data:D.cats,textStyle:{color:'#5b6575'}},series:[{type:'graph',layout:'force',roam:true,draggable:true,top:40,categories:D.cats.map(c=>({name:c})),data:g.nodes,links:g.links.map(l=>({...l,lineStyle:{width:Math.min(5,.6+(l.value-1.4)*1.4),color:'#b8bfca',opacity:.75}})),label:{show:true,position:'right',fontSize:11.5,color:'#1c2330'},force:{repulsion:420,edgeLength:[70,170],gravity:.22},emphasis:{focus:'adjacency'}}]});
+net('c_net1',D.netPaper);net('c_net2',D.netPatent);
+$('t_app').innerHTML=tbl(['特許庁','上位出願人（件数）'],Object.entries(D.appOffice).map(([o,r])=>[o,r.map(x=>x[0]+' '+x[1]).join('、')]));
+$('t_desc').innerHTML=tbl(['出願人','主な出願内容'],T.app_table||[]);
+const tag={'特許':'tp','論文':'tr'};$('map').innerHTML=['ステップ','要素技術','課題','先行'].map(h=>'<div class="h">'+h+'</div>').join('')+(T.map||[]).map(r=>'<div>'+r[0]+'</div><div>'+r[1]+'</div><div>'+r[2]+'</div><div><span class="tag '+(tag[r[3]]||'tn')+'">'+r[3]+'</span></div>').join('');
+</script></body></html>
