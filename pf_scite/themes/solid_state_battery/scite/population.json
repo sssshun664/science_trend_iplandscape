@@ -1,0 +1,200 @@
+{
+ "query": {
+  "title": "(\"solid-state\" OR \"all-solid-state\" OR \"all-solid\") AND (battery OR batteries)",
+  "date_from": "2015",
+  "date_to": "2025"
+ },
+ "total_papers": 14178,
+ "citations": 368414,
+ "supporting": 7395,
+ "contrasting": 557,
+ "mentioning": 359636,
+ "per_paper": {
+  "mean": 25.98,
+  "median": 4.03,
+  "p90": 64.97,
+  "p99": 322.7,
+  "max": 3364
+ },
+ "overview": {
+  "annual_growth_rate_pct": 33.5,
+  "co_authors_per_paper": 7.27,
+  "multi_institution_share": 0.76
+ },
+ "h_index": 236,
+ "uncited_rate": 0.344,
+ "cited_100_plus": 817,
+ "cited_1000_plus": 19,
+ "top_papers": [
+  [
+   "10.1038/natrevmats.2016.103",
+   "Lithium battery chemistries enabled by solid-state electrolytes",
+   2017,
+   "Nature Reviews Materials",
+   3364,
+   15,
+   0
+  ],
+  [
+   "10.1038/nenergy.2016.30",
+   "High-power all-solid-state batteries using sulfide superionic conductors",
+   2016,
+   "Nature Energy",
+   3133,
+   24,
+   2
+  ],
+  [
+   "10.1038/s41563-019-0431-3",
+   "Fundamentals of inorganic solid-state electrolytes for batteries",
+   2019,
+   "Nature Materials",
+   2210,
+   16,
+   0
+  ],
+  [
+   "10.1021/acs.chemrev.5b00563",
+   "Inorganic Solid-State Electrolytes for Lithium Batteries: Mechanisms and Properties Governing Ion Conduction",
+   2015,
+   "Chemical Reviews",
+   2147,
+   30,
+   2
+  ],
+  [
+   "10.1021/acs.chemmater.5b04082",
+   "Interface Stability in Solid-State Batteries",
+   2015,
+   "Chemistry of Materials",
+   1885,
+   83,
+   3
+  ]
+ ],
+ "year": {
+  "2015": [
+   184,
+   12253,
+   341,
+   29
+  ],
+  "2016": [
+   347,
+   22968,
+   649,
+   41
+  ],
+  "2017": [
+   328,
+   27616,
+   655,
+   45
+  ],
+  "2018": [
+   537,
+   40691,
+   816,
+   74
+  ],
+  "2019": [
+   752,
+   46343,
+   973,
+   88
+  ],
+  "2020": [
+   1047,
+   58311,
+   959,
+   70
+  ],
+  "2021": [
+   1180,
+   48986,
+   920,
+   64
+  ],
+  "2022": [
+   1674,
+   44316,
+   803,
+   60
+  ],
+  "2023": [
+   2117,
+   40537,
+   723,
+   47
+  ],
+  "2024": [
+   2698,
+   15733,
+   330,
+   30
+  ],
+  "2025": [
+   3314,
+   10660,
+   226,
+   9
+  ]
+ },
+ "recent_top": [
+  [
+   "10.1038/s41560-023-01208-9",
+   "Challenges in speeding up solid-state battery development",
+   2023,
+   "Nature Energy",
+   1296,
+   5,
+   0
+  ],
+  [
+   "10.1038/s41565-023-01341-2",
+   "A dielectric electrolyte composite with high lithium-ion conductivity for high-voltage solid-state lithium metal batteries",
+   2023,
+   "Nature Nanotechnology",
+   494,
+   2,
+   0
+  ],
+  [
+   "10.1038/s41586-023-05970-4",
+   "Dendrite initiation and propagation in lithium metal solid-state batteries",
+   2023,
+   "Nature",
+   449,
+   8,
+   1
+  ],
+  [
+   "10.1038/s41467-023-40609-y",
+   "A reflection on polymer electrolytes for solid-state lithium metal batteries",
+   2023,
+   "Nature Communications",
+   320,
+   2,
+   0
+  ],
+  [
+   "10.1038/s41560-023-01279-8",
+   "Hard-carbon-stabilized Li–Si anodes for high-performance all-solid-state Li-ion batteries",
+   2023,
+   "Nature Energy",
+   319,
+   4,
+   1
+  ]
+ ],
+ "recent": {
+  "years": "2023-2025",
+  "total": 8129,
+  "citations": 66930,
+  "statements": {
+   "mentioning": 153372,
+   "supporting": 3236,
+   "contrasting": 188
+  }
+ }
+}

@@ -1,0 +1,422 @@
+{
+ "硫化物系電解質": {
+  "abstract": "sulfide OR argyrodite OR thiophosphate OR Li6PS5Cl",
+  "total": 1591,
+  "citations": 54405,
+  "supporting": 1452,
+  "contrasting": 104,
+  "mean": 34.2,
+  "year": [
+   15,
+   49,
+   31,
+   43,
+   86,
+   113,
+   146,
+   194,
+   236,
+   338,
+   340
+  ]
+ },
+ "酸化物系電解質": {
+  "abstract": "garnet OR LLZO OR NASICON OR LATP OR \"oxide electrolyte\" OR \"oxide solid electrolyte\"",
+  "total": 1072,
+  "citations": 33427,
+  "supporting": 699,
+  "contrasting": 69,
+  "mean": 31.18,
+  "year": [
+   20,
+   57,
+   31,
+   41,
+   73,
+   127,
+   122,
+   156,
+   146,
+   167,
+   132
+  ]
+ },
+ "ポリマー・複合電解質": {
+  "abstract": "polymer OR PEO OR \"composite electrolyte\" OR \"composite solid electrolyte\"",
+  "total": 2360,
+  "citations": 68992,
+  "supporting": 1150,
+  "contrasting": 104,
+  "mean": 29.23,
+  "year": [
+   29,
+   58,
+   54,
+   76,
+   147,
+   206,
+   227,
+   319,
+   342,
+   437,
+   465
+  ]
+ },
+ "ハロゲン化物電解質": {
+  "abstract": "halide OR chloride OR Li3YCl6 OR Li3InCl6",
+  "total": 390,
+  "citations": 16512,
+  "supporting": 480,
+  "contrasting": 46,
+  "mean": 42.34,
+  "year": [
+   0,
+   2,
+   2,
+   9,
+   9,
+   17,
+   39,
+   41,
+   69,
+   86,
+   116
+  ]
+ },
+ "リチウム金属負極": {
+  "abstract": "\"lithium metal\" OR \"Li metal\" OR \"anode-free\" OR \"anode free\"",
+  "total": 2414,
+  "citations": 77930,
+  "supporting": 1495,
+  "contrasting": 113,
+  "mean": 32.28,
+  "year": [
+   16,
+   51,
+   33,
+   57,
+   122,
+   198,
+   236,
+   323,
+   389,
+   479,
+   510
+  ]
+ },
+ "シリコン負極": {
+  "abstract": "silicon OR \"Si anode\"",
+  "total": 274,
+  "citations": 5398,
+  "supporting": 100,
+  "contrasting": 6,
+  "mean": 19.7,
+  "year": [
+   7,
+   9,
+   5,
+   8,
+   12,
+   14,
+   8,
+   23,
+   47,
+   64,
+   77
+  ]
+ },
+ "ナトリウム系": {
+  "abstract": "sodium OR \"Na-ion\" OR \"Na metal\"",
+  "total": 725,
+  "citations": 24228,
+  "supporting": 573,
+  "contrasting": 37,
+  "mean": 33.42,
+  "year": [
+   8,
+   27,
+   26,
+   32,
+   43,
+   61,
+   51,
+   84,
+   103,
+   133,
+   157
+  ]
+ },
+ "イオン伝導度": {
+  "abstract": "\"ionic conductivity\" OR \"ion conductivity\" OR \"ionic conductivities\" OR \"Li-ion conductivity\"",
+  "total": 3385,
+  "citations": 107897,
+  "supporting": 2440,
+  "contrasting": 201,
+  "mean": 31.88,
+  "year": [
+   43,
+   123,
+   89,
+   114,
+   201,
+   276,
+   338,
+   420,
+   480,
+   644,
+   657
+  ]
+ },
+ "界面抵抗・界面安定性": {
+  "abstract": "interface OR interfaces OR interfacial OR interphase",
+  "total": 4082,
+  "citations": 133688,
+  "supporting": 2773,
+  "contrasting": 194,
+  "mean": 32.75,
+  "year": [
+   46,
+   105,
+   79,
+   118,
+   222,
+   324,
+   375,
+   520,
+   629,
+   769,
+   895
+  ]
+ },
+ "デンドライト・短絡": {
+  "abstract": "dendrite OR dendrites OR \"short circuit\" OR \"short-circuit\"",
+  "total": 1545,
+  "citations": 51197,
+  "supporting": 907,
+  "contrasting": 79,
+  "mean": 33.14,
+  "year": [
+   8,
+   16,
+   29,
+   38,
+   84,
+   151,
+   157,
+   207,
+   247,
+   291,
+   317
+  ]
+ },
+ "エネルギー密度": {
+  "abstract": "\"energy density\" OR \"energy densities\"",
+  "total": 2823,
+  "citations": 89163,
+  "supporting": 1614,
+  "contrasting": 135,
+  "mean": 31.58,
+  "year": [
+   35,
+   90,
+   55,
+   76,
+   164,
+   195,
+   267,
+   355,
+   453,
+   574,
+   559
+  ]
+ },
+ "サイクル寿命": {
+  "abstract": "\"cycle life\" OR cycling OR \"capacity retention\" OR \"cycle stability\"",
+  "total": 4155,
+  "citations": 118461,
+  "supporting": 2524,
+  "contrasting": 199,
+  "mean": 28.51,
+  "year": [
+   56,
+   103,
+   87,
+   140,
+   213,
+   318,
+   357,
+   544,
+   640,
+   822,
+   875
+  ]
+ },
+ "安全性": {
+  "abstract": "safety OR flammable OR \"thermal runaway\" OR nonflammable",
+  "total": 2815,
+  "citations": 81366,
+  "supporting": 1326,
+  "contrasting": 110,
+  "mean": 28.9,
+  "year": [
+   34,
+   94,
+   64,
+   93,
+   173,
+   212,
+   252,
+   359,
+   411,
+   574,
+   549
+  ]
+ },
+ "出力・急速充電": {
+  "abstract": "\"fast charging\" OR \"fast-charging\" OR \"rate capability\" OR \"high rate\" OR \"rate performance\"",
+  "total": 1011,
+  "citations": 32304,
+  "supporting": 724,
+  "contrasting": 62,
+  "mean": 31.95,
+  "year": [
+   18,
+   40,
+   25,
+   40,
+   60,
+   75,
+   102,
+   125,
+   140,
+   184,
+   202
+  ]
+ },
+ "体積変化・割れ": {
+  "abstract": "\"volume change\" OR \"volume expansion\" OR crack OR cracks OR cracking OR \"contact loss\"",
+  "total": 679,
+  "citations": 19104,
+  "supporting": 408,
+  "contrasting": 28,
+  "mean": 28.14,
+  "year": [
+   10,
+   19,
+   13,
+   17,
+   37,
+   59,
+   48,
+   82,
+   111,
+   129,
+   154
+  ]
+ },
+ "耐湿性・大気安定性": {
+  "abstract": "moisture OR \"air stability\" OR \"air-stable\" OR H2S OR humidity",
+  "total": 263,
+  "citations": 9246,
+  "supporting": 235,
+  "contrasting": 21,
+  "mean": 35.16,
+  "year": [
+   1,
+   6,
+   8,
+   8,
+   13,
+   16,
+   28,
+   31,
+   42,
+   51,
+   59
+  ]
+ },
+ "拘束圧": {
+  "abstract": "\"stack pressure\" OR \"external pressure\" OR \"low pressure\" OR \"pressure-free\"",
+  "total": 256,
+  "citations": 8299,
+  "supporting": 187,
+  "contrasting": 11,
+  "mean": 32.42,
+  "year": [
+   0,
+   0,
+   2,
+   1,
+   3,
+   15,
+   15,
+   28,
+   45,
+   61,
+   86
+  ]
+ },
+ "被覆・界面層": {
+  "abstract": "coating OR coated OR interlayer OR \"buffer layer\" OR \"protective layer\"",
+  "total": 1177,
+  "citations": 39939,
+  "supporting": 1020,
+  "contrasting": 72,
+  "mean": 33.93,
+  "year": [
+   23,
+   43,
+   29,
+   34,
+   78,
+   93,
+   114,
+   156,
+   185,
+   201,
+   221
+  ]
+ },
+ "高ニッケル層状正極": {
+  "abstract": "\"Ni-rich\" OR \"nickel-rich\" OR NCM OR NMC OR NCM811 OR \"layered oxide\"",
+  "total": 667,
+  "citations": 14088,
+  "supporting": 370,
+  "contrasting": 28,
+  "mean": 21.12,
+  "year": [
+   2,
+   14,
+   6,
+   5,
+   25,
+   39,
+   57,
+   78,
+   108,
+   162,
+   171
+  ]
+ },
+ "計算・シミュレーション": {
+  "abstract": "\"first-principles\" OR \"density functional\" OR \"molecular dynamics\" OR \"machine learning\" OR simulation OR simulations",
+  "total": 678,
+  "citations": 19406,
+  "supporting": 559,
+  "contrasting": 43,
+  "mean": 28.62,
+  "year": [
+   8,
+   24,
+   14,
+   20,
+   42,
+   55,
+   70,
+   66,
+   98,
+   127,
+   154
+  ]
+ }
+}

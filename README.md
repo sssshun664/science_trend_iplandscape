@@ -14,6 +14,23 @@ GitHub Pages：<https://sssshun664.github.io/science_trend_iplandscape/>
 | 全固体電池 | 10,019 | 7,959 | [docs/solid_state_battery](docs/solid_state_battery/index.html) |
 | デジタルツイン（初回試行） | 3,415 | 18,046 | [docs/digital_twin](docs/digital_twin/index.html) |
 
+### Patentfield API ＋ Scite MCP 版
+
+同じ進め方で、情報源を商用データベースに替えたレポートです。特許を Patentfield API、論文と引用を Scite MCP から取得しています。
+
+| テーマ | 特許ファミリー | 論文 | レポート |
+| :--- | ---: | ---: | :--- |
+| 全固体電池 | 12,487 | 14,178 | [docs/solid_state_battery_pf_scite](docs/solid_state_battery_pf_scite/index.html) |
+
+公開データ版に加えて、次の内容を扱っています。
+
+- 日本語・英語・中国語・韓国語の4言語での検索と分類（中国・韓国の出願を原語の公報で拾う）
+- 名寄せ済みの出願人名による、出願人別の重点比較
+- Fタームによる日本出願の目的別内訳
+- 論文の被引用数と、引用のされ方（支持・反論）による技術項目の比較
+
+スクリプトと手順は **[pf_scite/README.md](pf_scite/README.md)** にあります。テーマごとの設定ファイルを書き換えれば、他のテーマにも使えます。
+
 テーマは「2031年のテクノロジー 期待度ランキング」に挙がる技術から、分野の異なる3件（AI、エレクトロニクス、エネルギー）を選びました。
 
 ## 調査手順（リサーチャー向けの説明）
@@ -99,9 +116,10 @@ skill/ip-landscape-report/         Claude用のSkill一式
   scripts/report_template.html     レポートのテンプレート
   references/                      設定項目の説明、辞書の誤検出例、設定の完成例
 dist/ip-landscape-report.skill     Skillの配布用パッケージ（zip）
+pf_scite/                          Patentfield API＋Scite MCP 版の一式（pfs.py、テンプレート、テーマ設定、手順書）
 ```
 
-取得した生データ（`data/`）はリポジトリに含めていません。
+取得した生データ（`data/`）はリポジトリに含めていません。 APIのトークンなどの認証情報も含めていません（環境変数で渡します）。
 
 ## Skillとして使う
 
