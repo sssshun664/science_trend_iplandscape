@@ -16,7 +16,15 @@ th{font-weight:600;color:var(--sub);font-size:12.5px;border-bottom:1px solid var
 .src{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;color:#fff;margin-left:8px;vertical-align:2px;font-weight:400}.sp{background:var(--a)}.ss{background:var(--b)}
 .map{display:grid;grid-template-columns:150px 1fr 1fr 120px;font-size:13.5px;border-top:1px solid var(--ink);margin:16px 0}.map>div{padding:10px;border-bottom:1px solid var(--line)}
 .map .h{font-weight:600;color:var(--sub);font-size:12.5px;border-bottom:1px solid var(--ink)}.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;color:#fff}.tp{background:var(--a)}.tr{background:var(--b)}.tn{background:#8a93a3}
-a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}</style></head><body><main>
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+@page{size:A4;margin:15mm 14mm 16mm}
+@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:12.5px;line-height:1.75}main{max-width:none;width:688px;margin:0;padding:0}
+h1{font-size:25px}h2{font-size:18px;margin:34px 0 6px;padding-top:16px;break-after:avoid}h3{font-size:14.5px;margin:22px 0 4px;break-after:avoid}
+.lead{font-size:14px;margin:16px 0}.kpi{margin:16px 0}.kpi div{padding:12px}.kpi b{font-size:21px}.kpi span{font-size:11px}.key{font-size:12.5px;padding:10px 14px;margin:14px 0}
+.chart{break-inside:avoid;break-after:avoid;margin:8px 0 2px}.cap{font-size:11px;margin:0 0 12px;break-before:avoid}
+table{font-size:11.5px;margin:10px 0;break-inside:avoid}.kpi{grid-template-columns:repeat(4,1fr)!important}.two{grid-template-columns:1fr!important}.map{break-inside:avoid}th{font-size:11px}th,td{padding:5px 7px}tr,.key,.kpi,.map>div,li{break-inside:avoid}thead{display:table-header-group}
+.wrap{overflow:visible}.map{font-size:11.5px;grid-template-columns:110px 1fr 1fr 80px}.map>div{padding:7px}p{orphans:3;widows:3}a{color:inherit}}
+</style></head><body><main>
 <p class="meta">技術動向調査レポート ｜ <span id="made"></span>作成</p>
 <h1>__TITLE__</h1>
 <p class="meta" id="srcline"></p><p class="lead" id="lead"></p><div class="kpi" id="kpi"></div>
@@ -70,7 +78,7 @@ a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}</style>
 </main><script>__ECHARTS__</script><script>
 const D=__DATA__,T=D.text,$=i=>document.getElementById(i),A='#2456a6',B='#d9822b',PAL=[A,B,'#4a9d8f','#8a6bbf','#c25b6e','#8a93a3','#c9ced6'],ax={axisLine:{lineStyle:{color:'#c9ced6'}},axisTick:{show:false},axisLabel:{color:'#5b6575'},splitLine:{lineStyle:{color:'#eef0f3'}}};
 const base={color:PAL,textStyle:{fontFamily:'inherit'},grid:{left:8,right:24,top:36,bottom:8,containLabel:true},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},legend:{top:0,left:0,icon:'roundRect',itemWidth:12,itemHeight:8,textStyle:{color:'#5b6575'}}};
-const mk=(id,o)=>{const c=echarts.init($(id));c.setOption(Object.assign({},base,o));addEventListener('resize',()=>c.resize())};
+const PDF=location.hash==='#pdf';const mk=(id,o)=>{const c=echarts.init($(id),null,{renderer:PDF?'svg':'canvas'});c.setOption(Object.assign({},base,o,PDF?{animation:false}:{}));addEventListener('resize',()=>c.resize())};
 const li=(id,a)=>$(id).innerHTML=(a||[]).map(x=>'<li>'+(Array.isArray(x)?'<b>'+x[0]+'</b>'+x[1]:x)+'</li>').join(''),tx=(id,s)=>$(id).innerHTML=s||'',n=x=>x==null?'':x.toLocaleString();
 const tbl=(h,r,num)=>'<div class="wrap"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map((y,i)=>'<td'+((num||[]).includes(i)?' class="n"':'')+'>'+y+'</td>').join('')+'</tr>').join('')+'</table></div>';
 const K=D.kpi,P=D.paper;
@@ -116,12 +124,12 @@ $('t_top').innerHTML='<p class="cap" style="margin-top:18px">被引用数の上�
 const PI=I.filter(r=>r.p_n).sort((a,b)=>b.p_rate-a.p_rate);
 hbar('c_pitem',PI.map(r=>[r.name,r.p_early,r.p_late]),['__PE__','__SL__'],['#f0c9a0',B]);
 const ml=(v,axis)=>({silent:true,symbol:'none',lineStyle:{color:'#8a93a3',type:'dashed'},label:{show:false},data:[axis=='x'?{xAxis:v}:{yAxis:v}]});
-mk('c_pbubble',{tooltip:{trigger:'item',formatter:p=>p.data.name+'<br>直近3年比率 '+p.data.value[0]+'%／被引用 '+p.data.value[1]+'／'+n(p.data.value[2])+'件'},legend:{show:false},grid:{left:8,right:40,top:16,bottom:8,containLabel:true},xAxis:{type:'value',scale:true,...ax,name:'',axisLabel:{color:'#5b6575',formatter:'{value}%'}},yAxis:{type:'value',scale:true,...ax},
+mk('c_pbubble',{tooltip:{trigger:'item',formatter:p=>p.data.name+'<br>直近3年比率 '+p.data.value[0]+'%／被引用 '+p.data.value[1]+'／'+n(p.data.value[2])+'件'},legend:{show:false},grid:{left:8,right:110,top:16,bottom:8,containLabel:true},xAxis:{type:'value',scale:true,...ax,name:'',axisLabel:{color:'#5b6575',formatter:'{value}%'}},yAxis:{type:'value',scale:true,...ax},
  series:[{type:'scatter',data:PI.map(r=>({name:r.name,value:[r.p_recent,r.p_cit,r.p_n],itemStyle:{color:PAL[D.cats.indexOf(r.cat)],opacity:.8}})),symbolSize:d=>6+Math.sqrt(d[2])*0.7,label:{show:true,position:'right',formatter:p=>p.data.name,fontSize:11,color:'#1c2330'},labelLayout:{hideOverlap:true},markLine:ml(D.recentPapBase,'x')},{type:'scatter',data:[],markLine:ml(P.absMean,'y')}]});
 $('t_pitem').innerHTML=tbl(['技術項目','論文数','出現率','直近3年比率','1論文あたり被引用','支持する引用','反論する引用','反論の割合'],PI.map(r=>[r.name,n(r.p_n),r.p_rate+'%',r.p_recent+'%',r.p_cit,n(r.p_sup),n(r.p_con),r.p_contrast+'%']),[1,2,3,4,5,6,7])+'<p class="cap">出現率は抄録を収録した'+n(P.abs)+'件に対する比率。支持・反論は、引用文の文脈をSciteが分類した件数（Smart Citations）。反論の割合＝反論÷（支持＋反論）。</p>';
 $('cmpbox').innerHTML=D.cats.filter(k=>D.cmp[k].length).map((k,i)=>'<div id="c_cmp'+i+'" class="chart" style="height:'+(90+D.cmp[k].length*30)+'px"></div><p class="cap">'+k+'の出現率（%）。特許はファミリー単位、論文は抄録収録分に対する比率。</p>').join('');
 D.cats.filter(k=>D.cmp[k].length).forEach((k,i)=>hbar('c_cmp'+i,D.cmp[k].slice().sort((a,b)=>b[1]-a[1]),['特許','論文'],[A,B]));
-mk('c_quad',{tooltip:{trigger:'item',formatter:p=>p.data.name+'<br>特許 '+p.data.value[0]+'%／論文 '+p.data.value[1]+'%'},legend:{show:false},grid:{left:8,right:40,top:16,bottom:8,containLabel:true},xAxis:{type:'value',scale:true,...ax,axisLabel:{color:'#5b6575',formatter:'{value}%'}},yAxis:{type:'value',scale:true,...ax,axisLabel:{color:'#5b6575',formatter:'{value}%'}},
+mk('c_quad',{tooltip:{trigger:'item',formatter:p=>p.data.name+'<br>特許 '+p.data.value[0]+'%／論文 '+p.data.value[1]+'%'},legend:{show:false},grid:{left:8,right:110,top:16,bottom:8,containLabel:true},xAxis:{type:'value',scale:true,...ax,axisLabel:{color:'#5b6575',formatter:'{value}%'}},yAxis:{type:'value',scale:true,...ax,axisLabel:{color:'#5b6575',formatter:'{value}%'}},
  series:[{type:'scatter',data:PI.filter(r=>r.n>=100).map(r=>({name:r.name,value:[r.recent,r.p_recent],itemStyle:{color:PAL[D.cats.indexOf(r.cat)],opacity:.85}})),symbolSize:13,label:{show:true,position:'right',formatter:p=>p.data.name,fontSize:11,color:'#1c2330'},labelLayout:{hideOverlap:true},markLine:ml(D.recentPatBase,'x')},{type:'scatter',data:[],markLine:ml(D.recentPapBase,'y')}]});
 const tag={'特許':'tp','論文':'tr'};$('map').innerHTML=['領域','要素技術','課題','先行'].map(h=>'<div class="h">'+h+'</div>').join('')+(T.map||[]).map(r=>'<div>'+r[0]+'</div><div>'+r[1]+'</div><div>'+r[2]+'</div><div><span class="tag '+(tag[r[3]]||'tn')+'">'+r[3]+'</span></div>').join('');
 $('t_use').innerHTML=tbl(['場面','使う図表','得られること'],T.use||[]);

@@ -117,7 +117,16 @@ python3 pf_scite/pfs.py analyze <slug>
 python3 pf_scite/pfs.py build <slug>
 ```
 
-`docs/<out_slug>/index.html` を生成します。一覧ページに載せる場合は `themes/_extra.json` に1行加えて、`python3 skill/ip-landscape-report/scripts/ipl.py index` を実行します。
+`docs/<out_slug>/index.html` を生成します。
+
+PDFにする場合は、URLの末尾に `#pdf` を付けて開き、ブラウザで印刷します（A4縦。図がベクター形式になり、改ページ位置も印刷用に調整されます）。コマンドで出力する例：
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --window-size=744,1100 --virtual-time-budget=15000 --print-to-pdf="$PWD/docs/<out_slug>/report.pdf" "file://$PWD/docs/<out_slug>/index.html#pdf"
+```
+
+`--window-size` の幅744は、図の幅を印刷時の本文幅に合わせるための値です。
+一覧ページに載せる場合は `themes/_extra.json` に1行加えて、`python3 skill/ip-landscape-report/scripts/ipl.py index` を実行します。
 
 ## 集計の定義
 
