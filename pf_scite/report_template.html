@@ -15,7 +15,7 @@ th{font-weight:600;color:var(--sub);font-size:12.5px;border-bottom:1px solid var
 .wrap{overflow-x:auto}ul{padding-left:1.2em;margin:10px 0}li{margin:4px 0}.key{background:var(--soft);border-left:3px solid var(--a);padding:14px 18px;margin:20px 0;font-size:15px}
 .src{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;color:#fff;margin-left:8px;vertical-align:2px;font-weight:400}.sp{background:var(--a)}.ss{background:var(--b)}
 .map{display:grid;grid-template-columns:150px 1fr 1fr 120px;font-size:13.5px;border-top:1px solid var(--ink);margin:16px 0}.map>div{padding:10px;border-bottom:1px solid var(--line)}
-.map .h{font-weight:600;color:var(--sub);font-size:12.5px;border-bottom:1px solid var(--ink)}.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;color:#fff}.tp{background:var(--a)}.tr{background:var(--b)}.tn{background:#8a93a3}
+.map .h{font-weight:600;color:var(--sub);font-size:12.5px;border-bottom:1px solid var(--ink)}.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;color:#fff}.tp{background:var(--a)}.tr{background:var(--b)}.tn{background:#8a93a3}.tb{background:#4a9d8f}.long table{font-size:12.5px}
 a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
 @page{size:A4;margin:15mm 14mm 16mm}
 @media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:12.5px;line-height:1.75}main{max-width:none;width:688px;margin:0;padding:0}
@@ -23,14 +23,14 @@ h1{font-size:25px}h2{font-size:18px;margin:34px 0 6px;padding-top:16px;break-aft
 .lead{font-size:14px;margin:16px 0}.kpi{margin:16px 0}.kpi div{padding:12px}.kpi b{font-size:21px}.kpi span{font-size:11px}.key{font-size:12.5px;padding:10px 14px;margin:14px 0}
 .chart{break-inside:avoid;break-after:avoid;margin:8px 0 2px}.cap{font-size:11px;margin:0 0 12px;break-before:avoid}
 table{font-size:11.5px;margin:10px 0;break-inside:avoid}.kpi{grid-template-columns:repeat(4,1fr)!important}.two{grid-template-columns:1fr!important}.map{break-inside:avoid}th{font-size:11px}th,td{padding:5px 7px}tr,.key,.kpi,.map>div,li{break-inside:avoid}thead{display:table-header-group}
-.wrap{overflow:visible}.map{font-size:11.5px;grid-template-columns:110px 1fr 1fr 80px}.map>div{padding:7px}p{orphans:3;widows:3}a{color:inherit}}
+.long table{break-inside:auto;font-size:10.5px}.wrap{overflow:visible}.map{font-size:11.5px;grid-template-columns:110px 1fr 1fr 80px}.map>div{padding:7px}p{orphans:3;widows:3}a{color:inherit}}
 </style></head><body><main>
 <p class="meta">技術動向調査レポート ｜ <span id="made"></span>作成</p>
 <h1>__TITLE__</h1>
 <p class="meta" id="srcline"></p><p class="lead" id="lead"></p><div class="kpi" id="kpi"></div>
 <div class="key" id="summary"></div>
 
-<h2>1. 調査概要</h2><p id="definition"></p><div id="t_pop"></div>
+<h2>1. 調査概要</h2><p id="definition"></p><div id="t_pop"></div><div id="scopebox"></div>
 <h3>使用したデータと機能</h3><div id="t_tools"></div>
 
 <h2>2. 全体動向</h2><div id="c_trend" class="chart"></div><p class="cap">特許は最先出願年ごとのファミリー数（__PY1__年まで）、論文は発行年ごとの件数。</p><ul id="trend"></ul>
@@ -38,7 +38,7 @@ table{font-size:11.5px;margin:10px 0;break-inside:avoid}.kpi{grid-template-colum
 <h2>3. 特許の出願動向<span class="src sp">Patentfield</span></h2>
 <h3>3.1 出願先</h3>
 <div class="two"><div><div id="c_oshare" class="chart"></div><p class="cap">出願先別の比率（出願単位）。</p></div><div><div id="c_office" class="chart"></div><p class="cap">出願先別の件数推移（最先出願年）。</p></div></div><ul id="office"></ul>
-<h3>3.2 主要出願人</h3><div id="c_app" class="chart tall"></div><p class="cap">出願人別の特許ファミリー数（全出願先、グループ会社を名寄せ）。</p>
+<h3>3.2 主要出願人</h3><div id="c_app" class="chart tall"></div><p class="cap">出願人別の特許ファミリー数（全出願先）。名寄せの基準と対応表は付録Aに示す。</p>
 <div id="c_appyear" class="chart" style="height:420px"></div><p class="cap">上位12出願人の年別ファミリー数（最先出願年）。色が濃いほど件数が多い。</p>
 <div id="t_appoff"></div><ul id="players"></ul>
 <h3>3.3 近年の出願が多い出願人</h3><div id="t_rising"></div><p id="rising"></p>
@@ -49,7 +49,7 @@ table{font-size:11.5px;margin:10px 0;break-inside:avoid}.kpi{grid-template-colum
 <h3>Fタームによる日本出願の内訳</h3><div id="t_fterm"></div><p id="fterm"></p>
 
 <h2>5. 課題・要素技術の分析（特許）<span class="src sp">Patentfield</span></h2>
-<p>特許の名称と要約を、課題・用途・要素技術の分類辞書（日本語・英語・中国語・韓国語に対応）で分類した。</p>
+<p>特許の名称と要約を、課題・用途・要素技術の分類辞書（日本語・英語・中国語・韓国語に対応）で分類した。分類の精度は付録Bに示す。</p>
 <div id="shiftbox"></div><ul id="patitems"></ul>
 <h3>5.1 出願先による重点の違い</h3><div id="c_heatoff" class="chart" style="height:720px"></div><p class="cap">出願先別の出現率（%）。列ごとに、色が濃いほどその出願先の中で比率が高い項目。括弧内は出願件数。</p><ul id="heatoff"></ul>
 <h3>5.2 出願人による重点の違い</h3><div id="c_heatapp" class="chart" style="height:760px"></div><p class="cap">上位12出願人の出現率（%、ファミリー単位）。列ごとに、色が濃いほどその出願人の中で比率が高い項目。括弧内はファミリー数。</p><ul id="heatapp"></ul>
@@ -73,7 +73,8 @@ table{font-size:11.5px;margin:10px 0;break-inside:avoid}.kpi{grid-template-colum
 <div id="c_quad" class="chart" style="height:520px"></div><p class="cap">横軸：特許の直近3年比率（__PR3__、%）。縦軸：論文の直近3年比率（__SR3__、%）。破線はそれぞれの全体平均。右上ほど特許・論文とも近年に集中している。</p>
 <div class="key" id="cmp"></div><ul id="cmplist"></ul>
 
-<h2>9. 総括</h2><h3>技術俯瞰</h3><div class="map" id="map"></div><h3>結論</h3><ul id="conclusions"></ul><h3>業務での活用場面</h3><div id="t_use"></div>
+<h2>9. 総括</h2><h3>技術俯瞰</h3><div class="map" id="map"></div><p class="cap">直近3年の集中：要素技術（電極・セルの製造は拘束圧を含む）のうち、直近3年の比率が全体平均を5ポイント以上上回る項目があるか。括弧内は該当する項目。</p><h3>結論</h3><ul id="conclusions"></ul><h3>業務での活用場面</h3><div id="t_use"></div>
+<div id="appx"></div>
 <p class="meta" style="margin-top:64px">データ：Patentfield API（特許）、Scite MCP（論文・引用）。集計と図表はスクリプトで生成し、検索式・分類辞書の設計と考察はLLMが行った。</p>
 </main><script>__ECHARTS__</script><script>
 const D=__DATA__,T=D.text,$=i=>document.getElementById(i),A='#2456a6',B='#d9822b',PAL=[A,B,'#4a9d8f','#8a6bbf','#c25b6e','#8a93a3','#c9ced6'],ax={axisLine:{lineStyle:{color:'#c9ced6'}},axisTick:{show:false},axisLabel:{color:'#5b6575'},splitLine:{lineStyle:{color:'#eef0f3'}}};
@@ -87,7 +88,9 @@ $('kpi').innerHTML=[[n(K.fam),'特許ファミリー（'+n(K.pub)+'出願）'],[
 $('t_pop').innerHTML=tbl(['区分','データ','検索条件','件数'],[['特許','Patentfield API',T.pat_cond,n(K.pub)+'出願／'+n(K.fam)+'ファミリー'],['論文','Scite MCP',T.paper_cond,n(K.paper)+'件']]);
 $('t_tools').innerHTML=tbl(['データ','使用した機能','このレポートでの用途'],T.tools||[]);
 ['trend','office','players','patitems','heatoff','heatapp','net','inst','pitems','cmplist','conclusions'].forEach(k=>li(k,T[k]));['rising','ipc','fterm','cited','journal','top','cmp'].forEach(k=>tx(k,T[k]));
-mk('c_trend',{xAxis:{type:'category',data:D.trend.years,...ax},yAxis:{type:'value',...ax},series:[{name:'論文',type:'line',data:D.trend.paper,symbolSize:6,lineStyle:{width:2.5},color:B},{name:'特許ファミリー',type:'bar',data:D.trend.patent,barWidth:'45%',color:A}]});
+if(D.scope){const s=D.scope;$('scopebox').innerHTML='<h3>集計範囲による違い</h3><p>'+(T.scope||'')+'</p>'+tbl(['範囲','ファミリー数',D.office.years[0]+'年',D.office.years.at(-1)+'年','上位出願人'],[['本レポートの集計範囲',n(K.fam),n(s.all[0]),n(s.all.at(-1)),D.appAll.slice(0,5).map(x=>x[0]+' '+x[1]).join('、')],['うち'+s.label,n(s.fam),n(s.year[0]),n(s.year.at(-1)),s.top.slice(0,5).map(x=>x[0]+' '+x[1]).join('、')]],[1,2,3])}
+if(D.precision&&D.precision.length){$('appx').innerHTML='<h2>付録A. 出願人の名寄せ</h2><ul>'+T.norm_policy.map(x=>'<li>'+x+'</li>').join('')+'</ul><p>'+n(D.nameStat.raw)+'種類の表記を'+n(D.nameStat.names)+'の出願人に整理した。上位50出願人の対応を示す。</p><div class="long">'+tbl(['出願人','ファミリー数','統合の内容','元の表記（件数の多い順、括弧内はファミリー数）'],D.names.map(r=>[r[0],n(r[1]),r[3],r[4].slice(0,5).map(v=>v[0].replace(/&/g,'&amp;')+'（'+v[1]+'）').join('、')+(r[4].length>5?'　ほか'+(r[4].length-5)+'表記':'')]),[1])+'</div><p class="cap">1つのファミリーに複数の表記が含まれる場合があるため、表記ごとの件数の合計はファミリー数と一致しない。全表記は<a href="'+(location.hash==='#pdf'?'https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/':'')+'applicant_names.csv">対応表（CSV）</a>に収録した。</p><h2>付録B. 分類の精度</h2><p>'+T.precision+'</p><div class="long">'+tbl(['区分','項目','該当ファミリー数','確認件数','適切','適合率'],D.precision.map(r=>[r[1],r[0],n(r[2]),r[4],r[3],Math.round(100*r[3]/r[4])+'%']),[2,3,4,5])+'</div>'}
+mk('c_trend',{xAxis:{type:'category',data:D.trend.years,...ax},yAxis:{type:'value',...ax},series:[{name:'論文',type:'line',data:D.trend.paper,symbolSize:6,lineStyle:{width:2.5},color:B},{name:'特許ファミリー',type:'bar',data:D.trend.patent,barWidth:'45%',color:A},...(D.scope?[{name:'うち'+D.scope.label,type:'line',data:D.scope.year,symbolSize:5,lineStyle:{width:2,type:'dashed'},color:'#1c2330'}]:[])]});
 mk('c_oshare',{tooltip:{trigger:'item',formatter:'{b} {c}件（{d}%）'},legend:{show:false},series:[{type:'pie',radius:['42%','68%'],data:D.officeShare,label:{formatter:'{b}\n{d}%',color:'#1c2330'},itemStyle:{borderColor:'#fff',borderWidth:2}}]});
 mk('c_office',{xAxis:{type:'category',data:D.office.years,...ax},yAxis:{type:'value',...ax},series:D.office.series.map(s=>({...s,type:'bar',stack:'a'}))});
 const hbar=(id,rows,names,cols)=>mk(id,{grid:{left:8,right:36,top:names.length>1?36:8,bottom:8,containLabel:true},legend:{...base.legend,show:names.length>1},xAxis:{type:'value',...ax},yAxis:{type:'category',inverse:true,data:rows.map(r=>r[0]),...ax,axisLabel:{color:'#1c2330'}},series:names.map((m,i)=>({name:m,type:'bar',data:rows.map(r=>r[i+1]),color:cols[i],barMaxWidth:14,label:{show:names.length==1,position:'right',color:'#5b6575'}}))});
@@ -131,6 +134,6 @@ $('cmpbox').innerHTML=D.cats.filter(k=>D.cmp[k].length).map((k,i)=>'<div id="c_c
 D.cats.filter(k=>D.cmp[k].length).forEach((k,i)=>hbar('c_cmp'+i,D.cmp[k].slice().sort((a,b)=>b[1]-a[1]),['特許','論文'],[A,B]));
 mk('c_quad',{tooltip:{trigger:'item',formatter:p=>p.data.name+'<br>特許 '+p.data.value[0]+'%／論文 '+p.data.value[1]+'%'},legend:{show:false},grid:{left:8,right:110,top:16,bottom:8,containLabel:true},xAxis:{type:'value',scale:true,...ax,axisLabel:{color:'#5b6575',formatter:'{value}%'}},yAxis:{type:'value',scale:true,...ax,axisLabel:{color:'#5b6575',formatter:'{value}%'}},
  series:[{type:'scatter',data:PI.filter(r=>r.n>=100).map(r=>({name:r.name,value:[r.recent,r.p_recent],itemStyle:{color:PAL[D.cats.indexOf(r.cat)],opacity:.85}})),symbolSize:13,label:{show:true,position:'right',formatter:p=>p.data.name,fontSize:11,color:'#1c2330'},labelLayout:{hideOverlap:true},markLine:ml(D.recentPatBase,'x')},{type:'scatter',data:[],markLine:ml(D.recentPapBase,'y')}]});
-const tag={'特許':'tp','論文':'tr'};$('map').innerHTML=['領域','要素技術','課題','先行'].map(h=>'<div class="h">'+h+'</div>').join('')+(T.map||[]).map(r=>'<div>'+r[0]+'</div><div>'+r[1]+'</div><div>'+r[2]+'</div><div><span class="tag '+(tag[r[3]]||'tn')+'">'+r[3]+'</span></div>').join('');
+const tag={'特許':'tp','論文':'tr'};$('map').innerHTML=['領域','要素技術','課題','直近3年の集中'].map(h=>'<div class="h">'+h+'</div>').join('')+(T.map||[]).map(r=>'<div>'+r[0]+'</div><div>'+r[1]+'</div><div>'+r[2]+'</div><div><span class="tag '+(tag[r[3]]||(/^論文/.test(r[3])?'tr':/^両方/.test(r[3])?'tb':'tn'))+'">'+r[3].replace(/（.*/,'')+'</span>'+(/（/.test(r[3])?'<br><span style="font-size:.88em;color:var(--sub)">'+r[3].replace(/^.*?（|）$/g,'')+'</span>':'')+'</div>').join('');
 $('t_use').innerHTML=tbl(['場面','使う図表','得られること'],T.use||[]);
 </script></body></html>

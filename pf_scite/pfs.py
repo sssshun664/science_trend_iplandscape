@@ -10,7 +10,7 @@
 Patentfield のトークンは環境変数 PF_TOKEN、またはトークンだけを書いたファイルのパスを PF_TOKEN_FILE で渡す。
 トークンと取得した公報データ（data/ 以下）はリポジトリに含めない。
 """
-import collections, glob, itertools, json, math, os, pathlib, re, sys, time, unicodedata, urllib.error, urllib.request
+import collections, csv, glob, itertools, json, math, multiprocessing, os, pathlib, re, sys, time, unicodedata, urllib.error, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = pathlib.Path(os.environ.get("IPL_ROOT", HERE.parent))
@@ -104,11 +104,21 @@ def load_patents(slug, c):
         apps = [a for a in (r.get("docdb_applicants") or []) if a.strip()] or [a for a in (r.get("apm_applicants") or []) if a.strip()]
         en = r.get("en_title") or ""
         out.append({"id": r["app_doc_id"], "pub": r.get("pub_id"), "office": office, "year": y, "fam": r.get("family_id") or r["app_doc_id"],
-                    "app": sorted({nm(a) for a in apps}), "ipc": sorted({x[:4] for x in (r.get("ipcs") or [])}), "ipcg": sorted(set(r.get("ipcs") or [])),
+                    "app": sorted({nm(a) for a in apps}), "raw": sorted({(nm(a), re.sub(r"\s+", " ", unicodedata.normalize("NFKC", a)).strip().upper()) for a in apps}), "ipc": sorted({x[:4] for x in (r.get("ipcs") or [])}), "ipcg": sorted(set(r.get("ipcs") or [])),
                     "ft": sorted(set(r.get("fterms") or [])), "cit": r.get("citing_count") or 0,
                     "title": en.split("$@@@$")[0] if "$@@@$" in en else (r.get("title") or ""),     # en_title は「英訳$@@@$原文」の形式
                     "text": norm_text(" ".join(str(r.get(k) or "") for k in ("title", "abstract", "en_title", "en_abstract")))})
-    return out
+    return apply_exclude(out, c)
+
+def apply_exclude(recs, c):
+    """config の exclude に従い、strip の語を取り除くと keep のどれにも当たらないファミリーを外す。strip の語を含まないファミリーは対象外。"""
+    ex = c.get("exclude")
+    if not ex: return recs
+    st, kp = re.compile(ex["strip"]), re.compile(ex["keep"]); txt = collections.defaultdict(str)
+    for r in recs: txt[r["fam"]] += " " + r["text"]
+    drop = {f for f, t in txt.items() if st.search(t) and not kp.search(st.sub("@", t))}
+    c["_excluded"] = {"fam": len(drop), "pub": sum(1 for r in recs if r["fam"] in drop), "ids": drop}
+    return [r for r in recs if r["fam"] not in drop]
 
 def families(recs):
     """ファミリー単位に集約する。本文は同一ファミリーの全出願を連結し、どれかの言語で当たれば当たりとする。"""
@@ -121,10 +131,19 @@ def families(recs):
                     "ipcg": sorted({x for r in rs for x in r["ipcg"]}), "cit": max(r["cit"] for r in rs), "text": " ".join(r["text"] for r in rs), "n": len(rs), "members": rs})
     return out
 
-def rate(rs, rx): return round(100 * sum(1 for r in rs if rx.search(r["text"])) / max(1, len(rs)), 1)
+def tag(rs, RX):
+    """辞書の各項目に当たるかを 1 回だけ判定し、当たった項目名の集合を hit に持たせる。以後の集計はこれを数える。"""
+    with multiprocessing.Pool(min(4, os.cpu_count() or 1), _tag_init, ({k: rx.pattern for k, rx in RX.items()},)) as p:
+        for r, h in zip(rs, p.imap(_tag_one, (r["text"] for r in rs), chunksize=200)): r["hit"] = h
+
+def _tag_init(pats):
+    global _RX; _RX = {k: re.compile(v) for k, v in pats.items()}
+def _tag_one(t): return {k for k, rx in _RX.items() if rx.search(t)}
+
+def rate(rs, k): return round(100 * sum(1 for r in rs if k in r["hit"]) / max(1, len(rs)), 1)
 
 def network(rs, RX, cat_of, cats, minc, skip=("用途",)):
-    hit = {k: {i for i, r in enumerate(rs) if rx.search(r["text"])} for k, rx in RX.items()}
+    hit = {k: {i for i, r in enumerate(rs) if k in r["hit"]} for k in RX}
     n = len(rs); keep = [k for k in hit if len(hit[k]) >= minc and cat_of[k] not in skip]; cand = collections.defaultdict(list)
     for a, b in itertools.combinations(keep, 2):
         co = len(hit[a] & hit[b])
@@ -142,6 +161,7 @@ def cmd_analyze(slug):
     c = cfg(slug); recs = load_patents(slug, c); fams = families(recs)
     Y0, Y1 = c["pat_years"]; years = list(range(Y0, Y1 + 1)); PY = list(range(c["paper_years"][0], c["paper_years"][1] + 1)); SPLIT = c["split"]; si = SPLIT - PY[0]
     cats = list(c["dict"]); cat_of = {k: g for g in cats for k in c["dict"][g]}; RX = {k: re.compile(v) for g in cats for k, v in c["dict"][g].items()}
+    tag(recs, RX); tag(fams, RX)
     sc = tdir(slug) / "scite"; pop, items, den, aff, jr = (json.load(open(sc / f"{n}.json")) for n in ("population", "items", "denominator", "affiliation", "journal"))
     D = {"years": years, "cats": cats}
 
@@ -162,6 +182,21 @@ def cmd_analyze(slug):
     rc3 = collections.Counter(a for f in fams if f["year"] >= Y1 - 2 for a in f["app"])
     D["appRising"] = sorted([[a, ac[a], n, round(100 * n / ac[a])] for a, n in rc3.items() if n >= 25 and ac[a] >= 40], key=lambda r: -r[3])[:15]
 
+    # 名寄せの対応表：採用名ごとに、元の表記とファミリー数を並べる
+    var = collections.defaultdict(collections.Counter)
+    for f in fams:
+        for n, a in {x for m in f["members"] for x in m["raw"]}: var[n][a] += 1
+    basis = c.get("norm_basis", {})
+    D["names"] = [[a, n, len(var[a]), basis.get(a) or ("表記の違いのみ" if len(var[a]) > 1 else "単一表記"), var[a].most_common()] for a, n in ac.most_common(50)]
+    D["nameStat"] = {"raw": sum(len(v) for v in var.values()), "names": len(var), "none": sum(1 for f in fams if not f["app"])}
+    # 調査範囲：除外件数と、subset の語を含むファミリーだけの年次推移
+    if c.get("subset"):
+        sx = re.compile(c["subset"]["pattern"]); sub = [f for f in fams if sx.search(f["text"])]; sy = collections.Counter(f["year"] for f in sub)
+        sa = collections.Counter(a for f in sub for a in f["app"])
+        D["scope"] = {"label": c["subset"]["label"], "fam": len(sub), "pct": round(100 * len(sub) / len(fams), 1), "year": [sy.get(y, 0) for y in years], "all": [fy.get(y, 0) for y in years],
+                      "top": sa.most_common(12), "exFam": c.get("_excluded", {}).get("fam", 0), "exPub": c.get("_excluded", {}).get("pub", 0)}
+    D["precision"] = [[k, cat_of[k], sum(1 for f in fams if k in f["hit"]), *c["precision"]["items"][k]] for k in RX if k in c.get("precision", {}).get("items", {})]
+
     igc = collections.Counter(x for f in fams for x in f["ipcg"])
     D["ipcg"] = [[k, v, round(100 * v / len(fams), 1)] for k, v in igc.most_common(14)]
     jp = [r for r in recs if r["office"] == "JP" and r["ft"]]; fc = collections.Counter(x for r in jp for x in r["ft"])
@@ -172,9 +207,9 @@ def cmd_analyze(slug):
     D["recentPatBase"] = round(100 * sum(1 for f in fams if f["year"] >= Y1 - 2) / len(fams), 1)
     pden = den["total"]; D["recentPapBase"] = round(100 * sum(den["year"][-3:]) / pden, 1)
     rows = []; D["cmp"] = {g: [] for g in cats}
-    for k, rx in RX.items():
-        hit = [f for f in fams if rx.search(f["text"])]
-        row = {"name": k, "cat": cat_of[k], "n": len(hit), "rate": round(100 * len(hit) / len(fams), 1), "early": rate(early, rx), "late": rate(late, rx),
+    for k in RX:
+        hit = [f for f in fams if k in f["hit"]]
+        row = {"name": k, "cat": cat_of[k], "n": len(hit), "rate": round(100 * len(hit) / len(fams), 1), "early": rate(early, k), "late": rate(late, k),
                "recent": round(100 * sum(1 for f in hit if f["year"] >= Y1 - 2) / max(1, len(hit)), 1)}
         if k in items:
             it = items[k]
@@ -187,9 +222,9 @@ def cmd_analyze(slug):
     heat_items = [r["name"] for r in rows if r["cat"] != "用途"]
     offs = [o for o in ["JP", "CN", "US", "KR", "EP", "WO"] if oc.get(o, 0) >= 200]
     D["heatOffice"] = {"x": [OFFICE_JA[o] for o in offs], "y": heat_items, "n": [oc[o] for o in offs],
-                       "data": [[i, j, rate([r for r in recs if r["office"] == o], RX[k])] for i, o in enumerate(offs) for j, k in enumerate(heat_items)]}
+                       "data": [[i, j, rate([r for r in recs if r["office"] == o], k)] for i, o in enumerate(offs) for j, k in enumerate(heat_items)]}
     D["heatApp"] = {"x": top12, "y": heat_items, "n": [ac[a] for a in top12],
-                    "data": [[i, j, rate([f for f in fams if a in f["app"]], RX[k])] for i, a in enumerate(top12) for j, k in enumerate(heat_items)]}
+                    "data": [[i, j, rate([f for f in fams if a in f["app"]], k)] for i, a in enumerate(top12) for j, k in enumerate(heat_items)]}
     D["netPatent"] = network(fams, RX, cat_of, cats, round(len(fams) * 0.02))
     D["topCited"] = [[f["members"][0]["pub"] or f["members"][0]["id"], next((m["title"] for m in f["members"] if m["title"] and m["title"].isascii()), f["members"][0]["title"])[:110],
                       "、".join(f["app"][:2]), f["year"], f["cit"], f["n"]] for f in sorted(fams, key=lambda f: -f["cit"])[:15]]
@@ -211,6 +246,7 @@ def cmd_analyze(slug):
     for s in D["office"]["series"]: P("OFFY", s["name"], s["data"])
     P("APPALL", D["appAll"]); P("APPLATE", D["appLate"]); P("APPRISING", D["appRising"])
     for o, r in D["appOffice"].items(): P("APPOFF", o, r)
+    P("SCOPE", D.get("scope")); P("NAMESTAT", D["nameStat"])
     P("IPC", D["ipcg"]); P("FTERM n", D["fterm"]["n"], D["ftermRows"]); P("BASE patent recent3", D["recentPatBase"], "paper recent3", D["recentPapBase"])
     for r in rows: P("ITEM", r["name"], "n", r["n"], "rate", r["rate"], "early/late", r["early"], r["late"], "recent", r["recent"],
                      "PAPER rate/early/late/recent/cit/contrast", r.get("p_rate"), r.get("p_early"), r.get("p_late"), r.get("p_recent"), r.get("p_cit"), r.get("p_contrast"))
@@ -238,7 +274,12 @@ def cmd_build(slug):
            "__DATA__": json.dumps(D, ensure_ascii=False), "__ECHARTS__": open(ROOT / "skill/ip-landscape-report/scripts/vendor/echarts.min.js").read()}
     h = open(HERE / "report_template.html").read()
     for k, v in rep.items(): h = h.replace(k, v)
-    out = ROOT / "docs" / c.get("out_slug", slug); out.mkdir(parents=True, exist_ok=True); (out / "index.html").write_text(h); print("built", out / "index.html", len(h))
+    out = ROOT / "docs" / c.get("out_slug", slug); out.mkdir(parents=True, exist_ok=True); (out / "index.html").write_text(h)
+    if D.get("names"):
+        with open(out / "applicant_names.csv", "w", encoding="utf-8-sig", newline="") as fp:
+            w = csv.writer(fp); w.writerow(["出願人（採用名）", "ファミリー数", "統合の内容", "元の表記", "表記ごとのファミリー数"])
+            for name, n, _, b, vs in D["names"]: w.writerows([name, n, b, v, k] for v, k in vs)
+    print("built", out / "index.html", len(h))
 
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]

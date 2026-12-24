@@ -20,7 +20,7 @@ GitHub Pages：<https://sssshun664.github.io/science_trend_iplandscape/>
 
 | テーマ | 特許ファミリー | 論文 | レポート |
 | :--- | ---: | ---: | :--- |
-| 全固体電池 | 12,487 | 14,178 | [レポートを開く](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/)　／　[PDF](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/report.pdf)　／　[まとめスライド（A4横4枚）](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/slides.html) |
+| 全固体電池 | 12,173 | 14,178 | [レポートを開く](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/)　／　[PDF](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/report.pdf)　／　[まとめスライド（A4横4枚）](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/slides.html) |
 
 公開データ版に加えて、次の内容を扱っています。
 
