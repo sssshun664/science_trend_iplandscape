@@ -34,14 +34,14 @@ svg text{font-family:inherit}
 </style></head><body>
 
 <section class="s"><div class="k">1 / 4　背景</div><h1>なぜ今、全固体電池か</h1>
-<p class="lead">特許も論文も2020年を境に急拡大し、2024年の出願は前年の約1.5倍に達した。主役が入れ替わりつつある時期であり、動向を把握する価値が高い。</p>
-<div class="kpi"><div><b>12,487</b><span>特許ファミリー（2015〜2024年）</span></div><div><b>14,178</b><span>論文（2015〜2025年）</span></div><div><b>約10倍</b><span>特許：2015年302件 → 2024年3,096件</span></div><div><b>約18倍</b><span>論文：2015年184件 → 2025年3,314件</span></div></div>
+<p class="lead">特許も論文も2020年を境に急拡大し、2024年の特許は前年の約1.5倍に達した。主役が入れ替わりつつある時期であり、動向を把握する価値が高い。</p>
+<div class="kpi"><div><b>12,173</b><span>特許ファミリー（2015〜2024年）</span></div><div><b>14,178</b><span>論文（2015〜2025年）</span></div><div><b>約10倍</b><span>特許：2015年300件 → 2024年2,985件</span></div><div><b>約18倍</b><span>論文：2015年184件 → 2025年3,314件</span></div></div>
 <div class="g" style="grid-template-columns:1.25fr 1fr">
 <div><h2>特許ファミリー数と論文数の推移</h2><svg id="trend" viewBox="0 0 560 330" style="width:100%"></svg><p class="cap">特許は最先出願年ごとのファミリー数（2024年まで）、論文は発行年ごとの件数。</p></div>
 <div><h2>今、調べる理由</h2><ul>
 <li><b>研究と出願が同時に拡大している。</b>特許も論文も2020年に年1,000件を超えた。</li>
-<li><b>伸びが加速している。</b>特許は2023年の2,101件から2024年に3,096件へ増えた。</li>
-<li><b>出願先の中心が中国に移った。</b>中国への出願は107件から2,193件へ約20倍。日本への出願は年380〜470件で横ばい。</li>
+<li><b>伸びが加速している。</b>特許は2023年の2,016件から2024年に2,985件へ増えた。</li>
+<li><b>出願先の中心が中国に移った。</b>中国への出願は105件から2,092件へ約20倍。日本への出願は年380〜470件で横ばい。</li>
 <li><b>後発が短期間で上位に入った。</b>Samsung SDIは出願の98%が2020年以降で、2位になった。</li>
 <li><b>材料の世代交代が始まっている。</b>ハロゲン化物電解質とシリコン負極が直近3年に集中する。</li></ul>
 <div class="box">日本企業は出願人ランキングの上位を占めるが、出願先・論文数では中国が最多。強みと追い上げの両方を数字で確かめる。</div></div></div>
@@ -49,11 +49,11 @@ svg text{font-family:inherit}
 
 <section class="s"><div class="k">2 / 4　調査方法</div><h1>調査の進め方と使ったツール</h1>
 <p class="lead">検索式・分類の設計と考察はLLMが行い、件数の集計はすべてスクリプトが行う。本文の数値は集計結果と突き合わせて確認する。</p>
-<div class="flow"><div class="h"><b>1. 検索式の設計</b>日・英・中・韓の4言語で式を作る<i>LLM</i></div><div><b>2. 母集団の取得</b>特許22,243出願、論文14,178件<i>スクリプト／Scite MCP</i></div><div class="h"><b>3. 分類辞書の設計</b>課題・用途・要素技術の32項目。ヒット例を読んで誤検出を直す<i>LLM</i></div><div><b>4. 集計</b>年次、出願先、出願人、出現率、共起、被引用<i>スクリプト</i></div><div class="h"><b>5. 考察と執筆</b>集計結果を読み、数値を照合して書く<i>LLM</i></div></div>
+<div class="flow"><div class="h"><b>1. 検索式の設計</b>日・英・中・韓の4言語で式を作る<i>LLM</i></div><div><b>2. 母集団の取得</b>特許21,874出願、論文14,178件（半固体・準固体だけの出願は除外）<i>スクリプト／Scite MCP</i></div><div class="h"><b>3. 分類辞書の設計</b>課題・用途・要素技術の32項目。標本を読んで精度を確かめる<i>LLM</i></div><div><b>4. 集計</b>年次、出願先、出願人、出現率、共起、被引用<i>スクリプト</i></div><div class="h"><b>5. 考察と執筆</b>集計結果を読み、数値を照合して書く<i>LLM</i></div></div>
 <div class="g" style="grid-template-columns:1.35fr 1fr">
 <div><h2>使ったツールと機能</h2><table><tr><th style="width:118px">ツール</th><th>使った機能</th><th>レポートでの用途</th></tr>
 <tr><td rowspan="3"><b>Patentfield API</b><br>特許</td><td>名称・要約の全文検索（原語の公報）</td><td>中国・韓国の出願を原語で拾う</td></tr>
-<tr><td>名寄せ済み出願人名、ファミリーID、最先出願日</td><td>出願人ランキング、年次推移</td></tr>
+<tr><td>出願人名、ファミリーID、最先出願日</td><td>出願人ランキング（名寄せ後）、年次推移</td></tr>
 <tr><td>IPC・Fタームと分類名称、被引用数</td><td>技術分類、日本出願の目的別内訳</td></tr>
 <tr><td rowspan="2"><b>Scite MCP</b><br>論文</td><td>条件指定の集計（年・機関・掲載誌・抄録）</td><td>論文数の推移、主要機関、技術項目別の件数</td></tr>
 <tr><td>Smart Citations（引用文の支持・反論の分類）</td><td>結果が支持されている領域と異論の多い領域の把握</td></tr></table></div>
@@ -73,23 +73,23 @@ svg text{font-family:inherit}
 <div><h2>読み取れること</h2><ul>
 <li><b>トヨタ自動車が首位（942ファミリー）。</b>日本・中国・米国の3つの出願先で最多。被引用数の上位15件のうち8件を占める。</li>
 <li><b>Samsung SDIが急伸。</b>649ファミリーの98%が2020年以降。硫化物系セルに集中している。</li>
-<li><b>中国は新興勢が直近に集中。</b>高能時代（100%）、吉利（98%）、CATL（88%）は出願の大半が直近3年。</li>
-<li><b>重点は会社ごとに違う。</b>自動車メーカーは積層・セル構造（本田60%、日産51%）、富士フイルムはバインダ・スラリー（44%）。</li>
-<li><b>出願先でも重点が違う。</b>中国はポリマー・複合電解質（27.3%）、日本は積層・セル構造（25.8%）が最多。</li></ul>
+<li><b>中国は新興勢が直近に集中。</b>高能時代（98%）、吉利（98%）、CATL（88%）は出願の大半が直近3年。</li>
+<li><b>重点は会社ごとに違う。</b>自動車メーカーは積層・セル構造（本田60%、日産48%）、富士フイルムはバインダ・スラリー（45%）。</li>
+<li><b>出願先でも重点が違う。</b>中国はポリマー・複合電解質（17.8%）が他国より高く、日本は積層・セル構造（25.8%）が最多。</li></ul>
 <div class="box"><b>論文では順位が変わる。</b>上位機関の論文数は中国4,415件、ドイツ854件、米国656件、日本500件。1論文あたり被引用数は米国74.0、ドイツ66.8が高く、日本は31.5。</div></div></div>
 <div class="ft"><span>全固体電池に関する特許・論文調査分析（2026年12月）</span><span>データ：Patentfield API／Scite MCP</span></div></section>
 
 <section class="s"><div class="k">4 / 4　データから見えたこと ②</div><h1>どの技術が伸びているか、業務でどう使うか</h1>
-<p class="lead">特許と論文を同じ技術項目で比べると、両方で伸びる領域、特許が先行する領域、成熟した領域が分かれる。</p>
+<p class="lead">特許と論文を同じ技術項目で比べると、両方で伸びる領域、片方だけで伸びる領域、成熟した領域が分かれる。</p>
 <div class="g" style="grid-template-columns:1.05fr 1fr">
 <div><h2>直近3年への集中度（特許 × 論文）</h2><svg id="quad" viewBox="0 0 520 400" style="width:100%"></svg><p class="cap">横軸：特許のうち2022〜2024年出願の比率。縦軸：論文のうち2023〜2025年発行の比率。破線は全体平均。</p></div>
 <div><h2>興味深いトピック</h2><ul>
-<li><b>次の重点はハロゲン化物電解質とシリコン負極。</b>どちらも特許・論文の両方で約7割が直近3年。ハロゲン化物は1論文あたり被引用数も42.3で最も高い。</li>
-<li><b>拘束圧は特許が先行。</b>特許では前半から4.8%あったが、論文は0.5%から4.0%へ増え、75.0%が直近3年。企業の技術を研究が追っている。</li>
+<li><b>次の重点はハロゲン化物電解質とシリコン負極。</b>どちらも特許・論文の両方で約7〜8割が直近3年。ハロゲン化物は1論文あたり被引用数も42.3で最も高い。</li>
+<li><b>拘束圧は論文で直近に伸びる。</b>論文では0.5%から4.0%へ増え、75.0%が直近3年。特許では前半・後半とも1.1%で変わらない。</li>
 <li><b>酸化物系電解質は成熟。</b>特許・論文とも全体平均を下回り、比率も下がった。</li>
 <li><b>異論の出やすい領域が見える。</b>反論する引用の割合は酸化物系9.0%、ハロゲン化物8.7%で、全体の7.0%より高い。</li></ul>
 <h2 style="margin-top:14px">業務での活用</h2><table>
-<tr><td style="width:128px"><b>テーマ選定</b></td><td>両方で伸びる領域と特許先行の領域を見分け、優先度を決める</td></tr>
+<tr><td style="width:128px"><b>テーマ選定</b></td><td>両方で伸びる領域と片方だけで伸びる領域を見分け、優先度を決める</td></tr>
 <tr><td><b>競合の把握</b></td><td>出願人ごとの重点を比べ、自社との重なりと空白を知る</td></tr>
 <tr><td><b>出願戦略</b></td><td>出願先ごとの件数と重点から、権利化する国を検討する</td></tr>
 <tr><td><b>共同研究先の探索</b></td><td>論文数に加え、被引用の高い機関を候補にする</td></tr></table></div></div>
@@ -98,28 +98,28 @@ svg text{font-family:inherit}
 <script>
 const A='#2456a6',B='#d9822b',G='#5b6575';
 // 推移
-(()=>{const pat=[302,411,607,838,949,1178,1281,1724,2101,3096],pap=[184,347,328,537,752,1047,1180,1674,2117,2698,3314];
+(()=>{const pat=[300,400,605,834,938,1155,1261,1679,2016,2985],pap=[184,347,328,537,752,1047,1180,1674,2117,2698,3314];
 const X=i=>52+i*47.5,Y=v=>292-v/3500*268;let h='';
 for(let v=0;v<=3500;v+=500)h+=`<line x1="52" x2="540" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e6ec"/><text x="46" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="${G}">${v.toLocaleString()}</text>`;
 pap.forEach((_,i)=>h+=`<text x="${X(i)}" y="311" font-size="11" text-anchor="middle" fill="${G}">${2015+i}</text>`);
 const line=(d,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${d.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`+d.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${c}"/>`).join('');
 h+=line(pap,B)+line(pat,A);
-h+=`<text x="${X(9)-10}" y="${Y(3096)+2}" font-size="13" font-weight="700" fill="${A}" text-anchor="end">特許 3,096</text><text x="${X(10)}" y="${Y(3314)-9}" font-size="13" font-weight="700" fill="${B}" text-anchor="end">論文 3,314</text>`;
+h+=`<text x="${X(9)-10}" y="${Y(2985)+2}" font-size="13" font-weight="700" fill="${A}" text-anchor="end">特許 2,985</text><text x="${X(10)}" y="${Y(3314)-9}" font-size="13" font-weight="700" fill="${B}" text-anchor="end">論文 3,314</text>`;
 h+=`<line x1="${X(5)}" x2="${X(5)}" y1="60" y2="292" stroke="${G}" stroke-dasharray="3 3"/><text x="${X(5)-6}" y="70" font-size="11.5" text-anchor="end" fill="${G}">2020年：ともに年1,000件超</text>`;
 document.getElementById('trend').innerHTML=h})();
 // 出願人
-(()=>{const d=[['トヨタ自動車',942,48],['Samsung SDI',649,98],['LG',423,77],['中国科学院',376,71],['現代自動車・起亜',272,69],['富士フイルム',193,28],['本田技研工業',187,81],['日産自動車',167,89],['村田製作所',163,56],['CATL',138,91]];
+(()=>{const d=[["トヨタ自動車",942,48],["Samsung SDI",649,98],["LG",423,77],["中国科学院",365,71],["現代自動車・起亜",272,69],["富士フイルム",189,28],["本田技研工業",187,81],["日産自動車",182,88],["村田製作所",163,56],["Samsung Electronics",152,62]];
 document.getElementById('apps').innerHTML=d.map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1]/942*100}%"></i></span><em>${r[1]}</em><span class="r${r[2]>=80?' hi':''}">${r[2]}%</span></div>`).join('');
-const o=[['中国',37.8,'#2456a6'],['日本',16.3,'#5b84c9'],['米国',14.0,'#8aa8dc'],['韓国',12.7,'#b4c6e6'],['PCT',11.9,'#ccd8ee'],['欧州',5.1,'#dfe6f3'],['他',2.1,'#eef1f6']];
+const o=[["中国",37.1,"#2456a6"],["日本",16.6,"#5b84c9"],["米国",14.2,"#8aa8dc"],["韓国",12.9,"#b4c6e6"],["PCT",11.9,"#ccd8ee"],["欧州",5.2,"#dfe6f3"],["他",2.1,"#eef1f6"]];
 document.getElementById('off').innerHTML=o.map(r=>`<div style="width:${r[1]}%;background:${r[2]};border-right:1px solid #fff"></div>`).join('');
 document.getElementById('offl').innerHTML=o.map(r=>`<div style="width:${r[1]}%;white-space:nowrap;overflow:visible">${r[1]>5?r[0]+' '+r[1]+'%':''}</div>`).join('')})();
 // 直近3年
-(()=>{const d=[['ハロゲン化物電解質',78.0,69.5,1,'u'],['シリコン負極',71.2,68.6,1,'l'],['高ニッケル層状正極',62.9,66.1,1,'r'],['ナトリウム系',70.1,54.2,0,'l'],['拘束圧',55.3,75.0,2,'l'],['硫化物系電解質',61.7,57.4,0,'r'],['リチウム金属負極',58.1,57.1,0,'l'],['ポリマー・複合電解質',53.3,52.7,0,'l'],['酸化物系電解質',50.3,41.5,3,'r']];
+(()=>{const d=[["ハロゲン化物電解質",81.3,69.5,1,"u"],["シリコン負極",68.1,68.6,1,"l"],["ニッケル系層状正極",67.1,66.1,1,"r"],["ナトリウム系",72.8,54.2,0,"r"],["拘束圧",48.9,75.0,2,"r"],["硫化物系電解質",61.8,57.4,0,"r"],["リチウム金属負極",58.1,57.1,0,"l"],["ポリマー・複合電解質",54.5,52.7,0,"l"],["酸化物系電解質",49.5,41.5,3,"r"]];
 const X=v=>50+(v-45)/37*450,Y=v=>365-(v-38)/40*345;let h='';
 for(let v=50;v<=80;v+=10)h+=`<line x1="${X(v)}" x2="${X(v)}" y1="20" y2="365" stroke="#eef0f4"/><text x="${X(v)}" y="381" font-size="10" text-anchor="middle" fill="${G}">${v}%</text>`;
 for(let v=40;v<=70;v+=10)h+=`<line x1="50" x2="500" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef0f4"/><text x="44" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="${G}">${v}%</text>`;
-h+=`<line x1="${X(55.4)}" x2="${X(55.4)}" y1="20" y2="365" stroke="${G}" stroke-dasharray="4 3"/><line x1="50" x2="500" y1="${Y(52.8)}" y2="${Y(52.8)}" stroke="${G}" stroke-dasharray="4 3"/>`;
-h+=`<text x="496" y="32" font-size="11.5" text-anchor="end" fill="${A}" font-weight="700">特許・論文とも直近に集中</text><text x="${X(55.4)+8}" y="32" font-size="11.5" fill="${B}" font-weight="700">論文が直近に集中</text><text x="${X(50.3)}" y="${Y(41.5)+22}" font-size="11.5" fill="${G}" font-weight="700" text-anchor="middle">成熟</text>`;
+h+=`<line x1="${X(54.9)}" x2="${X(54.9)}" y1="20" y2="365" stroke="${G}" stroke-dasharray="4 3"/><line x1="50" x2="500" y1="${Y(52.8)}" y2="${Y(52.8)}" stroke="${G}" stroke-dasharray="4 3"/>`;
+h+=`<text x="496" y="32" font-size="11.5" text-anchor="end" fill="${A}" font-weight="700">特許・論文とも直近に集中</text><text x="${X(54.9)-8}" y="16" font-size="11.5" fill="${B}" font-weight="700" text-anchor="end">論文が直近に集中</text><text x="${X(49.5)}" y="${Y(41.5)+22}" font-size="11.5" fill="${G}" font-weight="700" text-anchor="middle">成熟</text>`;
 h+=`<text x="275" y="397" font-size="11" text-anchor="middle" fill="${G}">特許の直近3年比率</text>`;
 const col=[ '#8a94a6',A,B,'#5b6575'];
 d.forEach(r=>{const l=r[4]=='l',u=r[4]=='u';h+=`<circle cx="${X(r[1])}" cy="${Y(r[2])}" r="${r[3]?7:5}" fill="${col[r[3]]}"/><text x="${X(r[1])+(u?8:l?-10:10)}" y="${Y(r[2])+(u?-13:4)}" font-size="${r[3]?12.5:11.5}" ${r[3]?'font-weight="700"':''} text-anchor="${l||u?'end':'start'}" fill="#1c2330">${r[0]}</text>`});
