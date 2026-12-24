@@ -1,0 +1,639 @@
+{
+ "_about": "全テーマで共有する出願人の名寄せ規則。norm は大文字化した出願人名に上から順に適用し、最初に当たったものを採用する。テーマ固有の規則は config.json の norm に書く（そちらが先に適用される）。",
+ "norm": [
+  [
+   "MAXELL|マクセル",
+   "マクセル"
+  ],
+  [
+   "HITACHI (SHIPB|ZOSEN)|日立造船|KANADEVIA|カナデビア",
+   "カナデビア（旧・日立造船）"
+  ],
+  [
+   "HITACHI METALS|日立金属|PROTERIAL|プロテリアル",
+   "プロテリアル（旧・日立金属）"
+  ],
+  [
+   "HITACHI CHEM|日立化成|SHOWA DENKO|昭和電工|RESONAC|レゾナック",
+   "レゾナック"
+  ],
+  [
+   "HITACHI|日立",
+   "日立製作所"
+  ],
+  [
+   "TOPPAN|凸版印刷",
+   "TOPPAN"
+  ],
+  [
+   "YONSEI|延世大学校",
+   "延世大学校"
+  ],
+  [
+   "FUJI ?FILM|富士フイルム",
+   "富士フイルム"
+  ],
+  [
+   "TOYOTA JIDOSHA|トヨタ ?・?モーター",
+   "トヨタ自動車"
+  ],
+  [
+   "NISSAN NORTH|ニッサン ノース",
+   "日産自動車"
+  ],
+  [
+   "UNIV\\w* OF CALIFOR|オブ カリフォルニア",
+   "カリフォルニア大学"
+  ],
+  [
+   "UNIV MICHIGAN STATE",
+   "ミシガン州立大学"
+  ],
+  [
+   "オブ ミシガン",
+   "ミシガン大学"
+  ],
+  [
+   "MITSUI KINZOKU",
+   "三井金属鉱業"
+  ],
+  [
+   "GEELY (HOLDING|POWER|AUTO|ROYAL)",
+   "吉利控股集団"
+  ],
+  [
+   "IUCF[- ]HYU|HANYANG|アイユーシーエフ|ハニャン",
+   "漢陽大学校"
+  ],
+  [
+   "TOKYO INST|東京工業|INST OF SCIENCE (OF )?TOKYO|東京科学大学",
+   "東京科学大学（旧・東京工業大学）"
+  ],
+  [
+   "DAINIPPON PRINTING|大日本印刷",
+   "大日本印刷"
+  ],
+  [
+   "FORD MOTOR",
+   "Ford"
+  ],
+  [
+   "TOKYO METROPOLITAN|UNIV TOKYO METRO|東京都公立",
+   "東京都立大学"
+  ],
+  [
+   "NAT\\w* INST ?\\w* ADVANCED IND",
+   "産業技術総合研究所"
+  ],
+  [
+   "PUBLIC CORP OSAKA|OSAKA PUBLIC|UNIV OSAKA PREFECT|公立大学法人大阪",
+   "大阪公立大学"
+  ],
+  [
+   "^SK ENERGY|エスケー オン",
+   "SK（オン・イノベーション）"
+  ],
+  [
+   "サム[スソ]ン エレクトロ-メカ",
+   "Samsung Electro-Mechanics"
+  ],
+  [
+   "サムスン エレクトロニクス",
+   "Samsung Electronics"
+  ],
+  [
+   "ポスコホールディングス",
+   "POSCO"
+  ],
+  [
+   "ユミコア",
+   "Umicore"
+  ],
+  [
+   "ルノー",
+   "ルノー"
+  ],
+  [
+   "^RENAULT",
+   "ルノー"
+  ],
+  [
+   "サイエンスコ",
+   "Solvay"
+  ],
+  [
+   "ビーワイディー",
+   "BYD"
+  ],
+  [
+   "ロベルト・ボッシュ|ローベルト ボツシユ",
+   "Bosch"
+  ],
+  [
+   "寧徳時代",
+   "CATL"
+  ],
+  [
+   "ビーエーエスエフ",
+   "BASF"
+  ],
+  [
+   "ティーディーケイ",
+   "TDK"
+  ],
+  [
+   "バイエリシエ",
+   "BMW"
+  ],
+  [
+   "コリア エレクトロニクス テクノロジ",
+   "KETI"
+  ],
+  [
+   "KOREA INST OF INDUSTRIAL TECH|コリア インステ?ィ?[チテ]ュー?ト オブ インダストリアル",
+   "韓国生産技術研究院"
+  ],
+  [
+   "KOREA ADVANCED INST|韓国科学技術院|コリア アドバンスト",
+   "KAIST"
+  ],
+  [
+   "KOREA INST OF SCIENCE",
+   "KIST"
+  ],
+  [
+   "ULSAN NAT\\w* INST|^UNIST",
+   "UNIST（蔚山科学技術院）"
+  ],
+  [
+   "^RES INST IND SCIENCE|RESEARCH INST OF INDUSTRIAL SCI|リサーチ インスティチュート オブ インダストリアル",
+   "RIST（浦項産業科学研究院）"
+  ],
+  [
+   "エレクトロニクス アンド テレコミュ",
+   "ETRI"
+  ],
+  [
+   "ソウル大学校",
+   "ソウル大学校"
+  ],
+  [
+   "KOREA (INST|ENERGY RESEARCH INST).*ENERGY RES|KOREA ENERGY RESEARCH INST",
+   "韓国エネルギー技術研究院"
+  ],
+  [
+   "KOREA INST (OF )?CERAMIC",
+   "韓国セラミック技術院"
+  ],
+  [
+   "DAEGU GYEONGBUK|テグ、キョンブク",
+   "DGIST"
+  ],
+  [
+   "GWANGJU INST|クァンジュ",
+   "GIST"
+  ],
+  [
+   "BEIJING UNIV OF SCIENCE AND TECH|UNIV BEIJING SCIENCE & TECH|SCIENCE AND TECHNOLOGY BEIJING",
+   "北京科技大学"
+  ],
+  [
+   "UNIV SCIENCE (&|AND) TECHNOLOGY CHINA",
+   "中国科学技術大学"
+  ],
+  [
+   "HARBIN INST",
+   "ハルビン工業大学"
+  ],
+  [
+   "UNIV ZHEJIANG TECH",
+   "浙江工業大学"
+  ],
+  [
+   "UNIV NANJING SCI|NANJING SCIENCE AND TECHNOLOGY UNIV",
+   "南京理工大学"
+  ],
+  [
+   "UNIV HONG KONG SCI|HONG KONG SCIENCE AND TECH",
+   "香港科技大学"
+  ],
+  [
+   "SAINT GOBAIN CERAM|サン-ゴバン",
+   "SAINT GOBAIN CERAMICS"
+  ],
+  [
+   "UNIV OF SCIENCE TOKYO|TOKYO SCIENCE FOUND",
+   "東京理科大学"
+  ],
+  [
+   "MITSUBISHI GAS|三菱瓦斯",
+   "三菱ガス化学"
+  ],
+  [
+   "MITSUBISHI MATERIALS|三菱マテリアル",
+   "三菱マテリアル"
+  ],
+  [
+   "MITSUBISHI PAPER",
+   "三菱製紙"
+  ],
+  [
+   "MITSUBISHI HEAVY",
+   "三菱重工業"
+  ],
+  [
+   "MITSUBISHI CHEM",
+   "三菱ケミカル"
+  ],
+  [
+   "MITSUBISHI MOTORS",
+   "三菱自動車"
+  ],
+  [
+   "ENEOS",
+   "ENEOSマテリアル"
+  ],
+  [
+   "^JX |JX金属",
+   "JX金属"
+  ],
+  [
+   "FRAUNHOFER|フラウンホ",
+   "FRAUNHOFER"
+  ],
+  [
+   "FORSCHUNGSZENTRUM JUE|フォルシュングスツェントルム",
+   "FORSCHUNGSZENTRUM JUELICH"
+  ],
+  [
+   "FURUKAWA CO|FURUKAWA MACH|古河機械",
+   "古河機械金属"
+  ],
+  [
+   "FURUKAWA ELECTRIC|古河電",
+   "古河電気工業"
+  ],
+  [
+   "TOKYO ELECTRIC POWER|東京電力",
+   "東京電力HD"
+  ],
+  [
+   "DIC株式会社|DAINIPPON INK",
+   "DIC"
+  ],
+  [
+   "TOYOTA MOTOR|TOYOTA ENG|TOYOTA RES|TOYOTA CENTRAL|トヨタ自動車",
+   "トヨタ自動車"
+  ],
+  [
+   "エルジー|LG ENERGY",
+   "LG（化学・エナジーソリューション）"
+  ],
+  [
+   "三星エスディアイ|サムスン ?エスディアイ|SAMSUNG SDI",
+   "Samsung SDI"
+  ],
+  [
+   "三星電子|サムスン電子",
+   "Samsung Electronics"
+  ],
+  [
+   "三星電機",
+   "Samsung Electro-Mechanics"
+  ],
+  [
+   "現代自動車|起亜|ヒョンデ",
+   "現代自動車・起亜"
+  ],
+  [
+   "PANASONIC|パナソニック",
+   "パナソニック"
+  ],
+  [
+   "SAMSUNG SDI",
+   "Samsung SDI"
+  ],
+  [
+   "SAMSUNG ELECTRO[- ]?MECH",
+   "Samsung Electro-Mechanics"
+  ],
+  [
+   "SAMSUNG ELECTRONICS",
+   "Samsung Electronics"
+  ],
+  [
+   "LG ENERGY SOLUTION|LG CHEM|LG NEW ENERGY",
+   "LG（化学・エナジーソリューション）"
+  ],
+  [
+   "HYUNDAI MOTOR|^KIA |KIA MOTORS|KIA CORP",
+   "現代自動車・起亜"
+  ],
+  [
+   "MURATA MAN|村田製作所",
+   "村田製作所"
+  ],
+  [
+   "IDEMITSU|出光興産",
+   "出光興産"
+  ],
+  [
+   "FUJIFILM|富士フイルム",
+   "富士フイルム"
+  ],
+  [
+   "^TDK|ＴＤＫ",
+   "TDK"
+  ],
+  [
+   "HONDA MOTOR|本田技研",
+   "本田技研工業"
+  ],
+  [
+   "NISSAN MOTOR|日産自動車",
+   "日産自動車"
+  ],
+  [
+   "SUMITOMO ELECTRIC|住友電気工業",
+   "住友電気工業"
+  ],
+  [
+   "SUMITOMO METAL MINING|住友金属鉱山",
+   "住友金属鉱山"
+  ],
+  [
+   "MITSUI MINING|三井金属",
+   "三井金属鉱業"
+  ],
+  [
+   "TAIYO YUDEN|太陽誘電",
+   "太陽誘電"
+  ],
+  [
+   "NGK INSULATORS|日本碍子",
+   "日本ガイシ"
+  ],
+  [
+   "NGK SPARK|NITERRA|日本特殊陶業",
+   "日本特殊陶業"
+  ],
+  [
+   "SEIKO EPSON|セイコーエプソン",
+   "セイコーエプソン"
+  ],
+  [
+   "TORAY|東レ",
+   "東レ"
+  ],
+  [
+   "FURUKAWA|古河",
+   "古河グループ"
+  ],
+  [
+   "GS YUASA|ＧＳユアサ",
+   "GSユアサ"
+  ],
+  [
+   "KYOCERA|京セラ",
+   "京セラ"
+  ],
+  [
+   "DENSO|デンソー",
+   "デンソー"
+  ],
+  [
+   "BOSCH",
+   "Bosch"
+  ],
+  [
+   "GM GLOBAL",
+   "GM"
+  ],
+  [
+   "FORD GLOBAL",
+   "Ford"
+  ],
+  [
+   "BAYERISCHE MOTOREN|BMW",
+   "BMW"
+  ],
+  [
+   "VOLKSWAGEN",
+   "Volkswagen"
+  ],
+  [
+   "SK ON|SK INNOVATION",
+   "SK（オン・イノベーション）"
+  ],
+  [
+   "POSCO",
+   "POSCO"
+  ],
+  [
+   "CONTEMPORARY AMPEREX|NINGDE AMPEREX|宁德时代",
+   "CATL"
+  ],
+  [
+   "BYD",
+   "BYD"
+  ],
+  [
+   "CHINA FAW|FAW GROUP",
+   "中国第一汽車"
+  ],
+  [
+   "GUANGZHOU AUTOMOBILE|GAC ",
+   "広州汽車"
+  ],
+  [
+   "TSINGHUA",
+   "清華大学"
+  ],
+  [
+   "CAS$|CHINESE ACAD|CHINESE ACADEMY",
+   "中国科学院"
+  ],
+  [
+   "KOREA INST SCI & TECH|KOREA INSTITUTE OF SCIENCE AND TECH",
+   "KIST"
+  ],
+  [
+   "KOREA ELECTRONICS TECH",
+   "KETI"
+  ],
+  [
+   "KOREA INST IND TECH",
+   "韓国生産技術研究院"
+  ],
+  [
+   "ELECTRONICS & TELECOMMUNICATIONS RES|ELECTRONICS AND TELECOMM",
+   "ETRI"
+  ],
+  [
+   "SEOUL NAT",
+   "ソウル大学校"
+  ],
+  [
+   "HANYANG",
+   "漢陽大学校"
+  ],
+  [
+   "UNIV CALIFORNIA",
+   "カリフォルニア大学"
+  ],
+  [
+   "UNIV MARYLAND",
+   "メリーランド大学"
+  ],
+  [
+   "UNIV MICHIGAN",
+   "ミシガン大学"
+  ],
+  [
+   "APPLIED MATERIALS",
+   "Applied Materials"
+  ],
+  [
+   "BASF",
+   "BASF"
+  ],
+  [
+   "SOLVAY",
+   "Solvay"
+  ],
+  [
+   "UMICORE",
+   "Umicore"
+  ],
+  [
+   "SEMICONDUCTOR ENERGY LAB",
+   "半導体エネルギー研究所"
+  ],
+  [
+   "AGC |ASAHI GLASS",
+   "AGC"
+  ],
+  [
+   "SHOWA DENKO|RESONAC",
+   "レゾナック"
+  ],
+  [
+   "NIPPON ELECTRIC GLASS|日本電気硝子",
+   "日本電気硝子"
+  ],
+  [
+   "大阪公立大|大阪府立大",
+   "大阪公立大学"
+  ],
+  [
+   "\\bAIST\\b|NAT INST OF ADVANCED IND|産業技術総合",
+   "産業技術総合研究所"
+  ],
+  [
+   "NAT INST FOR MATERIALS|物質・材料",
+   "物質・材料研究機構"
+  ]
+ ],
+ "ja": {
+  "UNIV CENTRAL SOUTH": "中南大学",
+  "RENAULT SAS": "ルノー",
+  "HARBIN INST TECHNOLOGY": "ハルビン工業大学",
+  "UIF UNIV INDUSTRY FOUNDATION YONSEI UNIV": "延世大学校",
+  "GEELY HOLDING GROUP": "吉利控股集団",
+  "KERI KOREA ELECTROTECHNOLOGY RES INST": "韓国電気研究院（KERI）",
+  "BEIJING INSTITUTE TECH": "北京理工大学",
+  "UNIV HUAZHONG SCIENCE TECH": "華中科技大学",
+  "UNIV ZHEJIANG": "浙江大学",
+  "FORGE NANO": "Forge Nano",
+  "TOKYO ELECTRIC POWER CO HOLDINGS": "東京電力HD",
+  "UNIV TOKYO METROPOLITAN": "東京都立大学",
+  "A123 SYSTEMS": "A123 Systems",
+  "UNIV SOUTHERN SCI & TECH": "南方科技大学",
+  "UNIV SOUTH CHINA TECH": "華南理工大学",
+  "UNIV WUHAN TECH": "武漢理工大学",
+  "UNIV XIAMEN": "厦門大学",
+  "富士通株式会社": "FUJITSU",
+  "ジョンソン・アイピー・ホールディング・エルエルシー": "JOHNSON IP HOLDING",
+  "フォージ ナノ インコーポレイティド": "Forge Nano",
+  "ハイドロ-ケベック": "HYDRO QUEBEC",
+  "倉敷紡績株式会社": "KURASHIKI BOSEKI",
+  "北京▲師▼▲範▼大学": "UNIV BEIJING NORMAL",
+  "積水化学工業株式会社": "SEKISUI CHEMICAL",
+  "アランセオ・ドイチュランド・ゲーエムベーハー": "ARLANXEO DEUTSCHLAND",
+  "三洋化成工業株式会社": "SANYO CHEMICAL IND",
+  "ダイソン・テクノロジー・リミテッド": "DYSON TECHNOLOGY",
+  "リベント ユーエスエー コーポレイション": "LIVENT USA",
+  "セルガード エルエルシー": "CELGARD",
+  "日榮新化株式会社": "NEION FILM COATINGS",
+  "ダイキン工業株式会社": "DAIKIN IND",
+  "プレジデント アンド フェローズ オブ ハーバード カレッジ": "HARVARD COLLEGE",
+  "UBE株式会社": "UBE",
+  "ブルー・ソリューションズ・カナダ・インコーポレイテッド": "BLUE SOLUTIONS CANADA",
+  "帝人株式会社": "TEIJIN",
+  "アーケマ・インコーポレイテッド": "ARKEMA",
+  "エー123 システムズ エルエルシー": "A123 Systems",
+  "日亜化学工業株式会社": "NICHIA KAGAKU KOGYO",
+  "DAREジャパン株式会社": "DARE JAPAN",
+  "バイオトロニック エスエー アンド カンパニー カーゲー": "BIOTRONIK SE & CO KG",
+  "エピノバテック、アクチボラグ": "EPINOVATECH AB",
+  "デュポン セイフティー アンド コンストラクション インコーポレイテッド": "DUPONT SAFETY & CONSTRUCTION",
+  "ショット アクチエンゲゼルシャフト": "SCHOTT",
+  "シャープ株式会社": "SHARP",
+  "エリコン・サーフェス・ソリューションズ・アクチェンゲゼルシャフトプフェフィコーン": "OERLIKON SURFACE SOLUTIONS AG PFAEFFIKON",
+  "株式会社クラレ": "KURARAY",
+  "株式会社クレハ": "KUREHA",
+  "新日本電工株式会社": "NIPPON DENKO",
+  "旭化成株式会社": "ASAHI KASEI",
+  "カワサキモータース株式会社": "KAWASAKI MOTORS",
+  "キヤノンオプトロン株式会社": "CANON OPTRON",
+  "タルガ テクノロジーズ リミテッド": "TALGA TECH",
+  "AGC株式会社": "AGC",
+  "パワーコ エス・エー": "Volkswagen",
+  "アルケマ フランス": "ARKEMA FRANCE",
+  "CONNEXX SYSTEMS株式会社": "CONNEXX SYSTEMS",
+  "大塚化学株式会社": "OTSUKA CHEMICAL",
+  "オックスフォード ユニヴァーシティ イノヴェーション リミテッド": "UNIV OXFORD INNOVATION",
+  "株式会社トクヤマ": "TOKUYAMA",
+  "アルベマール・ジャーマニー・ゲゼルシャフト・ミット・ベシュレンクテル・ハフツング": "ALBEMARLE GERMANY",
+  "グラフェニクス ディベロップメントインコーポレイテッド": "GRAPHENIX DEV",
+  "コミサリア ア レネルジィ アトミーク エ オ ゼネ ルジイ アルテアナティーフ": "COMMISSARIAT A LENERGIE ATOMIQUE & AUX ENERGIES ALTERNATIVES",
+  "三井化学株式会社": "MITSUI CHEMICALS",
+  "マイクロソフト テクノロジー ライセンシングエルエルシー": "MICROSOFT TECHNOLOGY LICENSING",
+  "国立大学法人九州大学": "UNIV KYUSHU",
+  "株式会社大阪ソーダ": "OSAKA SODA",
+  "明成化学工業株式会社": "MEISEI CHEMICAL WORKS",
+  "上海交通大学": "UNIV SHANGHAI JIAOTONG",
+  "キヤノン株式会社": "CANON",
+  "ベイジン イースプリング マテリアル テクノロジー カンパニー リミテッド": "BEIJING EASPRING MAT TECH",
+  "東亞合成株式会社": "TOAGOSEI"
+ },
+ "norm_basis": {
+  "トヨタ自動車": "豊田中央研究所、欧州・北米法人を合算",
+  "LG（化学・エナジーソリューション）": "LG化学とLGエナジーソリューションを合算",
+  "中国科学院": "傘下の研究所を合算",
+  "現代自動車・起亜": "現代自動車と起亜を合算",
+  "日産自動車": "北米法人を合算",
+  "マクセル": "旧社名（日立マクセル）とグループ会社を含む",
+  "CATL": "子会社（江蘇時代など）を合算",
+  "カナデビア（旧・日立造船）": "社名変更（2024年）を合算",
+  "レゾナック": "昭和電工、日立化成（昭和電工マテリアルズ）、パッケージング子会社を合算",
+  "POSCO": "POSCO JK Solid Solutionなどグループ会社を合算",
+  "吉利控股集団": "子会社を合算",
+  "JX金属": "旧社名（JX日鉱日石金属）、JX Advanced Metalsを含む",
+  "三井金属鉱業": "社名変更（三井金属）を合算",
+  "SK（オン・イノベーション）": "SKオン、SKイノベーション、SKエナジーを合算",
+  "TOPPAN": "旧社名（凸版印刷）を含む",
+  "産業技術総合研究所": "略称（AIST）を統合",
+  "東京科学大学（旧・東京工業大学）": "大学統合前の名称を合算",
+  "BYD": "子会社を合算",
+  "ルノー": "表記の違いのみ",
+  "TDK": "子会社を合算",
+  "ハルビン工業大学": "深圳・威海校区と各地の研究院を合算",
+  "漢陽大学校": "産学協力団の表記を統合",
+  "パナソニック": "持株会社と知財管理会社を合算",
+  "富士フイルム": "グループ会社（富士フイルムビジネスイノベーション）を合算",
+  "中国第一汽車": "グループ会社を合算",
+  "清華大学": "深圳の大学院と附属研究院を合算",
+  "北京科技大学": "英文名の違いと順徳の学院を統合"
+ }
+}

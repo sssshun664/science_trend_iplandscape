@@ -46,13 +46,13 @@ table{font-size:11.5px;margin:10px 0;break-inside:avoid}.kpi{grid-template-colum
 
 <h2>4. 技術分類からみた構成<span class="src sp">Patentfield</span></h2>
 <div id="c_ipc" class="chart" style="height:420px"></div><p class="cap">IPCメイングループ別の比率（%、ファミリー単位、重複あり）。</p><p id="ipc"></p>
-<h3>Fタームによる日本出願の内訳</h3><div id="t_fterm"></div><p id="fterm"></p>
+<div id="ftermsec"><h3>Fタームによる日本出願の内訳</h3><div id="t_fterm"></div><p id="fterm"></p></div>
 
 <h2>5. 課題・要素技術の分析（特許）<span class="src sp">Patentfield</span></h2>
-<p>特許の名称と要約を、課題・用途・要素技術の分類辞書（日本語・英語・中国語・韓国語に対応）で分類した。分類の精度は付録Bに示す。</p>
+<p>特許の名称と要約を、課題・用途・要素技術の分類辞書（__LANGS__に対応）で分類した。分類の精度は付録Bに示す。</p>
 <div id="shiftbox"></div><ul id="patitems"></ul>
-<h3>5.1 出願先による重点の違い</h3><div id="c_heatoff" class="chart" style="height:720px"></div><p class="cap">出願先別の出現率（%）。列ごとに、色が濃いほどその出願先の中で比率が高い項目。括弧内は出願件数。</p><ul id="heatoff"></ul>
-<h3>5.2 出願人による重点の違い</h3><div id="c_heatapp" class="chart" style="height:760px"></div><p class="cap">上位12出願人の出現率（%、ファミリー単位）。列ごとに、色が濃いほどその出願人の中で比率が高い項目。括弧内はファミリー数。</p><ul id="heatapp"></ul>
+<h3>5.1 出願先による重点の違い</h3><div id="c_heatoff" class="chart" ></div><p class="cap">出願先別の出現率（%）。列ごとに、色が濃いほどその出願先の中で比率が高い項目。括弧内は出願件数。</p><ul id="heatoff"></ul>
+<h3>5.2 出願人による重点の違い</h3><div id="c_heatapp" class="chart" ></div><p class="cap">上位12出願人の出現率（%、ファミリー単位）。列ごとに、色が濃いほどその出願人の中で比率が高い項目。括弧内はファミリー数。</p><ul id="heatapp"></ul>
 <h3>5.3 共起ネットワーク</h3><p>同じ特許に同時に現れやすい項目同士を線で結んだ。円の大きさは出現件数、線の太さは結びつきの強さを表す。</p>
 <div id="c_net" class="chart net"></div><p class="cap">特許の共起ネットワーク（ファミリー単位）。</p><ul id="net"></ul>
 <h3>5.4 被引用の多い出願</h3><div id="t_cited"></div><p id="cited"></p>
@@ -73,7 +73,7 @@ table{font-size:11.5px;margin:10px 0;break-inside:avoid}.kpi{grid-template-colum
 <div id="c_quad" class="chart" style="height:520px"></div><p class="cap">横軸：特許の直近3年比率（__PR3__、%）。縦軸：論文の直近3年比率（__SR3__、%）。破線はそれぞれの全体平均。右上ほど特許・論文とも近年に集中している。</p>
 <div class="key" id="cmp"></div><ul id="cmplist"></ul>
 
-<h2>9. 総括</h2><h3>技術俯瞰</h3><div class="map" id="map"></div><p class="cap">直近3年の集中：要素技術（電極・セルの製造は拘束圧を含む）のうち、直近3年の比率が全体平均を5ポイント以上上回る項目があるか。括弧内は該当する項目。</p><h3>結論</h3><ul id="conclusions"></ul><h3>業務での活用場面</h3><div id="t_use"></div>
+<h2>9. 総括</h2><h3>技術俯瞰</h3><div class="map" id="map"></div><p class="cap"><span id="mapnote"></span></p><h3>結論</h3><ul id="conclusions"></ul><h3>業務での活用場面</h3><div id="t_use"></div>
 <div id="appx"></div>
 <p class="meta" style="margin-top:64px">データ：Patentfield API（特許）、Scite MCP（論文・引用）。集計と図表はスクリプトで生成し、検索式・分類辞書の設計と考察はLLMが行った。</p>
 </main><script>__ECHARTS__</script><script>
@@ -89,7 +89,8 @@ $('t_pop').innerHTML=tbl(['区分','データ','検索条件','件数'],[['特�
 $('t_tools').innerHTML=tbl(['データ','使用した機能','このレポートでの用途'],T.tools||[]);
 ['trend','office','players','patitems','heatoff','heatapp','net','inst','pitems','cmplist','conclusions'].forEach(k=>li(k,T[k]));['rising','ipc','fterm','cited','journal','top','cmp'].forEach(k=>tx(k,T[k]));
 if(D.scope){const s=D.scope;$('scopebox').innerHTML='<h3>集計範囲による違い</h3><p>'+(T.scope||'')+'</p>'+tbl(['範囲','ファミリー数',D.office.years[0]+'年',D.office.years.at(-1)+'年','上位出願人'],[['本レポートの集計範囲',n(K.fam),n(s.all[0]),n(s.all.at(-1)),D.appAll.slice(0,5).map(x=>x[0]+' '+x[1]).join('、')],['うち'+s.label,n(s.fam),n(s.year[0]),n(s.year.at(-1)),s.top.slice(0,5).map(x=>x[0]+' '+x[1]).join('、')]],[1,2,3])}
-if(D.precision&&D.precision.length){$('appx').innerHTML='<h2>付録A. 出願人の名寄せ</h2><ul>'+T.norm_policy.map(x=>'<li>'+x+'</li>').join('')+'</ul><p>'+n(D.nameStat.raw)+'種類の表記を'+n(D.nameStat.names)+'の出願人に整理した。上位50出願人の対応を示す。</p><div class="long">'+tbl(['出願人','ファミリー数','統合の内容','元の表記（件数の多い順、括弧内はファミリー数）'],D.names.map(r=>[r[0],n(r[1]),r[3],r[4].slice(0,5).map(v=>v[0].replace(/&/g,'&amp;')+'（'+v[1]+'）').join('、')+(r[4].length>5?'　ほか'+(r[4].length-5)+'表記':'')]),[1])+'</div><p class="cap">1つのファミリーに複数の表記が含まれる場合があるため、表記ごとの件数の合計はファミリー数と一致しない。全表記は<a href="'+(location.hash==='#pdf'?'https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/':'')+'applicant_names.csv">対応表（CSV）</a>に収録した。</p><h2>付録B. 分類の精度</h2><p>'+T.precision+'</p><div class="long">'+tbl(['区分','項目','該当ファミリー数','確認件数','適切','適合率'],D.precision.map(r=>[r[1],r[0],n(r[2]),r[4],r[3],Math.round(100*r[3]/r[4])+'%']),[2,3,4,5])+'</div>'}
+if(D.names&&T.norm_policy)$('appx').innerHTML='<h2>付録A. 出願人の名寄せ</h2><ul>'+T.norm_policy.map(x=>'<li>'+x+'</li>').join('')+'</ul><p>'+n(D.nameStat.raw)+'種類の表記を'+n(D.nameStat.names)+'の出願人に整理した。上位'+D.names.length+'出願人の対応を示す。</p><div class="long">'+tbl(['出願人','ファミリー数','統合の内容','元の表記（件数の多い順、括弧内はファミリー数）'],D.names.map(r=>[r[0],n(r[1]),r[3],r[4].slice(0,5).map(v=>v[0].replace(/&/g,'&amp;')+'（'+v[1]+'）').join('、')+(r[4].length>5?'　ほか'+(r[4].length-5)+'表記':'')]),[1])+'</div><p class="cap">1つのファミリーに複数の表記が含まれる場合があるため、表記ごとの件数の合計はファミリー数と一致しない。全表記は<a href="'+(location.hash==='#pdf'&&D.reportUrl?D.reportUrl:'')+'applicant_names.csv">対応表（CSV）</a>に収録した。</p>';
+if(D.precision&&D.precision.length)$('appx').innerHTML+='<h2>付録B. 分類の精度</h2><p>'+T.precision+'</p><div class="long">'+tbl(['区分','項目','該当ファミリー数','確認件数','適切','適合率'],D.precision.map(r=>[r[1],r[0],n(r[2]),r[4],r[3],Math.round(100*r[3]/r[4])+'%']),[2,3,4,5])+'</div>';
 mk('c_trend',{xAxis:{type:'category',data:D.trend.years,...ax},yAxis:{type:'value',...ax},series:[{name:'論文',type:'line',data:D.trend.paper,symbolSize:6,lineStyle:{width:2.5},color:B},{name:'特許ファミリー',type:'bar',data:D.trend.patent,barWidth:'45%',color:A},...(D.scope?[{name:'うち'+D.scope.label,type:'line',data:D.scope.year,symbolSize:5,lineStyle:{width:2,type:'dashed'},color:'#1c2330'}]:[])]});
 mk('c_oshare',{tooltip:{trigger:'item',formatter:'{b} {c}件（{d}%）'},legend:{show:false},series:[{type:'pie',radius:['42%','68%'],data:D.officeShare,label:{formatter:'{b}\n{d}%',color:'#1c2330'},itemStyle:{borderColor:'#fff',borderWidth:2}}]});
 mk('c_office',{xAxis:{type:'category',data:D.office.years,...ax},yAxis:{type:'value',...ax},series:D.office.series.map(s=>({...s,type:'bar',stack:'a'}))});
@@ -102,11 +103,11 @@ const heat=(id,h,max,unit,lab)=>mk(id,{tooltip:{trigger:'item',formatter:p=>h.y[
  series:[{type:'heatmap',data:h.data,label:{show:lab,fontSize:10.5,color:'#1c2330',formatter:p=>p.value[2]>=max*0.72?'{w|'+p.value[2]+'}':p.value[2],rich:{w:{color:'#fff',fontSize:10.5}}},itemStyle:{borderColor:'#fff',borderWidth:2}}]});
 const AY=D.appYear;heat('c_appyear',{x:AY.years,y:AY.apps,data:AY.data},Math.max(...AY.data.map(d=>d[2])),'件',true);
 $('t_appoff').innerHTML=tbl(['出願先','上位出願人（出願件数）'],Object.entries(D.appOffice).map(([o,r])=>[o,r.map(x=>x[0]+' '+x[1]).join('、')]));
-$('t_rising').innerHTML=tbl(['出願人','ファミリー数（__PALL__）','うち__PR3__','直近3年比率'],D.appRising.map(r=>[r[0],n(r[1]),n(r[2]),r[3]+'%']),[1,2,3])+'<p class="cap">全体の直近3年比率は'+D.recentPatBase+'%。ファミリー数40件以上かつ直近3年25件以上の出願人。</p>';
+$('t_rising').innerHTML=tbl(['出願人','ファミリー数（__PALL__）','うち__PR3__','直近3年比率'],D.appRising.map(r=>[r[0],n(r[1]),n(r[2]),r[3]+'%']),[1,2,3])+'<p class="cap">全体の直近3年比率は'+D.recentPatBase+'%。ファミリー数'+D.risingMin[0]+'件以上かつ直近3年'+D.risingMin[1]+'件以上の出願人。</p>';
 $('t_desc').innerHTML=tbl(['出願人','主な出願内容'],T.app_table||[]);
 hbar('c_ipc',D.ipcg.map(r=>[(T.ipc_label&&T.ipc_label[r[0]]?r[0]+' '+T.ipc_label[r[0]]:r[0]),r[2]]),['比率'],[A]);
 $('t_fterm').innerHTML=tbl(['Fターム','内容','出願件数','比率'],D.ftermRows.map(r=>[r[0],r[1],n(r[2]),r[3]+'%']),[2,3])+'<p class="cap">日本出願のうちFタームが付与された'+n(D.fterm.n)+'件に対する比率。</p>';
-const I=D.items,byc=c=>I.filter(r=>r.cat==c);
+if(!D.ftermRows.length)$('ftermsec').remove();const I=D.items,byc=c=>I.filter(r=>r.cat==c);
 $('shiftbox').innerHTML=D.cats.map((k,i)=>'<div id="c_sh'+i+'" class="chart" style="height:'+(90+byc(k).length*30)+'px"></div><p class="cap">'+k+'の出現率（%、ファミリー単位）。前半（__PE__）と後半（__PL__）。</p>').join('');
 D.cats.forEach((k,i)=>hbar('c_sh'+i,byc(k).sort((a,b)=>b.rate-a.rate).map(r=>[r.name,r.early,r.late]),['__PE__','__PL__'],['#a9bfe3',A]));
 const rowmax=h=>{const m={};h.data.forEach(d=>m[d[0]]=Math.max(m[d[0]]||0,d[2]));return {x:h.x.map((x,i)=>x.replace(/（.*）/,'').replace('Samsung Electro-Mechanics','Samsung電機').replace('Samsung Electronics','Samsung電子')+(h.n?'\n（'+n(h.n[i])+'）':'')),y:h.y,data:h.data,m}};
@@ -114,7 +115,7 @@ const heatRow=(id,h0)=>{const h=rowmax(h0);mk(id,{tooltip:{trigger:'item',format
  xAxis:{type:'category',data:h.x,position:'top',axisLabel:{color:'#1c2330',interval:0,fontSize:11,rotate:h.x.length>7?40:0},axisLine:{show:false},axisTick:{show:false}},
  yAxis:{type:'category',data:h.y,inverse:true,axisLabel:{color:'#1c2330',fontSize:12},axisLine:{show:false},axisTick:{show:false}},
  series:[{type:'heatmap',data:h.data.map(d=>{const t=h.m[d[0]]?d[2]/h.m[d[0]]:0;const c=t>0.8?'#2456a6':t>0.55?'#6f96d2':t>0.35?'#b4c9ea':t>0.18?'#dde7f5':'#f4f6fa';return {value:d,itemStyle:{color:c,borderColor:'#fff',borderWidth:2},label:{color:t>0.55?'#fff':'#1c2330'}}}),label:{show:true,fontSize:10.5,formatter:p=>p.data.value[2]}}]})};
-heatRow('c_heatoff',D.heatOffice);heatRow('c_heatapp',D.heatApp);
+[['c_heatoff',D.heatOffice,48],['c_heatapp',D.heatApp,88]].forEach(([i,h,m])=>$(i).style.height=(m+24*h.y.length)+'px');heatRow('c_heatoff',D.heatOffice);heatRow('c_heatapp',D.heatApp);
 mk('c_net',{tooltip:{trigger:'item'},legend:{top:0,left:0,data:D.cats.filter((c,i)=>D.netPatent.nodes.some(x=>x.category==i)),textStyle:{color:'#5b6575'}},series:[{type:'graph',layout:'force',roam:true,draggable:true,top:40,categories:D.cats.map(c=>({name:c})),data:D.netPatent.nodes,links:D.netPatent.links.map(l=>({...l,lineStyle:{width:Math.min(5,.6+(l.value-1.25)*2.2),color:'#b8bfca',opacity:.75}})),label:{show:true,position:'right',fontSize:11.5,color:'#1c2330'},force:{repulsion:440,edgeLength:[70,170],gravity:.22},emphasis:{focus:'adjacency'}}]});
 $('t_cited').innerHTML=tbl(['公報番号','名称','出願人','最先出願年','被引用数'],D.topCited.map(r=>[r[0],r[1],r[2],r[3],n(r[4])]),[3,4]);
 const IN=D.inst;mk('c_inst',{grid:{left:8,right:36,top:36,bottom:8,containLabel:true},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},xAxis:[{type:'value',...ax},{type:'value',...ax,splitLine:{show:false},position:'top'}],yAxis:{type:'category',inverse:true,data:IN.map(r=>r[0]),...ax,axisLabel:{color:'#1c2330'}},
@@ -133,7 +134,7 @@ $('t_pitem').innerHTML=tbl(['技術項目','論文数','出現率','直近3年�
 $('cmpbox').innerHTML=D.cats.filter(k=>D.cmp[k].length).map((k,i)=>'<div id="c_cmp'+i+'" class="chart" style="height:'+(90+D.cmp[k].length*30)+'px"></div><p class="cap">'+k+'の出現率（%）。特許はファミリー単位、論文は抄録収録分に対する比率。</p>').join('');
 D.cats.filter(k=>D.cmp[k].length).forEach((k,i)=>hbar('c_cmp'+i,D.cmp[k].slice().sort((a,b)=>b[1]-a[1]),['特許','論文'],[A,B]));
 mk('c_quad',{tooltip:{trigger:'item',formatter:p=>p.data.name+'<br>特許 '+p.data.value[0]+'%／論文 '+p.data.value[1]+'%'},legend:{show:false},grid:{left:8,right:110,top:16,bottom:8,containLabel:true},xAxis:{type:'value',scale:true,...ax,axisLabel:{color:'#5b6575',formatter:'{value}%'}},yAxis:{type:'value',scale:true,...ax,axisLabel:{color:'#5b6575',formatter:'{value}%'}},
- series:[{type:'scatter',data:PI.filter(r=>r.n>=100).map(r=>({name:r.name,value:[r.recent,r.p_recent],itemStyle:{color:PAL[D.cats.indexOf(r.cat)],opacity:.85}})),symbolSize:13,label:{show:true,position:'right',formatter:p=>p.data.name,fontSize:11,color:'#1c2330'},labelLayout:{hideOverlap:true},markLine:ml(D.recentPatBase,'x')},{type:'scatter',data:[],markLine:ml(D.recentPapBase,'y')}]});
+ series:[{type:'scatter',data:PI.filter(r=>r.n>=D.minQuad).map(r=>({name:r.name,value:[r.recent,r.p_recent],itemStyle:{color:PAL[D.cats.indexOf(r.cat)],opacity:.85}})),symbolSize:13,label:{show:true,position:'right',formatter:p=>p.data.name,fontSize:11,color:'#1c2330'},labelLayout:{hideOverlap:true},markLine:ml(D.recentPatBase,'x')},{type:'scatter',data:[],markLine:ml(D.recentPapBase,'y')}]});
 const tag={'特許':'tp','論文':'tr'};$('map').innerHTML=['領域','要素技術','課題','直近3年の集中'].map(h=>'<div class="h">'+h+'</div>').join('')+(T.map||[]).map(r=>'<div>'+r[0]+'</div><div>'+r[1]+'</div><div>'+r[2]+'</div><div><span class="tag '+(tag[r[3]]||(/^論文/.test(r[3])?'tr':/^両方/.test(r[3])?'tb':'tn'))+'">'+r[3].replace(/（.*/,'')+'</span>'+(/（/.test(r[3])?'<br><span style="font-size:.88em;color:var(--sub)">'+r[3].replace(/^.*?（|）$/g,'')+'</span>':'')+'</div>').join('');
-$('t_use').innerHTML=tbl(['場面','使う図表','得られること'],T.use||[]);
+tx('mapnote',T.map_note||'直近3年の集中：要素技術のうち、直近3年の比率が全体平均を5ポイント以上上回る項目があるか。括弧内は該当する項目。');$('t_use').innerHTML=tbl(['場面','使う図表','得られること'],T.use||[]);
 </script></body></html>

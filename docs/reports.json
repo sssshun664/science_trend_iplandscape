@@ -1,0 +1,42 @@
+[
+ {
+  "slug": "solid_state_battery_pf_scite",
+  "title": "全固体電池",
+  "fam": 12173,
+  "paper": 14178,
+  "summary": "トヨタ自動車が首位、Samsung SDIが急伸。ハロゲン化物電解質とシリコン負極が、特許・論文の両方で直近3年に集中する。",
+  "group": "main"
+ },
+ {
+  "slug": "metalens",
+  "title": "メタレンズ",
+  "fam": 1393,
+  "paper": 2530,
+  "summary": "特許が2019年以降に急増し実用化段階へ。中国の専業企業が全特許ファミリーの16%を保有。",
+  "group": "trial"
+ },
+ {
+  "slug": "neuromorphic",
+  "title": "ニューロモルフィック技術",
+  "fam": 2670,
+  "paper": 17657,
+  "summary": "特許・論文とも中国が最大勢力。特許はSNNの方式・回路、論文はメモリスタなどのデバイス材料に重心。",
+  "group": "trial"
+ },
+ {
+  "slug": "solid_state_battery",
+  "title": "全固体電池",
+  "fam": 10019,
+  "paper": 7959,
+  "summary": "特許は日本・韓国企業が主導し、トヨタ自動車が突出。重心は材料探索から実用セルの設計へ。",
+  "group": "trial"
+ },
+ {
+  "slug": "digital_twin",
+  "title": "デジタルツイン",
+  "fam": 3415,
+  "paper": 18046,
+  "summary": "初回試行。論文が先行し、特許が2019年以降に急伸。特許は中国、論文は欧州が主導。",
+  "group": "trial"
+ }
+]

@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>論文・特許による技術動向レポート</title>
+<style>:root{--ink:#1c2330;--sub:#5b6575;--line:#e4e7ec;--a:#2456a6}body{margin:0;color:var(--ink);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}main{max-width:820px;margin:0 auto;padding:72px 28px 96px}h1{font-size:28px;line-height:1.4;margin:0 0 12px}h2{font-size:18px;margin:56px 0 8px}p{margin:10px 0}.meta{color:var(--sub);font-size:13.5px}a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+.list{border-top:1px solid var(--ink);margin-top:20px}.item{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}.item a{font-size:18px;font-weight:600}.item p{grid-column:1;margin:0;font-size:14.5px;color:var(--sub)}.item .x{font-size:13px;font-weight:400;margin-right:14px}.item span{grid-row:1/3;grid-column:2;align-self:center;font-size:12.5px;color:var(--sub);text-align:right;white-space:nowrap}ol{padding-left:1.3em}li{margin:4px 0}</style></head><body><main>
+<h1>論文・特許による技術動向レポート</h1>
+<p>先端技術テーマについて、LLMが論文と特許のデータを取得・集計・考察して作成した技術動向レポートです。特許はPatentfield API、論文と引用はScite MCPから取得しています。検索式と分類の設計、考察と執筆をLLMが行い、件数の集計はスクリプトで行っています。</p>
+<div class="list">__MAIN__</div>
+<h2>調査の進め方</h2>
+<ol><li>日本語・英語・中国語・韓国語で検索式を作り、特許と論文の母集団を取得する。</li><li>対象外の出願を除き、出願人の名寄せと、課題・用途・要素技術の分類辞書を整える。</li><li>無作為に抜き出した出願を読み、分類の精度を確かめる。</li><li>年次、出願先、出願人、出現率、共起、被引用をスクリプトで集計する。</li><li>集計結果を読んで考察を書き、本文の数値を集計結果と突き合わせる。</li></ol>
+<p>手順書とスクリプトは<a href="https://github.com/sssshun664/science_trend_iplandscape">リポジトリ</a>にあります。</p>
+__TRIAL__
+</main></body></html>
