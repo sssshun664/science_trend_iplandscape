@@ -1,0 +1,191 @@
+{
+ "query": {
+  "title": "\"spatial audio\" OR \"spatial sound\" OR \"3D audio\" OR \"3D sound\" OR \"immersive audio\" OR \"immersive sound\" OR \"head-related transfer function\" OR \"head-related transfer functions\" OR HRTF OR HRTFs OR ambisonics OR ambisonic OR \"binaural rendering\" OR \"binaural synthesis\" OR \"binaural reproduction\" OR \"binaural audio\" OR \"sound field reproduction\" OR \"sound field synthesis\" OR \"wave field synthesis\" OR \"virtual acoustics\" OR \"surround sound\"",
+  "date_from": "2015",
+  "date_to": "2025"
+ },
+ "total_papers": 3145,
+ "citations": 9382,
+ "supporting": 200,
+ "contrasting": 18,
+ "mentioning": 9070,
+ "per_paper": {
+  "mean": 2.98,
+  "median": 0,
+  "p90": 8.27,
+  "p99": 42.35,
+  "max": 155
+ },
+ "overview": {
+  "annual_growth_rate_pct": 12.0,
+  "mean_document_age": 5.0,
+  "co_authors_per_paper": 3.14,
+  "single_author_share": 0.197,
+  "multi_institution_share": 0.316
+ },
+ "h_index": 39,
+ "uncited_rate": 0.653,
+ "cited_100_plus": 2,
+ "year": {
+  "2015": [
+   162,
+   1098,
+   21,
+   2
+  ],
+  "2016": [
+   182,
+   785,
+   9,
+   0
+  ],
+  "2017": [
+   237,
+   1232,
+   31,
+   4
+  ],
+  "2018": [
+   193,
+   1017,
+   20,
+   2
+  ],
+  "2019": [
+   285,
+   1637,
+   29,
+   3
+  ],
+  "2020": [
+   211,
+   1012,
+   20,
+   2
+  ],
+  "2021": [
+   304,
+   1139,
+   42,
+   2
+  ],
+  "2022": [
+   282,
+   632,
+   12,
+   2
+  ],
+  "2023": [
+   413,
+   388,
+   11,
+   0
+  ],
+  "2024": [
+   373,
+   206,
+   0,
+   1
+  ],
+  "2025": [
+   503,
+   236,
+   5,
+   0
+  ]
+ },
+ "top_papers": [
+  [
+   "10.1109/jstsp.2019.2900164",
+   "CRNN-Based Multiple DoA Estimation Using Acoustic Intensity Features for Ambisonics Recordings",
+   2019,
+   "IEEE Journal of Selected Topics in Signal Processing",
+   155,
+   1,
+   0
+  ],
+  [
+   "10.1007/978-3-030-17207-7",
+   "Ambisonics",
+   2019,
+   "Springer（書籍）",
+   144,
+   0,
+   0
+  ],
+  [
+   "10.1121/1.5040489",
+   "Binaural rendering of Ambisonic signals by head-related impulse response time alignment and a diffuseness constraint",
+   2018,
+   "The Journal of the Acoustical Society of America",
+   92,
+   1,
+   1
+  ],
+  [
+   "10.1109/jstsp.2015.2411578",
+   "MPEG-H 3D Audio—The New Standard for Coding of Immersive Spatial Audio",
+   2015,
+   "IEEE Journal of Selected Topics in Signal Processing",
+   85,
+   0,
+   0
+  ],
+  [
+   "10.3390/app7060627",
+   "Spatial Audio for Soundscape Design: Recording and Reproduction",
+   2017,
+   "Applied Sciences",
+   79,
+   3,
+   0
+  ]
+ ],
+ "recent_top": [
+  [
+   "10.17743/jaes.2022.0066",
+   "The SONICOM HRTF Dataset",
+   2023,
+   "Journal of the Audio Engineering Society",
+   39,
+   0,
+   0
+  ],
+  [
+   "10.48550/arxiv.2402.01591",
+   "BAT: Learning to Reason about Spatial Sounds with Large Language Models",
+   2024,
+   "arXiv",
+   25,
+   0,
+   0
+  ],
+  [
+   "10.21437/interspeech.2024-2419",
+   "Can Large Language Models Understand Spatial Audio?",
+   2024,
+   "Interspeech 2024",
+   22,
+   0,
+   0
+  ],
+  [
+   "10.1561/116.00000043",
+   "Movable Virtual Sound Source Construction Based on Wave Field Synthesis using a Linear Parametric Loudspeaker Array",
+   2023,
+   "APSIPA Transactions on Signal and Information Processing",
+   16,
+   2,
+   0
+  ],
+  [
+   "10.48550/arxiv.2511.06606",
+   "SPUR: A Plug-and-Play Framework for Integrating Spatial Audio Understanding and Reasoning into Large Audio-Language Models",
+   2025,
+   "arXiv",
+   15,
+   0,
+   0
+  ]
+ ]
+}

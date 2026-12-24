@@ -1,5 +1,13 @@
 [
  {
+  "slug": "spatial_audio",
+  "title": "空間オーディオ（立体音響）",
+  "fam": 3633,
+  "paper": 3145,
+  "summary": "Nokiaが首位、中国の端末メーカーが急伸。機械学習と車載が、特許・論文の両方で直近3年に集中する。",
+  "group": "main"
+ },
+ {
   "slug": "solid_state_battery_pf_scite",
   "title": "全固体電池",
   "fam": 12173,

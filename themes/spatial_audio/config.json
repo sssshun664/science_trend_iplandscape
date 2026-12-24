@@ -1,0 +1,850 @@
+{
+ "slug": "spatial_audio",
+ "out_slug": "spatial_audio",
+ "title": "空間オーディオ（立体音響）に関する特許・論文調査分析",
+ "made": "2026年12月",
+ "index_title": "空間オーディオ（立体音響）",
+ "index_summary": "Nokiaが首位、中国の端末メーカーが急伸。機械学習と車載が、特許・論文の両方で直近3年に集中する。",
+ "base_url": "https://sssshun664.github.io/science_trend_iplandscape/",
+ "pat_years": [
+  2015,
+  2024
+ ],
+ "paper_years": [
+  2015,
+  2025
+ ],
+ "split": 2020,
+ "paper_recent_from": 2023,
+ "queries": {
+  "ja": "立体音響 OR 空間音響 OR 空間オーディオ OR 頭部伝達関数 OR バイノーラル OR 音像定位 OR アンビソニックス OR 三次元音響 OR 3Dオーディオ OR 音場再生 OR 波面合成 OR オーディオオブジェクト OR 立体音場 OR 仮想音源 OR サラウンド OR 音場制御 OR 音場支援 OR 三次元オーディオ OR 立体オーディオ",
+  "zh": "空间音频 OR 三维音频 OR 立体声场 OR 头相关传递函数 OR 头部相关传递函数 OR 双耳渲染 OR 双耳音频 OR 沉浸式音频 OR 环绕声 OR 虚拟声源 OR 声像定位 OR 3D音频 OR 高阶立体混响 OR 三维声 OR 全景声 OR 空间音效 OR 立体环绕 OR 双耳信号 OR 声场重放 OR 声场重建",
+  "ko": "공간 음향 OR 공간 오디오 OR 입체 음향 OR 머리전달함수 OR 머리 전달 함수 OR 바이노럴 OR 앰비소닉 OR 3차원 오디오 OR 3D 오디오 OR 음상 정위 OR 몰입형 오디오 OR 입체음향 OR 공간음향 OR 3차원 음향 OR 3D 음향 OR 가상 음원 OR 음장 재현 OR 서라운드",
+  "en": "\"spatial audio\" OR \"3D audio\" OR \"three-dimensional audio\" OR \"immersive audio\" OR \"head-related transfer function\" OR HRTF OR binaural OR ambisonics OR ambisonic OR \"spatialized audio\" OR \"sound field reproduction\" OR \"wave field synthesis\" OR \"virtual sound source\" OR \"audio object\" OR \"surround sound\" OR \"spatial sound\" OR \"3D sound\" OR \"three-dimensional sound\" OR \"stereophonic sound\" OR \"virtual surround\" OR \"sound image localization\" OR \"object-based audio\" OR auralization"
+ },
+ "scite": {
+  "population": {
+   "title": "\"spatial audio\" OR \"spatial sound\" OR \"3D audio\" OR \"3D sound\" OR \"immersive audio\" OR \"immersive sound\" OR \"head-related transfer function\" OR \"head-related transfer functions\" OR HRTF OR HRTFs OR ambisonics OR ambisonic OR \"binaural rendering\" OR \"binaural synthesis\" OR \"binaural reproduction\" OR \"binaural audio\" OR \"sound field reproduction\" OR \"sound field synthesis\" OR \"wave field synthesis\" OR \"virtual acoustics\" OR \"surround sound\"",
+   "date_from": "2015",
+   "date_to": "2025"
+  },
+  "denominator_abstract": "sound OR sounds OR audio OR acoustic OR acoustics OR listener OR listeners OR listening OR binaural OR HRTF OR spatial"
+ },
+ "scite_items": {
+  "音像定位・頭外定位": "\"sound localization\" OR \"source localization\" OR \"auditory localization\" OR \"localization accuracy\" OR \"localization error\" OR \"localization errors\" OR \"localization performance\" OR \"sound source localization\" OR \"perceived externalization\" OR \"sound image\"",
+  "臨場感・没入感": "\"sense of immersion\" OR \"sense of presence\" OR \"feeling of presence\" OR \"feeling of immersion\" OR \"immersive experience\" OR \"immersive experiences\" OR realism OR plausibility OR envelopment",
+  "音質・音色": "timbre OR timbral OR \"spectral coloration\" OR \"sound coloration\" OR \"sound quality\" OR \"audio quality\"",
+  "演算量・遅延": "\"computational cost\" OR \"computational complexity\" OR \"computational load\" OR latency OR \"real-time\" OR \"computationally efficient\"",
+  "聴取位置・スイートスポット": "\"sweet spot\" OR \"sweet area\" OR \"listening area\" OR \"listening position\" OR \"listener position\" OR \"listening positions\" OR \"off-center\"",
+  "ヘッドホン・イヤホン": "headphone OR headphones OR earphone OR earphones OR headset OR earbuds",
+  "VR・AR": "\"virtual reality\" OR \"augmented reality\" OR \"mixed reality\" OR \"extended reality\" OR VR OR AR OR XR OR metaverse",
+  "車載": "vehicle OR vehicles OR automotive OR car OR cars OR automobile OR automobiles",
+  "ホール・劇場・ライブ": "\"concert hall\" OR \"concert halls\" OR concert OR concerts OR theatre OR theater OR theatres OR theaters OR cinema OR cinemas OR auditorium OR auditoria OR \"live performance\"",
+  "楽器・演奏・音楽制作": "\"musical instrument\" OR \"musical instruments\" OR \"music performance\" OR \"musical performance\" OR \"music production\" OR \"music composition\" OR \"musical composition\" OR \"music recording\" OR \"music recordings\" OR \"electroacoustic music\" OR orchestra OR piano OR guitar OR singer OR choir",
+  "ゲーム・遊技機": "game OR games OR gaming",
+  "会議・通話": "teleconferencing OR teleconference OR videoconferencing OR telepresence OR conferencing OR \"remote communication\"",
+  "頭部伝達関数・バイノーラル": "HRTF OR HRTFs OR HRIR OR HRIRs OR \"head-related transfer function\" OR \"head-related transfer functions\" OR \"head-related impulse response\" OR binaural",
+  "HRTFの個人化": "\"individual HRTF\" OR \"individual HRTFs\" OR \"HRTF individualization\" OR \"HRTF personalization\" OR \"personalized HRTF\" OR \"personalized HRTFs\" OR \"individual head-related\" OR \"personalized head-related\" OR \"individual binaural\" OR \"non-individual\" OR \"listener-specific\" OR anthropometric OR pinna OR pinnae",
+  "アンビソニックス": "ambisonics OR ambisonic OR \"spherical harmonic\" OR \"spherical harmonics\"",
+  "オブジェクトベース音響": "\"object-based audio\" OR \"audio object\" OR \"audio objects\" OR \"sound object\" OR \"sound objects\" OR \"object-based\"",
+  "スピーカーアレイ・音場再生": "\"wave field synthesis\" OR \"sound field reproduction\" OR \"sound field synthesis\" OR \"sound field control\" OR \"loudspeaker array\" OR \"loudspeaker arrays\" OR \"speaker array\" OR beamforming",
+  "クロストークキャンセル": "crosstalk OR \"cross-talk\" OR transaural",
+  "頭部追跡・6DoF": "\"head tracking\" OR \"head-tracking\" OR \"head tracker\" OR \"head movement\" OR \"head movements\" OR \"head rotation\" OR \"head rotations\" OR \"head orientation\" OR \"six degrees of freedom\" OR \"6DoF\"",
+  "残響・室内音響": "reverberation OR reverberant OR reverb OR \"room impulse response\" OR \"room impulse responses\" OR \"room acoustics\" OR \"early reflections\"",
+  "符号化・伝送": "codec OR codecs OR bitrate OR \"bit rate\" OR bitstream OR \"audio coding\" OR \"MPEG-H\" OR compression",
+  "機械学習": "\"machine learning\" OR \"deep learning\" OR \"neural network\" OR \"neural networks\" OR \"deep neural\" OR \"diffusion model\" OR \"diffusion models\" OR \"language model\" OR \"language models\" OR \"generative model\" OR \"generative models\"",
+  "収音・マイクアレイ": "\"microphone array\" OR \"microphone arrays\" OR \"spherical microphone\" OR \"ambisonic microphone\" OR \"ambisonics microphone\" OR \"spatial recording\" OR \"sound field recording\"",
+  "チャンネル変換・仮想サラウンド": "upmix OR upmixing OR downmix OR downmixing OR \"up-mixing\" OR \"down-mixing\" OR \"channel-based\" OR \"multichannel audio\" OR \"multi-channel audio\" OR \"virtual surround\""
+ },
+ "dict": {
+  "課題": {
+   "音像定位・頭外定位": "sound (image )?locali[sz]|locali[sz]ation (accuracy|error|performance|effect|feeling|sense)|sound image|externali[sz]|音像|頭外|頭内定位|定位(感(?!应)|精度)|声像(?!图)|头外|头中效应|头内|方位感|음상|정위|외재화",
+   "臨場感・没入感": "immersi(ve (experience|feel|sens|effect)|on\\b|veness)|sense of (presence|reality|immersion|being)|realis(m|tic) (sound|audio|feel|sens|experience)|(feeling|sensation) of (presence|immersion|being)|臨場感|没入感|臨場|沉浸(感|体验|式体验|式的)|临场感|身临其境|현장감|몰입감|실감",
+   "音質・音色": "(sound|audio|tone|acoustic) quality|timbr|colou?ration|音質|音色|音质|음질|음색",
+   "演算量・遅延": "computational|computation(al)? (load|amount|cost|complex)|processing (load|amount|burden|cost)|complexity|latency|low[- ]delay|(amount|quantity) of (calculation|computation)|演算量|計算量|処理(量|負荷)|低遅延|遅延(時間)?を?(低減|抑|短)|计算(量|复杂度|资源|开销)|运算量|复杂度|时延(低|小)|低(时延|延迟)|降低.{0,6}(时延|延迟)|연산량|계산량|복잡도|지연 ?시간|저지연",
+   "聴取位置・スイートスポット": "sweet[- ]?spot|listening (position|area|point|zone|region)|listener('s)? position|position of (the |a )?(listener|user)|スイートスポット|(聴取|受聴|リスニング)(位置|点|範囲|エリア|領域|ポイント)|聴取者の位置|最佳(听音|聆听)|听音(位置|区域|点|区)|收听(位置|区域)|聆听(位置|区域)|(听者|听众|收听者)(的)?位置|皇帝位|청취 ?(위치|영역|지점)|스위트 ?스팟",
+   "音漏れ・干渉の抑制": "sound leak|leakage|cross[- ]?talk|(sound|audio|acoustic) (interference|zone)|(bright|dark|quiet|private|personal) (sound )?zone|音漏れ|漏音|クロストーク|串扰|漏音|声音泄露|(分区|独立)(声场|音区|声区)|누음|크로스토크|간섭"
+  },
+  "用途": {
+   "ヘッドホン・イヤホン": "headphone|earphone|headset|earbud|earpiece|in-ear|head[- ]worn|ヘッドホン|ヘッドフォン|イヤホン|イヤフォン|ヘッドセット|耳机|耳塞|耳麦|헤드폰|이어폰|헤드셋|이어버드",
+   "VR・AR": "(virtual|augmented|mixed|extended|artificial)[- ]reality|\\b(vr|ar|xr|mr)\\b|metaverse|head[- ]mounted|smart glasses|仮想現実|拡張現実|複合現実|メタバース|ヘッドマウント|虚拟现实|增强现实|混合现实|扩展现实|元宇宙|头戴式?显示|가상 ?현실|증강 ?현실|혼합 ?현실|메타버스",
+   "車載": "vehicle|automobile|automotive|\\bcars\\b|\\b(a|the|in|of|for|motor)[- ]car\\b|\\bcar (audio|interior|stereo|cabin|speaker|sound|seat)|driver('s)? seat|headrest|車両|車載|自動車|車室|ヘッドレスト|车辆|车载|汽车|车内|座舱|车厢|头枕|차량|자동차|헤드레스트",
+   "ホール・劇場・ライブ": "concert|theat(er|re)s?\\b(?<!home theater)|cinema|auditorium|\\bstadium|live (performance|venue|event|show)|コンサート|劇場|映画館|ホール|ライブ(会場|演奏|ハウス)|音楽会|音乐厅|剧场|剧院|(?<!家庭)(?<!汽车)(?<!私人)(?<!个人全景声)影院(?!级|般|式)|演唱会|舞台|공연|극장|영화관|콘서트",
+   "楽器・演奏・音楽制作": "musical instrument|instrument sound|electronic (piano|keyboard|organ)|\\b(piano|guitar)|music(al)? (perform|produc|creat|mix|compos|collabor|record|session|lesson)|(perform|play)(ing|er|ers|ance)? (of )?(the |a )?(music|instrument)|\\b(singer|vocalist|karaoke|orchestra)|楽器|演奏|ピアノ|ギター|歌唱|カラオケ|楽曲(制作|製作)|音楽(制作|製作)|乐器|钢琴|吉他|演奏|演唱|合唱|歌手|k歌|卡拉ok|音乐(制作|创作|教学|厅)|编曲|악기|연주|피아노|노래방|가창",
+   "ゲーム・遊技機": "\\bgam(e|es|ing)\\b|ゲーム|游戏|게임",
+   "会議・通話": "(video|tele|audio|web|remote|voice|online|virtual)[- ]?(conferenc|meeting)|conference (call|system|room|participant)|telepresence|(voice|telephone|video) call|会議|通話|会议|通话|视频会|회의|통화|컨퍼런스",
+   "テレビ・ホームシアター": "televis|\\btv\\b|home (theat|cinema|entertain)|sound ?bars?\\b|flat[- ]panel display|テレビ|ホームシアター|サウンドバー|电视|家庭影院|回音壁|条形音箱|텔레비전|사운드 ?바|홈 ?시어터"
+  },
+  "要素技術": {
+   "頭部伝達関数・バイノーラル": "\\bhrtfs?\\b|\\bhrirs?\\b|\\bbrirs?\\b|head[- ]related|binaural|頭部(音響)?伝達関数|頭部インパルス|バイノーラル|头(部)?相关|双耳|머리 ?전달|바이노럴|양이",
+   "HRTFの個人化": "(individuali[sz]|personali[sz]|customi[sz]|user[- ]specific|listener[- ]specific).{0,60}(hrtf|head[- ]related|binaural|transfer function|spatial|audio profile)|(hrtf|head[- ]related).{0,60}(individuali[sz]|personali[sz]|customi[sz]|specific to (the|an|each) )|(hrtfs?|head[- ]related transfer functions?)( \\(hrtfs?\\))? (of|for) (the|an|each) (user|individual|listener|subject|person)|anthropometr|(shape|image|geometry|scan)s? of .{0,20}\\b(ears?|pinnae?)\\b|耳介(の)?(形状|画像|形)|(個人(?!情報)|個人化|ユーザ固有|本人).{0,20}(伝達関数|hrtf)|(個性化|个性化).{0,20}(头|hrtf|传递函数|双耳)|耳廓(的)?(形状|图像|尺寸|参数|特征|模型|几何)|人体(测量|特征)|生理参数|개인화.{0,20}(hrtf|전달)|귓바퀴",
+   "アンビソニックス": "ambisonic|spherical harmonic|b-format|\\bhoa\\b|\\bfoa\\b|アンビソニ|球面調和|球谐|高阶(立体|环境|保真)|环境立体|앰비소닉|구면 ?조화|구형 ?고조파",
+   "オブジェクトベース音響": "audio[- ]objects?|object[- ]based|sound objects?|object (audio|signal|metadata|data)|オーディオ・?オブジェクト|音響オブジェクト|オブジェクト(ベース|信号|オーディオ|音源|データ)|音频对象|声音对象|对象音频|基于对象|오디오 ?객체|객체 ?(기반|신호|오디오)|(오디오|음향|사운드|음원|음성) ?오브젝트",
+   "スピーカーアレイ・音場再生": "(loud)?speaker arrays?|array (of )?(loud)?speakers?|line array|beam ?form.{0,60}(speaker|loudspeaker|playback|reproduc|emit)|(speaker|loudspeaker|playback|reproduc|emit).{0,60}beam ?form|sound beams?|acoustic beams?|wave ?field synthesis|sound ?field (reproduc|synthes|control|reconstruct)|スピーカ(ー)?アレ[イー]|アレ[イー]スピーカ|(スピーカ.{0,30}ビーム|ビーム.{0,30}スピーカ)|音響ビーム|音声ビーム|波面合成|音場(再現|制御|再生|合成)|扬声器阵列|阵列(扬声器|音箱)|(扬声器|音箱|播放|重放).{0,30}波束|波束.{0,30}(扬声器|音箱|播放|重放)|声束|声场(重[放建构]|控制|合成|重现)|波场合成|스피커 ?어레이|빔 ?포밍|음장 ?(재현|합성|제어)",
+   "クロストークキャンセル": "cross[- ]?talk (cancel|reduc|suppress|eliminat|compens)|transaural|クロストーク(キャンセ|除去|低減|補償|打)|トランスオーラル|(串扰|串声)(消除|抵消|抑制)|크로스토크 ?(제거|상쇄|캔슬)",
+   "頭部追跡・6DoF": "head[- ]?(track|orient|pose|position|rotat|movement|motion)|(orientation|rotation|movement|posture|direction|position) of (the )?(user's |listener's |wearer's )?head|degrees? of freedom|\\b[36] ?dof\\b|頭部の?(向き|姿勢|回転|動き|位置|方向)|ヘッドトラッキング|頭部追跡|自由度|头部(的)?(姿态|追踪|跟踪|运动|转动|旋转|朝向|位置|动作|方向)|自由度|머리 ?(움직임|방향|회전|위치)|헤드 ?트래킹|자유도",
+   "残響・室内音響": "reverb|room (impulse|acoustic|response|model|effect)|early reflection|echo(ic)? (path|sound)|残響|反射音|室内(音響|伝達)|ルームインパルス|インパルス応答|混响|反射声|房间(脉冲|声学|响应|冲激)|잔향|반사음|룸 ?(임펄스|응답)",
+   "符号化・伝送": "bit ?stream|bit ?rate|codec|(audio|spatial|parametric|sound|signal) (en|de)?cod(er|ing)|(en|de)cod(e|er|ing|ed) (the |an? )?(audio|spatial|sound|multi|bit|signal|ambisonic|hoa)|quanti[sz]|mpeg|ビットストリーム|ビットレート|符号化|復号|量子化|码流|比特流|码率|(?<!自)(?<!位置)编码(?!器的头)|解码|编解码|量化|비트스트림|비트율|부호화|복호화|인코딩|디코딩|코덱",
+   "機械学習": "machine learning|deep learning|neural net|(trained|learning|generative|language) model|artificial intelligence|機械学習|深層学習|ニューラル|学習(済み)?モデル|人工知能|机器学习|深度学习|神经网络|(训练|学习)模型|模型训练|人工智能|大模型|기계 ?학습|딥 ?러닝|신경망|인공지능",
+   "収音・マイクアレイ": "microphone arrays?|arrays? of microphones|(plurality|multiple|number) of microphones|(audio|sound|spatial audio) capture|captur\\w+ (of )?(the |a )?(spatial )?(audio|sound)|マイク(ロホン|ロフォン)?アレ[イー]|複数の(マイク|収音)|収音|麦克风阵列|多个麦克风|传声器阵列|拾音|录音设备|마이크(로폰)? ?어레이|복수의 ?마이크",
+   "チャンネル変換・仮想サラウンド": "up-?mix|down-?mix|channel (conver|expan|extend)|virtual (channel|surround)|アップミックス|ダウンミックス|チャン?ネル(変換|拡張)|上混|下混|声道(扩展|转换|变换)|虚拟环绕|虚拟声道|업믹스|다운믹스|업믹싱|다운믹싱",
+   "超音波・指向性スピーカー": "parametric (loud)?speaker|parametric array|directional (loud)?speaker|(ultra ?sonic|ultrasound).{0,40}(speaker|carrier|transduc|audible|modulat|sound)|パラメトリックスピーカ|指向性スピーカ|超音波スピーカ|参量阵|(定向|指向性)(扬声器|音箱|发声)|超声波?(扬声器|换能|载波)|지향성 ?스피커|초음파 ?스피커"
+  }
+ },
+ "require": {
+  "term": "spatiali[sz]ed (audio|sound)|spatial (audio|sound (?!box))|(3d|three[- ]dimensional|3-dimensional) audio|immersive (audio|sound)|head[- ]related (transfer|impulse)|\\bhrtfs?\\b|\\bhrirs?\\b|\\bbrirs?\\b|ambisonic|wave ?field synthesis|sound ?field (reproduc|synthes|reconstruct|render)|virtual (sound|audio) (source|image|object)|virtual (loud)?speakers?\\b|virtual surround|audio objects?\\b(?! file| \\(e\\.g)|object[- ]based audio|sound image locali|locali[sz]\\w+ (of )?(a |the )?sound image|aurali[sz]ation|cross[- ]?talk cancel|transaural|立体音響|立体オーディオ|空間(音響|オーディオ)|頭部(音響)?伝達関数|頭部インパルス|バイノーラル|音像(の|を)?(定位|制御)|音像.{0,8}定位|アンビソニ|音場(再生|制御|支援|再現|生成|合成)|仮想(音源|スピーカ|音像)|波面合成|(3d|三次元|3次元)(オーディオ|音響|音場)|オーディオ・?オブジェクト|音響オブジェクト|バーチャル(サラウンド|スピーカ|音源)|イマーシブオーディオ|空间(音频|声音?(渲染|重放|处理|信号|对象)|音效(?!果好))|(三维|3d)(音频|音效处理|声音(渲染|重放|信号)|声(重放|渲染|音频|信号|场重))|头(部)?相关(的)?(传[递输]|脉冲)|双耳(音频|渲染|化|录音|重放|房间|声信号|回放)|沉浸式(音频|声音)|虚拟(声源|声像|音源|环绕声?|扬声器|声道|音箱)|声像(的)?(定位|外化|位置)|声场(重放|重现|合成|再现)|音频对象(?!的?(检索|推荐))|全景(音频|声(系数|信号|渲染|混音|制作|音频|效果|音效))|高阶(立体|环境|保真)|环境立体(声|混响)|串扰消除|头外化|공간 ?(음향|오디오)|입체 ?음향|머리 ?전달|바이노럴|앰비소닉|음상 ?(정위|의)|가상 ?(음원|스피커)|(3차원|3d|삼차원) ?(오디오|음향|사운드|입체)|음장 ?(재현|합성|제어)|몰입형 ?(오디오|사운드)|오디오 ?(객체|오브젝트)|객체 ?기반 ?오디오|binaural[- ](audio|render|sound|synth|record|play|reprod|filter|room|output|headphone)|全景声(系数|信号|渲染|混音)|三维声(编|解|信号|音频|对象|元数据|重放|回放|制作)|双耳(下混|混合|输出|音响|声音|立体)|空間(音訊|音頻|音效)|沉浸式(音訊|音頻|音讯)|頭部?相關(傳|脈)|雙耳(音|渲染|訊號|下混)|(三維|立體)(音訊|音頻|聲場)|虛擬(聲源|揚聲器|環繞)|音場(重建|模擬)|声场.{0,6}(重现|重放|再现)|全景声(音频|声道|编码)",
+  "broad": "surround[- ]sound|surround (effect|channel|signal)|(3d|three[- ]dimensional|stereophonic) sound|サラウンド|环绕声|立体环绕|环绕(音效|立体)|全景声|三维声|立体声场|서라운드|声场重[建构]|環繞(聲|音效)",
+  "with": "multi[- ]?channel|upmix|downmix|(audio|sound|surround) render|virtuali[sz]|virtual (channel|surround)|\\b[57]\\.1|sound image|マルチチャン?ネル|信号処理|音像|多声道|多个声道|环绕声道|(音频|声音|声场)渲染|虚拟(环绕|声|音|扬声器)|(5|7)\\.1|扬声器阵列|听音区|声像|멀티 ?채널|다채널|서라운드 ?채널|가상",
+  "not": "海洋|浅海|海水|水下|水声|声呐|声纳|sonar\\b|underwater|sea ?water|ソナー|水中|수중|(超声|超聲)(成像|诊断|检测)|ultraso(und|nic) imag|seismic|地震|声波测井|stethoscope|听诊器|故障诊断|noise source identif|噪声源识别|声强(探头|测量)|intensity probe|인텐시티|指纹识别|生物特征|binaural beat|双耳(节|拍|波差)|surround[- ]view|around[- ]view|サラウンドビュー|サラウンドカメラ|서라운드 ?(뷰|카메라)|surround camera|风电机组|(video|image) surround|バイノーラル(聴覚|補聴)|binaural hearing (aid|system|device|instrument)|双耳(助听|听力|听觉(系统|设备|装置))|对侧(听力|听觉)|辐射声场|设备故障"
+ },
+ "exclude": {
+  "label": "音源探査（再生を伴わないもの）",
+  "strip": "sound source (locali[sz]|position|direction|orientation)\\w*|locali[sz]\\w* (of )?(a |the )?sound sources?|声源(的)?(空间)?(定位|定向|方位|识别|检测)|音源(の)?(位置|方向)(推定|検出|特定)|음원(의)? ?(위치|방향)",
+  "keep": "render|playback|play(ing|ed)? back|reproduc|headphone|earphone|headset|loudspeaker|\\bspeakers?\\b|ambisonic|spatial audio|virtual sound|再生|スピーカ|ヘッドホン|イヤホン|耳机|扬声器|播放|重放|渲染|音箱|虚拟声|空间音频|스피커|재생|헤드폰|이어폰"
+ },
+ "subset": null,
+ "norm": [
+  [
+   "NOKIA|ノキア",
+   "Nokia"
+  ],
+  [
+   "DOLBY|DOBLY|ドルビー",
+   "Dolby"
+  ],
+  [
+   "SONY INTERACTIVE|SONY COMPUTER ENT|ソニー.{0,2}(インタラクティブ|コンピュータ)",
+   "ソニー・インタラクティブエンタテインメント"
+  ],
+  [
+   "SONY SEMICON|ソニーセミコン",
+   "ソニーセミコンダクタソリューションズ"
+  ],
+  [
+   "^SONY|^ソニー",
+   "ソニーグループ"
+  ],
+  [
+   "^META PLATFORMS|FACEBOOK|OCULUS VR|メタ.?プラットフォーム|フェイスブック",
+   "Meta"
+  ],
+  [
+   "DOCOMO|ドコモ",
+   "NTTドコモ"
+  ],
+  [
+   "NIPPON TELEGRAPH|^NTT( INC| CORP|,|$|株式会社)|^NTT$|日本電信電話",
+   "NTT"
+  ],
+  [
+   "HARMAN|ハーマン",
+   "Harman"
+  ],
+  [
+   "RONGYAO|^HONOR (TERMINAL|DEVICE)|栄耀|オナー.?デバイス",
+   "Honor"
+  ],
+  [
+   "HUAWEI|華為|华为|ホアウェイ|フアウェイ",
+   "Huawei"
+  ],
+  [
+   "PHILIPS|フィリップス",
+   "Philips"
+  ],
+  [
+   "^DTS|ディーティーエス|\\bXPERI\\b",
+   "DTS（Xperi）"
+  ],
+  [
+   "^APPLE (INC|COMPANY)|アップル.?インコ",
+   "Apple"
+  ],
+  [
+   "^GOOGLE|グーグル",
+   "Google"
+  ],
+  [
+   "QUALCOMM|クゥ?アルコム",
+   "Qualcomm"
+  ],
+  [
+   "MAGIC LEAP|マジック.?リープ",
+   "Magic Leap"
+  ],
+  [
+   "BOOMCLOUD|ブームクラウド",
+   "Boomcloud 360"
+  ],
+  [
+   "VOICEAGE|ヴォイスエイジ|ボイスエイジ",
+   "VoiceAge"
+  ],
+  [
+   "^NEC( CORP|$)|日本電気株式会社",
+   "日本電気"
+  ],
+  [
+   "MITSUBISHI ELECTRIC (RES|RESEARCH)",
+   "三菱電機"
+  ],
+  [
+   "MITSUBISHI ELECTRIC|三菱電機",
+   "三菱電機"
+  ],
+  [
+   "SOCIONEXT|ソシオネクスト",
+   "ソシオネクスト"
+  ],
+  [
+   "^BOSE|ボーズ",
+   "Bose"
+  ],
+  [
+   "^LG ELECTRONICS|エルジー.?エレクトロニクス",
+   "LG Electronics"
+  ],
+  [
+   "^YAMAHA (CORP|MUSIC)|ヤマハ株式会社|^YAMAHA$",
+   "ヤマハ"
+  ],
+  [
+   "JVC ?KENWOOD|JVCケンウッド",
+   "JVCケンウッド"
+  ],
+  [
+   "^CANON|キヤノン",
+   "キヤノン"
+  ],
+  [
+   "^GN (HEARING|AUDIO|NETCOM|STORE)|ジーエヌ.?ヒアリング",
+   "GN"
+  ],
+  [
+   "GAUDIO? (AUDIO )?LAB|ガウディオ",
+   "Gaudio Lab"
+  ],
+  [
+   "OPPO",
+   "OPPO"
+  ],
+  [
+   "XIAOMI|BEIJING MILLET",
+   "Xiaomi"
+  ],
+  [
+   "TENCENT MUSIC|KUGOU|テンセント.?ミュージック",
+   "Tencent Music"
+  ],
+  [
+   "TENCENT|テンセント",
+   "Tencent"
+  ],
+  [
+   "ZITIAO|BYTEDANCE|DOUYIN|バイトダンス|LEMON INC",
+   "ByteDance"
+  ],
+  [
+   "GOERTEK|歌尔",
+   "Goertek"
+  ],
+  [
+   "HISENSE",
+   "Hisense"
+  ],
+  [
+   "ALPS ?ALPINE|ALPINE ELECTRONICS|アルプスアルパイン|アルパイン株式会社|^ALPS ELECTRIC",
+   "アルプスアルパイン"
+  ],
+  [
+   "^VIVO (COMM|MOBILE|SOFTWARE)|維沃",
+   "vivo"
+  ],
+  [
+   "CHINA MOBILE|MIGU ",
+   "中国移動（China Mobile）"
+  ],
+  [
+   "^ZOOM (COMM|VIDEO)",
+   "Zoom"
+  ],
+  [
+   "CLARION|クラリオン",
+   "フォルシアクラリオン"
+  ],
+  [
+   "TUOLING",
+   "時代拓霊（Tuoling）"
+  ],
+  [
+   "JAPAN BROADCASTING|NIPPON HOSO|日本放送協会",
+   "NHK"
+  ],
+  [
+   "FRIEDRICH[- ]ALEXANDER|フリードリヒ.?アレクサンダー",
+   "エアランゲン・ニュルンベルク大学"
+  ],
+  [
+   "FRAUNHOFER|フラウンホーファー",
+   "フラウンホーファー研究機構"
+  ],
+  [
+   "WUHAN POLYTECHNIC",
+   "武漢軽工大学"
+  ],
+  [
+   "^(UNIV WUHAN|WUHAN UNIV)( |$)(?!TECH|SCI|OF)|^UNIV WUHAN$",
+   "武漢大学"
+  ],
+  [
+   "^(UNIV BEIJING|PEKING UNIV|BEIJING UNIV|UNIV PEKING)$",
+   "北京大学"
+  ],
+  [
+   "MICROSOFT|マイクロソフト",
+   "Microsoft"
+  ],
+  [
+   "^INTEL (CORP|IP)",
+   "Intel"
+  ],
+  [
+   "^ORANGE( SA|$)|オランジュ",
+   "Orange"
+  ],
+  [
+   "ERICSSON|エリクソン",
+   "Ericsson"
+  ],
+  [
+   "CLEPSEADRA|クレプシードラ",
+   "クレプシードラ"
+  ],
+  [
+   "LYREN",
+   "Philip Scott Lyren（個人）"
+  ],
+  [
+   "NORRIS GLEN",
+   "Glen A. Norris（個人）"
+  ],
+  [
+   "^SENNHEISER|ゼンハイザー",
+   "Sennheiser"
+  ],
+  [
+   "PIONEER|パイオニア株式会社",
+   "パイオニア"
+  ],
+  [
+   "TOSHIBA|東芝",
+   "東芝"
+  ],
+  [
+   "^SONOS",
+   "Sonos"
+  ],
+  [
+   "DIGISONIC",
+   "Digisonic"
+  ],
+  [
+   "VIVA ELECTRONICS",
+   "Viva Electronics"
+  ],
+  [
+   "LIQUID OXIGEN|リキッド.?オキシゲン",
+   "Liquid Oxigen"
+  ],
+  [
+   "NINTENDO|任天堂",
+   "任天堂"
+  ],
+  [
+   "^SHARP|シャープ株式会社",
+   "シャープ"
+  ],
+  [
+   "NAT INST INF|情報通信研究機構",
+   "情報通信研究機構"
+  ],
+  [
+   "SNAP INC|^SNAP$",
+   "Snap"
+  ],
+  [
+   "D ?& ?M HOLDINGS|ディーアンドエムホールディングス",
+   "ディーアンドエムホールディングス"
+  ],
+  [
+   "^AMAZON",
+   "Amazon"
+  ],
+  [
+   "PIXIE DUST",
+   "ピクシーダストテクノロジーズ"
+  ]
+ ],
+ "ja": {},
+ "norm_basis": {
+  "Nokia": "Nokia Technologies、Nokia Corp などを合算",
+  "Dolby": "Dolby Laboratories Licensing と Dolby International を合算",
+  "ソニーグループ": "ソニーグループ（旧・ソニー）と欧州法人を合算。ゲーム事業と半導体の子会社は別に集計",
+  "ソニー・インタラクティブエンタテインメント": "欧州法人を合算",
+  "Meta": "Meta Platforms Technologies と旧・Facebook Technologies（Oculus）を合算",
+  "NTT": "日本電信電話とNTT（社名変更）を合算。NTTドコモは別",
+  "Harman": "Harman International と Harman Becker を合算",
+  "Honor": "2020年にHuaweiから独立したため別に集計",
+  "DTS（Xperi）": "DTS と DTS BVI を合算",
+  "Gaudio Lab": "旧・Gaudi Audio Lab と合算",
+  "Tencent Music": "傘下の酷狗（KuGou）を合算。Tencent 本体とは別",
+  "ByteDance": "北京字跳網絡技術（Beijing Zitiao）などを合算",
+  "アルプスアルパイン": "旧・アルパイン、旧・アルプス電気を合算",
+  "中国移動（China Mobile）": "グループの研究会社と咪咕文化（Migu）を合算",
+  "フォルシアクラリオン": "旧・クラリオンを合算",
+  "時代拓霊（Tuoling）": "北京時代拓霊、南京拓霊などを合算",
+  "Hisense": "グループ会社を合算",
+  "Goertek": "グループ会社を合算",
+  "GN": "GN Hearing、GN Audio などを合算"
+ },
+ "affiliation_skip": [
+  "中国科学院声学研究所",
+  "Hearing4all",
+  "International Audio Laboratories Erlangen"
+ ],
+ "fterm_rows": [
+  [
+   "5D162AA07",
+   "目的",
+   "音像定位効果の改良"
+  ],
+  [
+   "5D162AA05",
+   "目的",
+   "臨場感の改良"
+  ],
+  [
+   "5D162AA06",
+   "目的",
+   "拡がり感の改良"
+  ],
+  [
+   "5D162AA11",
+   "目的",
+   "信号処理量の低減"
+  ],
+  [
+   "5D162AA15",
+   "目的",
+   "映像と音像の位置の整合"
+  ],
+  [
+   "5D162CD07",
+   "手段",
+   "頭部伝達関数（HRTF）によるもの"
+  ],
+  [
+   "5D162CD22",
+   "手段",
+   "バイノーラル信号再生"
+  ],
+  [
+   "5D162CD25",
+   "手段",
+   "頭の動き・向きの変化に応じた音像制御"
+  ],
+  [
+   "5D162CC36",
+   "手段",
+   "間接音の付加"
+  ],
+  [
+   "5D162BA14",
+   "手段",
+   "アンビソニックス技術"
+  ],
+  [
+   "5D162CC34",
+   "手段",
+   "クロストーク処理"
+  ],
+  [
+   "5D162CC04",
+   "用途",
+   "車両・車室"
+  ]
+ ],
+ "precision": {
+  "population": {
+   "n": 60,
+   "main": 55,
+   "other": 5
+  },
+  "items": {
+   "音像定位・頭外定位": [
+    28,
+    30
+   ],
+   "臨場感・没入感": [
+    28,
+    30
+   ],
+   "音質・音色": [
+    28,
+    30
+   ],
+   "演算量・遅延": [
+    27,
+    30
+   ],
+   "聴取位置・スイートスポット": [
+    29,
+    30
+   ],
+   "音漏れ・干渉の抑制": [
+    26,
+    30
+   ],
+   "ヘッドホン・イヤホン": [
+    28,
+    30
+   ],
+   "VR・AR": [
+    29,
+    30
+   ],
+   "車載": [
+    27,
+    30
+   ],
+   "ホール・劇場・ライブ": [
+    26,
+    30
+   ],
+   "楽器・演奏・音楽制作": [
+    28,
+    29
+   ],
+   "ゲーム・遊技機": [
+    28,
+    30
+   ],
+   "会議・通話": [
+    28,
+    30
+   ],
+   "テレビ・ホームシアター": [
+    29,
+    30
+   ],
+   "頭部伝達関数・バイノーラル": [
+    29,
+    30
+   ],
+   "HRTFの個人化": [
+    28,
+    30
+   ],
+   "アンビソニックス": [
+    30,
+    30
+   ],
+   "オブジェクトベース音響": [
+    29,
+    30
+   ],
+   "スピーカーアレイ・音場再生": [
+    28,
+    30
+   ],
+   "クロストークキャンセル": [
+    30,
+    30
+   ],
+   "頭部追跡・6DoF": [
+    30,
+    30
+   ],
+   "残響・室内音響": [
+    27,
+    30
+   ],
+   "符号化・伝送": [
+    26,
+    30
+   ],
+   "機械学習": [
+    30,
+    30
+   ],
+   "収音・マイクアレイ": [
+    28,
+    30
+   ],
+   "チャンネル変換・仮想サラウンド": [
+    29,
+    30
+   ],
+   "超音波・指向性スピーカー": [
+    29,
+    30
+   ]
+  }
+ },
+ "text": {
+  "srcline": "データ：Patentfield API（特許、最先出願日2015〜2024年）／Scite MCP（論文、発行2015〜2025年）",
+  "lead": "空間オーディオ（立体音響）について、特許3,633ファミリー（8,397出願）と論文3,145件を対象に、出願先・出願人・技術分類・課題と要素技術・引用の観点から動向を整理した。特許はPatentfield API、論文と引用はScite MCPから取得した。",
+  "summary": "特許ファミリー数は2015年の225件から2024年の444件へ約2倍に、論文は2015年の162件から2025年の503件へ約3倍に増えた。特許ではNokia（342ファミリー）が首位で、Dolby（205）とソニーグループ（147）が続く。直近3年に出願が集中するのは、Honor、Xiaomi、Goertekなど中国の端末・音響部品メーカーである。技術面では、機械学習が特許・論文の両方で前半から後半にかけて3倍以上の比率に伸びた。用途では車載が特許・論文とも直近3年に集中する。一方、楽器・演奏・音楽制作は論文の4.1%に現れるが、特許では0.8%にとどまる。",
+  "definition": "空間オーディオは、音の方向・距離・広がりを再現し、聴き手の周囲に立体的な音場を作る技術である。ヘッドホンで聴くバイノーラル再生、多数のスピーカーによる音場再生、オブジェクトベース音響やアンビソニックスなどの表現形式、それらの収音・符号化・再生処理を調査対象とした。音源の位置を調べるだけで再生を伴わない技術、水中音響、補聴器の信号処理は対象に含めない。",
+  "pat_cond": "名称または要約に「空間オーディオ」「立体音響」「頭部伝達関数」「サラウンド」に相当する語を含む出願（日本語・英語・中国語・韓国語の4言語で検索）。最先出願日2015〜2024年。検索語が別の意味で使われている出願と、音源の探査だけを扱う出願、合わせて3,350ファミリー（4,288出願）は除外。",
+  "paper_cond": "タイトルに spatial audio、3D audio、immersive audio、HRTF、ambisonics、binaural rendering、sound field reproduction、wave field synthesis、surround sound などの語を含む論文。発行2015〜2025年。",
+  "tools": [
+   [
+    "Patentfield API",
+    "全文検索（名称・要約、4言語）と日付条件",
+    "母集団の取得。中国・韓国の出願は原語の公報で検索し、取りこぼしを抑えた"
+   ],
+   [
+    "Patentfield API",
+    "出願人名・ファミリーID・最先出願日",
+    "出願人ランキング（名寄せの基準と対応表は付録A）、ファミリー単位の集計、年次推移"
+   ],
+   [
+    "Patentfield API",
+    "IPC・Fタームと分類名称の集計",
+    "技術分類の構成、日本出願の目的別内訳"
+   ],
+   [
+    "Patentfield API",
+    "名称・要約の原文と英訳、被引用数",
+    "課題・要素技術の分類、共起ネットワーク、被引用の多い出願"
+   ],
+   [
+    "Scite MCP",
+    "条件指定の集計（年・機関・掲載誌）",
+    "論文数の推移、主要機関と掲載誌"
+   ],
+   [
+    "Scite MCP",
+    "抄録への条件指定と被引用の集計",
+    "技術項目別の論文数・伸び・1論文あたり被引用数"
+   ],
+   [
+    "Scite MCP",
+    "Smart Citations（引用文の支持・反論の分類）",
+    "主要な論文の結果が、後続の研究で支持されているか反論されているかを把握"
+   ]
+  ],
+  "trend": [
+   "特許ファミリー数は2015年の225件から2024年の444件へ約2倍に増えた。最も多いのは2023年の485件である。",
+   "特許は2016年から2018年にかけて300件台で推移し、2019年に307件へ減った後、2020年から2023年まで毎年増えた。",
+   "論文は2015年の162件から2025年の503件へ約3倍に増えた。年平均の伸び率は12.0%である。",
+   "論文数は年ごとの増減があるが、2023年以降は毎年370件を超えている。"
+  ],
+  "office": [
+   "出願先は米国が26.7%で最も多く、中国22.0%、PCT国際出願16.0%、日本10.8%、欧州特許庁9.6%、英国3.3%と続く。",
+   "中国への出願は2015年の80件から2023年の283件へ約3.5倍に増えた。2022年以降は、中国への出願が米国への出願を上回っている。",
+   "日本への出願は2018年の131件が最も多く、2020年から2023年は81〜100件で推移した。"
+  ],
+  "players": [
+   "上位10出願人は、米国5社（Dolby、Apple、Qualcomm、Google、Harman）、日本2社（ソニーグループ、ソニー・インタラクティブエンタテインメント）、フィンランド1社（Nokia）、中国1社（Huawei）、韓国1社（Samsung Electronics）である。",
+   "Nokiaは342ファミリーで首位であり、全体の9.4%を占める。米国・中国・PCT国際出願・欧州特許庁の4つの出願先で最多である。",
+   "日本への出願ではソニーグループ（108件）が最多で、Dolby（73件）、Nokia（62件）が続く。上位3者のうち2者を海外企業が占める。",
+   "ソニーグループは2020年以降の出願が38%にとどまり、前半期に多い。ソニー・インタラクティブエンタテインメントは85%が2020年以降であり、グループ内で時期が分かれる。",
+   "スマートフォンとその部品のメーカーが後半期に増えた。2020年以降の出願は、Honorが100%、Xiaomiが92%、Goertekが81%である。"
+  ],
+  "rising": "直近3年に出願が集中する出願人は、中国の端末・音響部品・ネットサービス企業が多い。Honorは24ファミリーの96%が直近3年の出願で、ByteDance（77%）、Xiaomi（67%）、Goertek（66%）、Tencent（62%）が続く。日本企業では、アルプスアルパイン（69%）、パナソニック（60%）、ソニー・インタラクティブエンタテインメント（58%）が全体平均（37.5%）を上回る。",
+  "app_table": [
+   [
+    "Nokia",
+    "符号化・伝送（33%）が最も多く、収音・マイクアレイ（19%）、オブジェクトベース音響（18%）が続く。頭部伝達関数・バイノーラル（5%）は全体（24%）より大幅に低い。"
+   ],
+   [
+    "Dolby",
+    "オブジェクトベース音響（49%）が突出し、符号化・伝送（28%）、頭部伝達関数・バイノーラル（21%）が続く。"
+   ],
+   [
+    "ソニーグループ",
+    "頭部伝達関数・バイノーラル（31%）、オブジェクトベース音響（24%）、音像定位・頭外定位（22%）に加え、スピーカーアレイ・音場再生（13%）も全体（7%）より高い。"
+   ],
+   [
+    "Apple",
+    "頭部伝達関数・バイノーラル（28%）が最も多く、符号化・伝送（15%）、アンビソニックス（13%）、頭部追跡・6DoF（12%）が続く。"
+   ],
+   [
+    "Qualcomm",
+    "アンビソニックス（44%）が突出し、符号化・伝送（30%）、残響・室内音響（20%）が続く。"
+   ],
+   [
+    "ソニー・インタラクティブエンタテインメント",
+    "頭部伝達関数・バイノーラル（56%）とHRTFの個人化（27%）が中心で、アンビソニックス（14%）、機械学習（10%）が続く。"
+   ],
+   [
+    "Huawei",
+    "頭部伝達関数・バイノーラル（48%）と符号化・伝送（28%）が多い。音漏れ・干渉の抑制（13%）も全体（2%）より高い。"
+   ],
+   [
+    "Google",
+    "頭部伝達関数・バイノーラル（28%）とアンビソニックス（26%）が中心で、演算量・遅延（15%）と収音・マイクアレイ（15%）も全体（3%、7%）より高い。"
+   ],
+   [
+    "Samsung Electronics",
+    "頭部伝達関数・バイノーラル（28%）、符号化・伝送（22%）、オブジェクトベース音響（20%）が上位である。機械学習（14%）は上位12出願人の中で最も高い。"
+   ],
+   [
+    "Harman",
+    "頭部伝達関数・バイノーラル（39%）、HRTFの個人化（14%）、オブジェクトベース音響（14%）が多い。音漏れ・干渉の抑制（12%）とクロストークキャンセル（8%）も全体（2%、1%）より高い。"
+   ],
+   [
+    "Meta",
+    "頭部伝達関数・バイノーラル（56%）とHRTFの個人化（29%）が中心である。どちらも上位12出願人の中で最も高い。"
+   ],
+   [
+    "ヤマハ",
+    "音像定位・頭外定位（68%）が最も多く、頭部伝達関数・バイノーラル（36%）、残響・室内音響（21%）が続く。"
+   ]
+  ],
+  "ipc_label": {
+   "H04S7/00": "音場の制御装置・指示装置",
+   "H04S3/00": "3チャンネル以上を用いる方式",
+   "G10L19/008": "マルチチャンネル音響信号の符号化・復号",
+   "H04R3/00": "変換器（スピーカー・マイク）のための回路",
+   "H04R5/02": "ステレオ用スピーカーの配置",
+   "H04S1/00": "2チャンネル方式",
+   "G06F3/16": "音声による入出力（計算機）",
+   "H04R5/04": "ステレオ用の回路",
+   "H04R1/40": "同種の変換器の組み合わせによる指向特性",
+   "G06F3/01": "利用者と計算機の相互作用",
+   "H04R5/033": "ステレオ聴取用ヘッドホン",
+   "H04R3/12": "複数スピーカーへの信号分配",
+   "H04S5/00": "疑似ステレオ方式",
+   "H04R1/10": "イヤホン・ヘッドホンとその付属品"
+  },
+  "ipc": "音場の制御装置（H04S7/00）が56.1%で最も多く、3チャンネル以上を用いる方式（H04S3/00、17.5%）、マルチチャンネル音響信号の符号化・復号（G10L19/008、15.4%）が続く。計算機の音声入出力（G06F3/16、9.1%）と利用者との相互作用（G06F3/01、7.1%）も上位に入り、音響機器の枠を超えて端末の操作や表示と結びついている。",
+  "fterm": "日本出願では、音像定位効果の改良（5D162AA07）が34.4%に付与され、臨場感の改良（11.5%）、拡がり感の改良（5.1%）を大きく上回る。手段では、頭部伝達関数によるもの（31.4%）が最も多く、バイノーラル信号再生（10.5%）と頭の動きに応じた音像制御（10.2%）が続く。車両・車室に関するものは5.3%である。",
+  "patitems": [
+   "課題では、音像定位・頭外定位（10.7%）が最も多く、聴取位置・スイートスポット（5.9%）、臨場感・没入感（5.1%）が続く。",
+   "用途では、ヘッドホン・イヤホン（11.1%）、VR・AR（8.0%）、車載（6.0%）が上位である。楽器・演奏・音楽制作は0.8%で最も少ない。",
+   "車載の219ファミリーでは、音像定位・頭外定位を扱うものが53件、スピーカーアレイ・音場再生を扱うものが44件と多い。",
+   "要素技術では、頭部伝達関数・バイノーラル（23.9%）が最も多く、符号化・伝送（12.8%）、オブジェクトベース音響（12.3%）が続く。",
+   "比率が上昇したのは、機械学習（1.4%→5.3%）、車載（4.7%→7.1%）、臨場感・没入感（3.8%→6.1%）、演算量・遅延（2.3%→3.7%）、会議・通話（1.9%→3.2%）である。",
+   "比率が低下したのは、頭部伝達関数・バイノーラル（27.2%→21.5%）、アンビソニックス（7.9%→5.3%）、オブジェクトベース音響（13.7%→11.3%）、VR・AR（9.2%→7.2%）である。"
+  ],
+  "heatoff": [
+   "日本への出願では音像定位・頭外定位が20.9%で、中国（10.5%）、韓国（7.5%）、PCT国際出願（6.5%）より高い。スピーカーアレイ・音場再生（10.6%）も中国（6.6%）を上回る。",
+   "米国と韓国への出願では頭部伝達関数・バイノーラルが3割を超える（32.2%、31.3%）。",
+   "欧州特許庁とPCT国際出願では、オブジェクトベース音響（18.5%、18.6%）と符号化・伝送（14.6%、16.9%）が高い。",
+   "中国への出願では符号化・伝送（15.9%）が頭部伝達関数・バイノーラル（21.2%）に次ぎ、頭部追跡・6DoF（6.4%）と臨場感・没入感（5.9%）も上位に入る。"
+  ],
+  "heatapp": [
+   "符号化と表現形式に重点を置く出願人と、ヘッドホンでの聴こえ方に重点を置く出願人に分かれる。前者はNokia、Dolby、Qualcomm、後者はソニー・インタラクティブエンタテインメント（図ではソニーIE）、Meta、Huaweiである。",
+   "表現形式の重点も異なる。Dolbyはオブジェクトベース音響（49.3%）、Qualcommはアンビソニックス（44.3%）の比率が最も高い。",
+   "HRTFの個人化は、Meta（29.2%）とソニー・インタラクティブエンタテインメント（27.1%）が高い。VR機器やゲーム機の事業を持つ企業である。",
+   "音像定位・頭外定位は、ヤマハ（68.1%）とソニーグループ（22.4%）で全体（10.7%）より高い。"
+  ],
+  "net": [
+   "HRTFの個人化は機械学習と強く結びつく。耳や頭の形状から、その人に合う頭部伝達関数を推定する出願で機械学習が使われている。",
+   "アンビソニックスは符号化・伝送と演算量・遅延の両方に結びつく。",
+   "スピーカーアレイ・音場再生は、聴取位置・スイートスポットと音漏れ・干渉の抑制に結びつく。スピーカーで再生する場合は、聴ける範囲を広げることと、範囲外へ音を漏らさないことが主な課題である。",
+   "頭部追跡・6DoFは、聴取位置・スイートスポットと演算量・遅延に結びつく。"
+  ],
+  "cited": "被引用数の上位15件のうち5件は、個人発明者2名（Philip Scott Lyren、Glen A. Norris）の共同出願で、通話の音声を頭の外に定位させる技術などを扱う。企業ではQualcommとHarman（OSSICとの共同出願）が2件ずつである。イヤホンの校正や頭部伝達関数の個人化など、ヘッドホンでの再生に関する出願が多い。",
+  "inst": [
+   "論文数はMetaが70件で最も多く、アールト大学（67件）、フランス国立科学研究センター（56件）、アーヘン工科大学（54件）、ベルリン工科大学（51件）が続く。企業が首位に立ち、その後に欧州の大学・研究機関が並ぶ。",
+   "上位機関を所在国で合計すると、ドイツ190件、英国141件、中国123件、フィンランド103件、日本74件である。1論文あたり被引用数は、オーストリア（12.5）とフランス（10.4）が高く、ドイツは8.1、日本は3.4、中国は2.4である。",
+   "機関別の1論文あたり被引用数は、グラーツ音楽・舞台芸術大学（16.7）が最も高い。論文数は25件と少ないが、広く参照されている。",
+   "日本の機関では、千葉工業大学（26件）、東京大学（24件）、東京電機大学（24件）が上位である。"
+  ],
+  "journal": "掲載誌はThe Journal of the Acoustical Society of America（276件）が最も多く、Journal of the Audio Engineering Society（103件）、INTER-NOISEの会議録（57件）、IEEE/ACM Transactions on Audio, Speech, and Language Processing（55件）が続く。40件以上を掲載する誌の中では、1論文あたり被引用数はApplied Sciences（12.6）とIEEE/ACM Transactions（10.3）が高い。",
+  "top": "被引用数の上位は、アンビソニックス録音からの到来方向推定、アンビソニックスの解説書、バイノーラル変換、MPEG-H 3D Audioの規格解説など、2015〜2019年の文献が占める。2023年以降の上位5件のうち3件は、大規模言語モデルに空間的な音を理解させる研究である。残る2件は、頭部伝達関数のデータセットと、波面合成による移動音源である。",
+  "pitems": [
+   "論文では、頭部伝達関数・バイノーラル（47.2%）が最も多く、アンビソニックス（26.2%）、スピーカーアレイ・音場再生（19.7%）、VR・AR（19.5%）が続く。",
+   "比率が上昇したのは、機械学習（4.5%→14.5%）、VR・AR（15.6%→21.5%）、頭部追跡・6DoF（4.5%→7.8%）、残響・室内音響（14.2%→17.3%）である。",
+   "比率が低下したのは、音像定位・頭外定位（20.5%→14.5%）、HRTFの個人化（20.5%→16.1%）、符号化・伝送（7.1%→3.1%）である。",
+   "1論文あたり被引用数は、音質・音色（8.1）、機械学習（7.8）、音像定位・頭外定位（7.5）が高い。機械学習は、件数の伸びと被引用の高さが両立している。",
+   "反論する引用は論文全体で18件と少なく、支持する引用（200件）を含めても、項目どうしの優劣を比べられる件数ではない。"
+  ],
+  "cmp": "論文は、頭部伝達関数・バイノーラル（論文47.2%、特許23.9%）、アンビソニックス（26.2%、6.4%）、スピーカーアレイ・音場再生（19.7%、7.2%）、HRTFの個人化（17.6%、4.8%）の比率が特許より高く、聴こえ方と音場の物理に重点がある。特許は、オブジェクトベース音響（特許12.3%、論文3.8%）、符号化・伝送（12.8%、4.5%）、車載（6.0%、2.4%）の比率が論文より高く、配信形式と製品への組み込みに重点がある。",
+  "cmplist": [
+   "<b>特許・論文とも直近に集中：</b>機械学習（特許61.4%、論文43.4%）、臨場感・没入感（47.8%、45.2%）、車載（47.0%、45.8%、論文は24件）、ゲーム・遊技機（44.3%、46.5%）。",
+   "<b>特許で直近に集中：</b>演算量・遅延（特許50.4%、論文39.3%）と頭部追跡・6DoF（42.7%、41.2%）。端末で動かすための処理の軽さと、頭の動きへの追従の出願が増えている。",
+   "<b>論文で直近に集中：</b>VR・AR（特許34.6%、論文43.7%）、ヘッドホン・イヤホン（33.0%、43.4%）、楽器・演奏・音楽制作（37.9%、47.6%）。",
+   "<b>成熟：</b>頭部伝達関数・バイノーラル（特許32.8%、論文35.5%）、音像定位・頭外定位（33.8%、32.5%）、オブジェクトベース音響（34.8%、30.8%）は、直近3年の比率が両方で全体平均を下回る。件数は多く、基盤となる技術として定着している。",
+   "<b>特許が少ない用途：</b>楽器・演奏・音楽制作は論文の4.1%に対して特許は0.8%（29ファミリー）、ホール・劇場・ライブは論文の4.9%に対して特許は2.0%（72ファミリー）である。"
+  ],
+  "map": [
+   [
+    "ヘッドホン再生",
+    "頭部伝達関数・バイノーラル、HRTFの個人化、頭部追跡・6DoF",
+    "音像定位・頭外定位、演算量・遅延",
+    "特許（頭部追跡）"
+   ],
+   [
+    "スピーカー再生",
+    "スピーカーアレイ・音場再生、クロストークキャンセル、超音波・指向性スピーカー",
+    "聴取位置・スイートスポット、音漏れ・干渉の抑制",
+    "平均並み"
+   ],
+   [
+    "表現形式・配信",
+    "オブジェクトベース音響、アンビソニックス、符号化・伝送、チャンネル変換・仮想サラウンド",
+    "演算量・遅延、音質・音色",
+    "平均並み"
+   ],
+   [
+    "収音・空間の再現",
+    "収音・マイクアレイ、残響・室内音響",
+    "臨場感・没入感",
+    "平均並み"
+   ],
+   [
+    "知能化",
+    "機械学習",
+    "HRTFの個人化への適用",
+    "両方（機械学習）"
+   ]
+  ],
+  "conclusions": [
+   "空間オーディオは、特許・論文とも増加が続いている。特許ファミリー数は10年間で約2倍、論文は約3倍になった。",
+   "出願の中心は通信・配信技術を持つ企業である。Nokiaは符号化・伝送、Dolbyはオブジェクトベース音響、Qualcommはアンビソニックスの比率が高く、表現形式と配信の出願を分け合っている。",
+   "後半期には、中国の端末・音響部品メーカーの出願が増えた。2022年以降は、中国への出願が米国への出願を上回っている。",
+   "次の重点領域は機械学習である。特許は1.4%から5.3%へ、論文は4.5%から14.5%へ伸び、論文の被引用も高い。特許ではHRTFの個人化との結びつきが強い。",
+   "用途では車載が伸びている。特許の比率は4.7%から7.1%へ上がり、直近3年に47.0%が集中する。音像定位とスピーカーアレイによる音場再生を扱う出願が多い。",
+   "楽器・演奏・音楽制作とホール・劇場・ライブは、論文に比べて特許が少ない。音楽の演奏や制作に空間オーディオを使う場面は、出願の少ない領域である。"
+  ],
+  "use": [
+   [
+    "研究開発テーマの選定",
+    "8章の比較図、7章の技術項目別の表",
+    "特許と論文の両方で伸びている領域、特許が先行している領域を見分け、着手の優先度を決める"
+   ],
+   [
+    "競合・提携先の把握",
+    "3章の出願人ランキング、5.2の出願人別の重点",
+    "競合がどの課題・要素技術に出願を集中させているかを比較し、自社との重なりと空白を把握する"
+   ],
+   [
+    "出願戦略の検討",
+    "3.1の出願先推移、5.1の出願先別の重点",
+    "出願先ごとの件数と技術の重点から、どの国で権利化を進めるかを検討する"
+   ],
+   [
+    "共同研究先の探索",
+    "6.1の主要機関（論文数と被引用）",
+    "論文数だけでなく被引用の高い機関を候補に挙げる"
+   ],
+   [
+    "技術の成り立ちの確認",
+    "6.3の論文リスト、5.4の被引用の多い出願",
+    "後続の研究や出願が参照する基本的な文献を押さえ、検討の出発点にする"
+   ]
+  ],
+  "norm_policy": [
+   "<b>統合するもの：</b>同じ法人の表記の違い（日本語・英語、略称、読みと英訳）、社名変更の前後（FacebookとMeta、日本電信電話とNTTなど）、同じ事業を担う子会社・グループ会社（Dolby LaboratoriesとDolby Internationalなど）。",
+   "<b>分けるもの：</b>独立した事業会社として出願する企業。ソニーグループとソニー・インタラクティブエンタテインメント、TencentとTencent Music、NTTとNTTドコモ、2020年にHuaweiから独立したHonor、Samsung Electronicsとその子会社であるHarmanは別に集計した。",
+   "<b>共同出願：</b>それぞれの出願人に1件ずつ数える。"
+  ],
+  "precision": "分類の確からしさを確かめるため、項目ごとに当たった出願を30件ずつ無作為に抜き出し（楽器・演奏・音楽制作は全29件）、該当箇所がその項目の意味で使われているかをLLMが前後の文を読んで判定した。809件のうち762件（94.2%）が適切だった。最も低いのは音漏れ・干渉の抑制、ホール・劇場・ライブ、符号化・伝送の87%である。母集団も60ファミリーを抜き出して確認し、55件（92%）が空間オーディオに関する出願だった。除外した出願は40ファミリーを確認し、36件は除外が適切で、4件は対象に含めうるものだった。項目に当たらなかった出願の見落としは、この確認の対象に含まれない。",
+  "map_note": "直近3年の集中：要素技術のうち、直近3年の比率が全体平均を5ポイント以上上回る項目があるか。括弧内は該当する項目。"
+ }
+}

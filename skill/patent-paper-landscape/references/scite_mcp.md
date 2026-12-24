@@ -9,7 +9,18 @@
 - 母集団は `title` で絞ります。`term` は本文も対象になり、関係の薄い論文が多く混ざります。
 - 技術項目は、母集団の `title` 条件に `abstract` の条件を足します。
 - `denominator_abstract` は、抄録が収録されている論文を数えるための条件です。その分野ならほぼ必ず抄録に出る一般語を `OR` で並べます。出現率の分母になります。
-- 語形をまたぐ一致は当てにせず、単数・複数を並べます。
+- **検索語は語幹で照合されます。** 語尾の違う別の語まで当たるので、派生語（-ization、-ion、-er など）は単独で使わず、引用符つきの句にします。確認した例：
+
+| 使った語 | 誤って当たった語 | 直し方 |
+| :--- | :--- | :--- |
+| `auralization` | aural（聴覚・難聴の医学論文） | 使わない |
+| `localization` | local | `"sound localization"`、`"localization error"` |
+| `individualized` | individual | `"individual HRTF"`、`"HRTF individualization"` |
+| `immersion` | immersive（母集団の語そのもの） | `"sense of immersion"` |
+| `diffusion` | diffuseness | `"diffusion model"` |
+
+- 多義語も避けます。例：`stage`（multi-stage）、`driver`（スピーカーユニット）、`presence`（in the presence of）。
+- 条件を決めたら、応答の `top_papers` の題名を見ます。無関係な題名があれば、語幹一致か多義語を疑います。
 
 ## ファイルの形式（`themes/<slug>/scite/`）
 

@@ -9,6 +9,7 @@
 
 | テーマ | 特許ファミリー | 論文 | |
 | :--- | ---: | ---: | :--- |
+| 空間オーディオ（立体音響） | 3,633 | 3,145 | [レポート](https://sssshun664.github.io/science_trend_iplandscape/spatial_audio/)　／　[PDF](https://sssshun664.github.io/science_trend_iplandscape/spatial_audio/report.pdf)　／　[名寄せ対応表](https://sssshun664.github.io/science_trend_iplandscape/spatial_audio/applicant_names.csv) |
 | 全固体電池 | 12,173 | 14,178 | [レポート](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/)　／　[PDF](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/report.pdf)　／　[スライド（A4横4枚）](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/slides.html)　／　[名寄せ対応表](https://sssshun664.github.io/science_trend_iplandscape/solid_state_battery_pf_scite/applicant_names.csv) |
 
 開始当初に公開データで作ったレポート4件も、一覧ページの「初期の試行」に残しています。設定と説明は [archive/](archive/README.md) にあります。

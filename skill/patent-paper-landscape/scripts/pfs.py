@@ -47,17 +47,19 @@ def token():
     if not t: sys.exit("PF_TOKEN または PF_TOKEN_FILE を設定してください")
     return t
 
-_last = [0.0]
-def call(body, interval=float(os.environ.get("PF_INTERVAL", 16))):
-    """1 リクエスト送る。レート上限（4 回/分）に合わせて間隔を空ける。"""
-    wait = interval - (time.time() - _last[0])
-    if wait > 0: time.sleep(wait)
+def call(body, interval=float(os.environ.get("PF_INTERVAL", 16)), retry=3):
+    """1 リクエスト送る。レート上限（4 回/分）に合わせて間隔を空ける。前回の時刻はファイルに残し、別のコマンドを続けて実行しても間隔を保つ。"""
+    stamp = ROOT / "data" / "pf_scite" / ".last_call"; stamp.parent.mkdir(parents=True, exist_ok=True)
+    wait = interval - (time.time() - (stamp.stat().st_mtime if stamp.exists() else 0))
+    if wait > 0: time.sleep(min(wait, interval))
     req = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST",
                                  headers={"Authorization": f"Token {token()}", "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=180) as r: status, raw = r.status, r.read()
     except urllib.error.HTTPError as e: status, raw = e.code, e.read()
-    _last[0] = time.time()
+    stamp.touch()
+    if status != 200 and b"over by minute" in raw and retry:
+        print("1分あたりの上限に達したため、60秒待って再送する", flush=True); time.sleep(60); return call(body, interval, retry - 1)
     return status, raw
 
 def date_cond(y0, y1):
@@ -165,16 +167,22 @@ def load_patents(slug, c):
                     "text": norm_text(" ".join(str(r.get(k) or "") for k in ("title", "abstract", "en_title", "en_abstract")))})
     return apply_exclude(out, c)
 
+def require_fn(rq):
+    """require の判定関数。正規表現 1 本か、{"term": 固有語, "broad": 広い語, "with": 広い語と併せて必要な語, "not": あれば外す語} で書く。"""
+    if isinstance(rq, str): rq = {"term": rq}
+    rx = {k: re.compile(v) for k, v in rq.items() if v}; hit = lambda k, t: k in rx and rx[k].search(t)
+    return lambda t: not hit("not", t) and bool(hit("term", t) or (hit("broad", t) and ("with" not in rx or hit("with", t))))
+
 def apply_exclude(recs, c):
     """config に従って対象外のファミリーを外す。
-    require：名称・要約にこの正規表現が無いファミリーを外す（検索のノイズ対策）。
+    require：名称・要約がこの条件を満たさないファミリーを外す（検索のノイズ対策）。書き方は require_fn。
     exclude：strip の語を取り除くと keep のどれにも当たらないファミリーを外す（隣接技術だけの出願の除外）。strip の語を含まないファミリーは残す。"""
     ex, rq = c.get("exclude"), c.get("require")
     if not ex and not rq: return recs
     txt = collections.defaultdict(str)
     for r in recs: txt[r["fam"]] += " " + r["text"]
     drop = set()
-    if rq: q = re.compile(rq); drop |= {f for f, t in txt.items() if not q.search(t)}
+    if rq: ok = require_fn(rq); drop |= {f for f, t in txt.items() if not ok(t)}
     if ex: st, kp = re.compile(ex["strip"]), re.compile(ex["keep"]); drop |= {f for f, t in txt.items() if st.search(t) and not kp.search(st.sub("@", t))}
     c["_excluded"] = {"fam": len(drop), "pub": sum(1 for r in recs if r["fam"] in drop), "recs": [r for r in recs if r["fam"] in drop]}
     return [r for r in recs if r["fam"] not in drop]
@@ -280,7 +288,7 @@ def cmd_analyze(slug):
             it = items[k]
             row.update({"p_n": it["total"], "p_rate": round(100 * it["total"] / pden, 1), "p_early": round(100 * sum(it["year"][:si]) / sum(den["year"][:si]), 1),
                         "p_late": round(100 * sum(it["year"][si:]) / sum(den["year"][si:]), 1), "p_recent": round(100 * sum(it["year"][-3:]) / it["total"], 1), "p_cit": it["mean"],
-                        "p_sup": it["supporting"], "p_con": it["contrasting"], "p_contrast": round(100 * it["contrasting"] / max(1, it["supporting"] + it["contrasting"]), 1)})
+                        "p_sup": it["supporting"], "p_con": it["contrasting"], "p_contrast": round(100 * it["contrasting"] / (it["supporting"] + it["contrasting"]), 1) if it["supporting"] + it["contrasting"] >= 100 else None})
             D["cmp"][cat_of[k]].append([k, row["rate"], row["p_rate"]])
         rows.append(row)
     D["items"] = rows
